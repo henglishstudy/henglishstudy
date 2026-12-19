@@ -4539,10 +4539,146 @@ button.about-feature-card:hover .about-feature-link svg{transform:translateX(3px
   .about-feedback-actions{width:100%}
   .about-feedback-actions > *{flex:1;justify-content:center}
 }
+/* Dictation 4-Sentence Group Review (TOEIC Part 1 & Part 2) */
+.grv-wrap{
+  width:100%;max-width:1040px;margin:0 auto;display:grid;gap:18px;
+  padding:8px 4px 12px;
+}
+.grv-head{
+  display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap;
+  padding-bottom:14px;border-bottom:1px solid var(--line);
+}
+.grv-head-copy{display:grid;gap:4px;min-width:0}
+.grv-eyebrow{
+  display:inline-flex;align-items:center;gap:8px;width:fit-content;
+  font:700 12px/1.2 var(--font-sans);color:var(--p);letter-spacing:.02em;
+}
+.grv-eyebrow .grv-code{
+  font:700 11.5px/1 var(--font-mono);color:var(--muted);
+}
+.grv-head h2{
+  margin:0;font:750 clamp(20px,2.4vw,25px)/1.25 var(--font-display);
+  color:var(--ink);letter-spacing:-.02em;
+}
+.grv-head p{margin:0;font-size:13.5px;color:var(--muted);line-height:1.5}
+.grv-head-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+
+/* Part 1: 2-Column (Photo Left, A-D Right) */
+.grv-part1-grid{
+  display:grid;grid-template-columns:minmax(260px,0.92fr) minmax(0,1.28fr);
+  gap:20px;align-items:start;
+}
+.grv-photo-card{
+  position:sticky;top:16px;
+  border:1px solid var(--line);border-radius:18px;background:var(--bg);
+  padding:10px;display:grid;gap:8px;cursor:zoom-in;
+}
+.grv-photo-frame{
+  border-radius:12px;overflow:hidden;background:var(--surface);
+  display:flex;align-items:center;justify-content:center;min-height:220px;
+}
+.grv-photo-frame img{
+  display:block;width:100%;max-height:420px;object-fit:contain;border-radius:10px;
+}
+.grv-photo-meta{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:2px 4px;font-size:12px;color:var(--muted);
+}
+
+/* Part 2: Vertical Stack (Question + A-C) */
+.grv-part2-stack{
+  display:grid;gap:12px;max-width:780px;width:100%;margin:0 auto;
+}
+.grv-list{display:grid;gap:11px;min-width:0}
+
+/* Option / Sentence Card */
+.grv-item{
+  display:flex;align-items:flex-start;gap:13px;
+  padding:14px 16px;border-radius:15px;
+  border:1px solid var(--line);background:var(--surface);
+  cursor:pointer;text-align:left;
+  transition:border-color .16s ease,background .16s ease,box-shadow .16s ease,transform .16s var(--ease);
+}
+.grv-item:hover{
+  border-color:color-mix(in srgb,var(--p) 45%,var(--line));
+  transform:translateY(-1px);
+}
+.grv-item.is-selected{
+  border-color:var(--p);
+  background:color-mix(in srgb,var(--soft) 68%,var(--surface));
+  box-shadow:0 6px 18px color-mix(in srgb,var(--p) 10%,transparent);
+}
+.grv-item.is-speaking{
+  border-color:var(--p);
+  box-shadow:0 0 0 3px color-mix(in srgb,var(--p) 18%,transparent);
+}
+.grv-item.is-question{
+  cursor:default;
+  border-color:color-mix(in srgb,var(--p) 35%,var(--line));
+  background:color-mix(in srgb,var(--soft) 55%,var(--surface));
+  padding:16px 18px;
+}
+.grv-item.is-question:hover{transform:none}
+.grv-label{
+  flex:0 0 auto;min-width:34px;height:34px;padding:0 10px;border-radius:10px;
+  display:inline-flex;align-items:center;justify-content:center;
+  background:var(--bg);color:var(--ink);
+  border:1px solid var(--line);
+  font:750 13.5px/1 var(--font-display);
+}
+.grv-item.is-selected .grv-label,
+.grv-item.is-question .grv-label{
+  background:var(--p);color:var(--surface);border-color:var(--p);
+}
+.grv-item.is-question .grv-label{
+  font-size:12.5px;letter-spacing:.01em;min-width:auto;
+}
+.grv-item-body{flex:1;min-width:0;display:grid;gap:5px}
+.grv-en{
+  font:650 15.5px/1.48 var(--font-sans);color:var(--ink);
+  overflow-wrap:break-word;
+}
+.grv-item.is-question .grv-en{font-size:16.5px;font-weight:700}
+.grv-vi{
+  font:400 13.5px/1.48 var(--font-sans);color:var(--muted);
+  overflow-wrap:break-word;
+}
+.grv-meta-row{
+  display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+  font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;
+}
+.grv-acc-ok{color:var(--p);font-weight:650}
+.grv-acc-mid{color:var(--warning);font-weight:650}
+.grv-acc-bad{color:var(--bad);font-weight:650}
+.grv-speak-btn{
+  flex:0 0 38px;width:38px;height:38px;padding:0;border-radius:11px;
+  border:1px solid var(--line);background:var(--bg);color:var(--p);
+  display:inline-flex;align-items:center;justify-content:center;cursor:pointer;
+  transition:background .15s ease,color .15s ease,border-color .15s ease;
+}
+.grv-speak-btn:hover{background:var(--soft);border-color:var(--p)}
+.grv-item.is-speaking .grv-speak-btn{background:var(--p);color:var(--surface);border-color:var(--p)}
+.grv-hint-line{
+  font-size:12.5px;color:var(--muted);text-align:center;margin:0;
+}
+.grv-dock{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  padding-top:14px;border-top:1px solid var(--line);
+}
+@media(max-width:760px){
+  .grv-part1-grid{grid-template-columns:1fr;gap:14px}
+  .grv-photo-card{position:static}
+  .grv-photo-frame{min-height:160px}
+  .grv-photo-frame img{max-height:280px}
+  .grv-item{padding:12px 13px;gap:10px}
+  .grv-en{font-size:14.5px}
+  .grv-dock{flex-direction:column-reverse;align-items:stretch}
+  .grv-dock > *{justify-content:center}
+}
 </style>
 </head>
 <body>
-  <div id="content-protection-overlay" hidden tabindex="-1" role="alert" aria-label="Nội dung đang được bảo mật">Nội dung đang được bảo mật</div>
+  <div id="content-protection-overlay" hidden tabindex="-1" role="alert" aria-label="Nội dung đang được bảo vệ">Nội dung đang được bảo vệ</div>
   <!-- APP ROOT -->
   <div id="app" class="app-shell">
     <!-- Global Header -->
@@ -4904,7 +5040,10 @@ button.about-feature-card:hover .about-feature-link svg{transform:translateX(3px
           importMode: 'merge', // 'merge' | 'overwrite'
           isComposing: false,
           activeInputEl: null,
-          pendingReviewConfirm: false
+          pendingReviewConfirm: false,
+          groupReview: null,
+          lastGroupReviewKey: '',
+          groupReviewShowVi: true
         }
       };
 
@@ -5656,8 +5795,10 @@ button.about-feature-card:hover .about-feature-link svg{transform:translateX(3px
             if(gas){
               // Never import the old cache: it may contain pre-enrolment course data.
               try{localStorage.removeItem(STORAGE_KEYS.SHEET_CACHE);}catch(e){}
-              try{payload=await ClassAccess.rpc('getLearningData',ClassAccess.tokens());}catch(e){if(window.google&&window.google.script&&window.google.script.run)throw e;const r=await fetch('./data.json',{cache:'no-store'});if(!r.ok)throw e;payload=await r.json();payload.classes=[];}
-            }else{
+              try{payload=await ClassAccess.rpc('getLearningData',ClassAccess.tokens());}catch(e){if(window.google&&window.google.script&&window.google.script.run)throw e;payload=null;}
+            }
+            const fromBackend=!!payload;
+            if(!fromBackend){
               const response=await fetch('./data.json',{cache:'no-store'});
               if(!response.ok)throw Error(LearnerMessages.learningUnavailable);
               payload=await response.json();
@@ -5672,13 +5813,13 @@ button.about-feature-card:hover .about-feature-link svg{transform:translateX(3px
             }
             if(request!==this.requestId)return AppState.data;
             if(!payload||!Array.isArray(payload.courses))throw Error(LearnerMessages.learningUnavailable);
-            this.applyPayload(payload,gas?'gas':'github');
+            this.applyPayload(payload,fromBackend?'gas':'github');
             if(forceRefresh)showToast('Đã làm mới dữ liệu','Đã cập nhật '+AppState.data.totalSentences+' câu.');
           }catch(error){
             if(request!==this.requestId)return AppState.data;
             const msg=LearnerMessages.learningUnavailable;
             // Static public-only fallback; never use cached classroom content in GAS.
-            if(!ClassAccess.available()){
+            if(!(window.google&&window.google.script&&window.google.script.run)){
               const cached=StorageService.read('henglish_public_cache_v2',null);
               if(cached&&Array.isArray(cached.courses)){
                 const blocked=new Set([...(cached.privateCourseIds||[]),...ClassAccess.knownPrivate()]);
@@ -6843,6 +6984,8 @@ function parseGrammarSegments(raw, english, fallback) {
           if (index < 0 || index >= AppState.session.sentences.length) return;
           clearTimeout(AppState.ui.autoNextTimer);
           AudioEngine.stop();
+          if (typeof DictationGroupReview !== 'undefined') DictationGroupReview.stopSeq();
+          AppState.ui.groupReview = null;
           AppState.ui.pendingReviewConfirm = false;
           AppState.session.sentenceIndex = index;
           this.restoreModeDraft(this.getCurrentSentence());
@@ -6857,11 +7000,25 @@ function parseGrammarSegments(raw, english, fallback) {
           const c = AppState.session.checked[sentenceId];
           return !!(c && (c.checkedOnce || c.result || c.revealed || c.everRevealed));
         },
-        nextSentence() {
-          if (AppState.session.sentenceIndex < AppState.session.sentences.length - 1) {
-            this.goToSentence(AppState.session.sentenceIndex + 1);
+        nextSentence(skipGroupReview) {
+          if (!skipGroupReview && AppState.ui.groupReview) {
+            DictationGroupReview.continue();
+            return;
+          }
+          const idx = AppState.session.sentenceIndex;
+          const sents = AppState.session.sentences || [];
+          if (!skipGroupReview && typeof DictationGroupReview !== 'undefined') {
+            const grp = DictationGroupReview.getGroupEndingAt(sents, idx);
+            if (grp && AppState.ui.lastGroupReviewKey !== grp.key) {
+              DictationGroupReview.open(grp);
+              return;
+            }
+          }
+          AppState.ui.lastGroupReviewKey = '';
+          if (idx < sents.length - 1) {
+            this.goToSentence(idx + 1);
           } else {
-            const uncheckedCount = AppState.session.sentences.filter(function (s) {
+            const uncheckedCount = sents.filter(function (s) {
               return !DictationEngine.hasAttempt(s.id);
             }).length;
             if (uncheckedCount > 0 && !AppState.ui.pendingReviewConfirm) {
@@ -6881,12 +7038,20 @@ function parseGrammarSegments(raw, english, fallback) {
           }
         },
         prevSentence() {
+          if (AppState.ui.groupReview) {
+            DictationGroupReview.backToLastSentence();
+            return;
+          }
+          AppState.ui.lastGroupReviewKey = '';
           if (AppState.session.sentenceIndex > 0) {
             this.goToSentence(AppState.session.sentenceIndex - 1);
           }
         },
         finishSession() {
           AudioEngine.stop();
+          if (typeof DictationGroupReview !== 'undefined') DictationGroupReview.stopSeq();
+          AppState.ui.groupReview = null;
+          AppState.ui.lastGroupReviewKey = '';
           TimerManager.stop();
           clearTimeout(AppState.ui.autoNextTimer);
           AppState.session.isCompleted = true;
@@ -6900,6 +7065,299 @@ function parseGrammarSegments(raw, english, fallback) {
             document.body.classList.remove('focus-mode');
           }
           UIEngine.render();
+        }
+      };
+
+      /* =========================================
+         07B. TOEIC PART 1 / PART 2 GROUP REVIEW (4 SENTENCES)
+      ========================================= */
+      const DictationGroupReview = {
+        _seqTimer: null,
+        _seqIdx: -1,
+        _seqActive: false,
+        getGroupCode(sentence) {
+          if (!sentence || typeof sentence !== 'object') return '';
+          const keys = [
+            'groupCode', 'groupId', 'group', 'code', 'partGroup', 'setCode',
+            'group_code', 'group_id', 'Group', 'Group Code', 'Code', 'Mã nhóm', 'Mã', 'Part2Code'
+          ];
+          for (let i = 0; i < keys.length; i++) {
+            const raw = sentence[keys[i]];
+            if (raw != null && String(raw).trim()) return String(raw).trim();
+          }
+          // Fallback: if Code.gs puts a standalone code like "2.1" in image (not a URL) or note
+          const imgRaw = String(sentence.image || '').trim();
+          if (imgRaw && !normalizeImageUrl(imgRaw) && /^\d+\.\d+[a-z0-9_-]*$/i.test(imgRaw)) {
+            return imgRaw;
+          }
+          const noteRaw = String(sentence.grammarNote || sentence.note || '').trim();
+          const m = noteRaw.match(/^\[?(\d+\.\d+[a-z0-9_-]*)\]?$/i);
+          if (m) return m[1];
+          return '';
+        },
+        getImageKey(sentence) {
+          if (!sentence) return '';
+          return normalizeImageUrl(sentence.image) || '';
+        },
+        getGroupEndingAt(sentences, endIdx) {
+          if (!Array.isArray(sentences) || endIdx < 3 || endIdx >= sentences.length) return null;
+          const target = sentences[endIdx];
+          if (!target) return null;
+
+          // Priority 1: TOEIC Part 1 — 4 consecutive sentences sharing the exact same image URL
+          const imgKey = this.getImageKey(target);
+          if (imgKey) {
+            let runStart = endIdx;
+            while (runStart > 0 && this.getImageKey(sentences[runStart - 1]) === imgKey) {
+              runStart--;
+            }
+            const runLen = endIdx - runStart + 1;
+            if (runLen >= 4 && runLen % 4 === 0) {
+              const start = endIdx - 3;
+              return {
+                key: 'p1:' + start + '-' + endIdx + ':' + imgKey,
+                mode: 'part1',
+                start,
+                end: endIdx,
+                imageUrl: imgKey,
+                code: '',
+                sentences: sentences.slice(start, endIdx + 1),
+                selectedIdx: -1
+              };
+            }
+          }
+
+          // Priority 2: TOEIC Part 2 — 4 consecutive sentences sharing the same code (e.g. "2.1")
+          const codeKey = this.getGroupCode(target);
+          if (codeKey) {
+            const normCode = codeKey.toLowerCase();
+            let runStart = endIdx;
+            while (runStart > 0 && this.getGroupCode(sentences[runStart - 1]).toLowerCase() === normCode) {
+              runStart--;
+            }
+            const runLen = endIdx - runStart + 1;
+            if (runLen >= 4 && runLen % 4 === 0) {
+              const start = endIdx - 3;
+              return {
+                key: 'p2:' + start + '-' + endIdx + ':' + normCode,
+                mode: 'part2',
+                start,
+                end: endIdx,
+                imageUrl: '',
+                code: codeKey,
+                sentences: sentences.slice(start, endIdx + 1),
+                selectedIdx: -1
+              };
+            }
+          }
+          return null;
+        },
+        open(grp) {
+          clearTimeout(AppState.ui.autoNextTimer);
+          AudioEngine.stop();
+          this.stopSeq();
+          AppState.ui.groupReview = Object.assign({}, grp);
+          AppState.ui.lastGroupReviewKey = grp.key;
+          UIEngine.renderDictationStageOnly();
+          const stage = document.getElementById('dictation-stage');
+          if (stage) stage.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        },
+        continue() {
+          const grp = AppState.ui.groupReview;
+          this.stopSeq();
+          AudioEngine.stop();
+          AppState.ui.groupReview = null;
+          if (!grp) return;
+          AppState.ui.lastGroupReviewKey = grp.key;
+          DictationEngine.nextSentence(true);
+        },
+        backToLastSentence() {
+          const grp = AppState.ui.groupReview;
+          this.stopSeq();
+          AudioEngine.stop();
+          AppState.ui.groupReview = null;
+          AppState.ui.lastGroupReviewKey = '';
+          if (grp) DictationEngine.goToSentence(grp.end);
+          else UIEngine.renderDictationStageOnly();
+        },
+        toggleVi() {
+          AppState.ui.groupReviewShowVi = !AppState.ui.groupReviewShowVi;
+          UIEngine.renderDictationStageOnly();
+        },
+        selectOption(idx) {
+          const grp = AppState.ui.groupReview;
+          if (!grp) return;
+          if (grp.mode === 'part2' && idx === 0) return;
+          grp.selectedIdx = grp.selectedIdx === idx ? -1 : idx;
+          document.querySelectorAll('.grv-item[data-grv-idx]').forEach(function (el) {
+            el.classList.toggle('is-selected', Number(el.getAttribute('data-grv-idx')) === grp.selectedIdx);
+          });
+        },
+        speakOne(idx) {
+          const grp = AppState.ui.groupReview;
+          if (!grp || !grp.sentences[idx]) return;
+          this.stopSeq();
+          const txt = grp.sentences[idx].english || '';
+          if (!txt) return;
+          this.markSpeaking(idx);
+          AudioEngine.speak(txt, {
+            repeats: 1,
+            onEnded: () => { if (!this._seqActive) this.markSpeaking(-1); }
+          });
+        },
+        toggleSeq() {
+          if (this._seqActive) {
+            this.stopSeq();
+            AudioEngine.stop();
+            return;
+          }
+          const grp = AppState.ui.groupReview;
+          if (!grp || !grp.sentences.length) return;
+          this._seqActive = true;
+          this._seqIdx = 0;
+          this.updateSeqBtn();
+          const step = () => {
+            if (!this._seqActive || AppState.currentView !== 'dictation' || !AppState.ui.groupReview) {
+              this.stopSeq();
+              return;
+            }
+            const cur = AppState.ui.groupReview.sentences[this._seqIdx];
+            if (!cur) {
+              this.stopSeq();
+              return;
+            }
+            this.markSpeaking(this._seqIdx);
+            AudioEngine.speak(cur.english || '', {
+              repeats: 1,
+              onEnded: () => {
+                if (!this._seqActive) return;
+                this._seqIdx++;
+                if (this._seqIdx < AppState.ui.groupReview.sentences.length) {
+                  this._seqTimer = setTimeout(step, 850);
+                } else {
+                  this.stopSeq();
+                }
+              }
+            });
+          };
+          step();
+        },
+        stopSeq() {
+          this._seqActive = false;
+          this._seqIdx = -1;
+          clearTimeout(this._seqTimer);
+          this._seqTimer = null;
+          this.markSpeaking(-1);
+          this.updateSeqBtn();
+        },
+        markSpeaking(idx) {
+          document.querySelectorAll('.grv-item[data-grv-idx]').forEach(function (el) {
+            el.classList.toggle('is-speaking', Number(el.getAttribute('data-grv-idx')) === idx);
+          });
+        },
+        updateSeqBtn() {
+          const btn = document.querySelector('[data-grv-play-all]');
+          if (!btn) return;
+          const label = btn.getAttribute('data-seq-label') || 'Nghe lần lượt';
+          btn.innerHTML = renderSvgIcon(this._seqActive ? 'square' : 'volume-2', { width: 15, height: 15 }) +
+            ' ' + (this._seqActive ? 'Dừng nghe' : label);
+        },
+        renderAccuracyMeta(sent) {
+          const c = AppState.session.checked[sent.id];
+          if (!c || typeof c.accuracy !== 'number') return '<span>Chưa kiểm tra</span>';
+          const cls = c.accuracy >= 80 ? 'grv-acc-ok' : c.accuracy >= 50 ? 'grv-acc-mid' : 'grv-acc-bad';
+          return '<span class="' + cls + '">Dictation: ' + c.accuracy + '%</span>';
+        },
+        renderHTML() {
+          const grp = AppState.ui.groupReview;
+          if (!grp) return '';
+          const showVi = AppState.ui.groupReviewShowVi !== false;
+          const isLastGroup = grp.end >= (AppState.session.sentences.length - 1);
+          const rangeText = 'Câu ' + (grp.start + 1) + '–' + (grp.end + 1);
+          const seqLabel = grp.mode === 'part1' ? 'Nghe cả 4 câu (A→D)' : 'Nghe cả 4 câu (Q→C)';
+          const head =
+            '<div class="grv-head">' +
+              '<div class="grv-head-copy">' +
+                '<span class="grv-eyebrow">' +
+                  renderSvgIcon('check-circle-2', { width: 15, height: 15 }) +
+                  (grp.mode === 'part1' ? 'Review Part 1 · 4 câu cùng ảnh' : 'Review Part 2 · 4 câu cùng nhóm') +
+                  (grp.code ? '<span class="grv-code">· Mã ' + escapeHtml(grp.code) + '</span>' : '') +
+                  '<span class="grv-code">· ' + rangeText + '</span>' +
+                '</span>' +
+                '<h2>' + (grp.mode === 'part1' ? 'So sánh 4 mô tả A–D cho bức tranh' : 'Xem lại Question &amp; 3 đáp án A–C') + '</h2>' +
+                '<p>' + (grp.mode === 'part1'
+                  ? 'Quan sát bức tranh bên trái, nghe lại từng phương án và chạm vào câu mô tả đúng nhất.'
+                  : 'Đọc câu hỏi ở trên cùng, sau đó nghe và đối chiếu 3 phương án trả lời A, B, C bên dưới.') + '</p>' +
+              '</div>' +
+              '<div class="grv-head-actions">' +
+                '<button type="button" class="btn btn-outline btn-sm" data-grv-toggle-vi>' +
+                  renderSvgIcon(showVi ? 'eye-off' : 'eye', { width: 15, height: 15 }) +
+                  ' ' + (showVi ? 'Ẩn nghĩa' : 'Hiện nghĩa') +
+                '</button>' +
+                '<button type="button" class="btn btn-soft btn-sm" data-grv-play-all data-seq-label="' + seqLabel + '">' +
+                  renderSvgIcon(this._seqActive ? 'square' : 'volume-2', { width: 15, height: 15 }) +
+                  ' ' + (this._seqActive ? 'Dừng nghe' : seqLabel) +
+                '</button>' +
+              '</div>' +
+            '</div>';
+
+          let body = '';
+          if (grp.mode === 'part1') {
+            const labels = ['A', 'B', 'C', 'D'];
+            const cards = grp.sentences.map((s, i) =>
+              '<div class="grv-item' + (grp.selectedIdx === i ? ' is-selected' : '') + '" data-grv-idx="' + i + '" role="button" tabindex="0" aria-label="Phương án ' + labels[i] + '">' +
+                '<span class="grv-label">' + labels[i] + '.</span>' +
+                '<div class="grv-item-body">' +
+                  '<div class="grv-en">' + escapeHtml(s.english || '') + '</div>' +
+                  (showVi && s.vietnamese ? '<div class="grv-vi">' + escapeHtml(s.vietnamese) + '</div>' : '') +
+                  '<div class="grv-meta-row">' + this.renderAccuracyMeta(s) + '</div>' +
+                '</div>' +
+                '<button type="button" class="grv-speak-btn" data-grv-speak="' + i + '" aria-label="Nghe câu ' + labels[i] + '" title="Nghe câu ' + labels[i] + '">' +
+                  renderSvgIcon('volume-2', { width: 17, height: 17 }) +
+                '</button>' +
+              '</div>'
+            ).join('');
+            body =
+              '<div class="grv-part1-grid">' +
+                '<figure class="grv-photo-card" data-lightbox-src="' + escapeHtml(grp.imageUrl) + '" title="Nhấp để phóng to ảnh">' +
+                  '<div class="grv-photo-frame">' +
+                    '<img src="' + escapeHtml(grp.imageUrl) + '" alt="Ảnh minh họa nhóm câu ' + rangeText + '" loading="eager" referrerpolicy="no-referrer" onerror="this.style.opacity=0.25" />' +
+                  '</div>' +
+                  '<figcaption class="grv-photo-meta"><span>Ảnh chung · ' + rangeText + '</span><span>Nhấp để phóng to</span></figcaption>' +
+                '</figure>' +
+                '<div class="grv-list">' + cards + '</div>' +
+              '</div>';
+          } else {
+            const labels = ['Question:', 'A.', 'B.', 'C.'];
+            const cards = grp.sentences.map((s, i) => {
+              const isQ = i === 0;
+              return '<div class="grv-item' + (isQ ? ' is-question' : (grp.selectedIdx === i ? ' is-selected' : '')) + '" data-grv-idx="' + i + '"' + (isQ ? '' : ' role="button" tabindex="0" aria-label="Phương án ' + labels[i] + '"') + '>' +
+                '<span class="grv-label">' + labels[i] + '</span>' +
+                '<div class="grv-item-body">' +
+                  '<div class="grv-en">' + escapeHtml(s.english || '') + '</div>' +
+                  (showVi && s.vietnamese ? '<div class="grv-vi">' + escapeHtml(s.vietnamese) + '</div>' : '') +
+                  '<div class="grv-meta-row">' + this.renderAccuracyMeta(s) + '</div>' +
+                '</div>' +
+                '<button type="button" class="grv-speak-btn" data-grv-speak="' + i + '" aria-label="Nghe ' + labels[i] + '" title="Nghe ' + labels[i] + '">' +
+                  renderSvgIcon('volume-2', { width: 17, height: 17 }) +
+                '</button>' +
+              '</div>';
+            }).join('');
+            body = '<div class="grv-part2-stack">' + cards + '</div>';
+          }
+
+          const dock =
+            '<div class="grv-dock">' +
+              '<button type="button" class="btn btn-outline" data-grv-back>' +
+                renderSvgIcon('arrow-left', { width: 16, height: 16 }) + ' Xem lại câu ' + (grp.end + 1) +
+              '</button>' +
+              '<button type="button" class="btn btn-primary" data-grv-continue>' +
+                (isLastGroup ? 'Hoàn thành phiên ' : 'Tiếp tục câu ' + (grp.end + 2) + ' ') +
+                renderSvgIcon('arrow-right', { width: 16, height: 16 }) +
+              '</button>' +
+            '</div>';
+
+          return '<div class="grv-wrap">' + head + body + dock + '</div>';
         }
       };
 
@@ -8610,6 +9068,9 @@ function parseGrammarSegments(raw, english, fallback) {
           }
         },
         renderDictationStageHTML() {
+          if (AppState.ui.groupReview && typeof DictationGroupReview !== 'undefined') {
+            return DictationGroupReview.renderHTML();
+          }
           const sentence = DictationEngine.getCurrentSentence();
           if (!sentence) return '';
 
@@ -13489,6 +13950,20 @@ function parseGrammarSegments(raw, english, fallback) {
             const sc = Object.assign({}, DEFAULT_SHORTCUTS, AppState.settings.shortcuts || {});
             const pressed = self.formatCombo(e);
 
+            if (AppState.ui.groupReview && typeof DictationGroupReview !== 'undefined') {
+              if (e.key === 'Enter' || pressed === sc.nextSentence) {
+                if (e.target && e.target.closest && e.target.closest('button, summary, select, a')) return;
+                e.preventDefault();
+                DictationGroupReview.continue();
+                return;
+              }
+              if (pressed === sc.prevSentence) {
+                e.preventDefault();
+                DictationGroupReview.backToLastSentence();
+                return;
+              }
+            }
+
             if (pressed === sc.checkAnswer && !e.shiftKey) {
               if (e.target && e.target.closest && e.target.closest('button, summary, select, a')) return;
               e.preventDefault();
@@ -14183,6 +14658,18 @@ function parseGrammarSegments(raw, english, fallback) {
         ContentGuard.bind();
         FlashcardEngine.bind();
         document.addEventListener('click',e=>{
+          const grvSpeak=e.target.closest('[data-grv-speak]');
+          if(grvSpeak){
+            e.stopPropagation();
+            DictationGroupReview.speakOne(Number(grvSpeak.getAttribute('data-grv-speak')));
+            return;
+          }
+          if(e.target.closest('[data-grv-play-all]')){DictationGroupReview.toggleSeq();return;}
+          if(e.target.closest('[data-grv-toggle-vi]')){DictationGroupReview.toggleVi();return;}
+          if(e.target.closest('[data-grv-back]')){DictationGroupReview.backToLastSentence();return;}
+          if(e.target.closest('[data-grv-continue]')){DictationGroupReview.continue();return;}
+          const grvCard=e.target.closest('.grv-item[data-grv-idx]');
+          if(grvCard){DictationGroupReview.selectOption(Number(grvCard.getAttribute('data-grv-idx')));return;}
           const copyBtn=e.target.closest('[data-copy-email]');
           if(copyBtn){
             const mail=copyBtn.getAttribute('data-copy-email')||'';
