@@ -4,7 +4,7 @@
   <!-- 01. Meta tags -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>HENGLISH STUDY — 3.8</title>
+  <title>HENGLISH STUDY — 3.9</title>
   <meta name="description" content="Không gian học tiếng Anh HENGLISH STUDY: Dictation, bài tập, từ vựng, ôn tập cá nhân và lớp học." />
   <meta property="og:title" content="HENGLISH STUDY" />
   <meta property="og:description" content="Không gian luyện tiếng Anh với Dictation, từ vựng, bài tập và lớp học." />
@@ -6781,6 +6781,84 @@ html.dark .h39-page{--h39-route:#436f80;--h39-accent:#8acbdf}
 .h39-level-stop b{display:grid;place-items:center;width:35px;height:35px;margin:0 auto 4px;border:2px solid var(--h39-route);border-radius:50%;background:var(--h34-paper);font-size:12px}
 .h39-level-stop.current b{background:#286b83;color:white;border-color:#286b83;outline:2px solid var(--h39-route);outline-offset:2px}
 .h39-level-stop small{display:block;font-size:10px;color:var(--muted)}
+
+/* HENGLISH 3.9 — unified secondary-page design system */
+#view-root[data-view] {min-width:0}
+#view-root:is([data-view="statistics"],[data-view="settings"],[data-view="review"],[data-view="custom-practice"],[data-view="classes"],[data-view="exercises"],[data-view="exercise-detail"],[data-view="exercise-result"],[data-view="personal-review"],[data-view="my-library"],[data-view="learning-report"],[data-view="more"]){
+ --hs-page-gap:22px; --hs-card-radius:19px; --hs-card-edge:var(--h34-edge); --hs-card-paper:var(--h34-paper);
+}
+#view-root:is([data-view="statistics"],[data-view="settings"],[data-view="review"],[data-view="custom-practice"],[data-view="classes"],[data-view="exercises"],[data-view="exercise-detail"],[data-view="exercise-result"],[data-view="personal-review"],[data-view="my-library"],[data-view="learning-report"],[data-view="more"]) :is(.study-shell,.h5-page,.h3-queue){min-width:0;gap:var(--hs-page-gap,22px)}
+#view-root:is([data-view="statistics"],[data-view="settings"],[data-view="review"],[data-view="custom-practice"],[data-view="classes"],[data-view="exercises"],[data-view="exercise-detail"],[data-view="exercise-result"],[data-view="more"]) :is(.stats-top-bar,.study-heading,.section-header:first-child),
+#view-root:is([data-view="personal-review"],[data-view="my-library"],[data-view="learning-report"]) :is(.h3-pagehero,.h5-page-hero){
+ position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px;
+ padding:24px 27px!important;margin:0 0 22px!important;border:1px solid var(--h34-edge);border-radius:23px;
+ background:linear-gradient(115deg,var(--h34-gold),var(--h34-paper) 76%)!important;box-shadow:0 5px 0 var(--h34-edge),0 8px 18px var(--h34-shade);
+}
+#view-root[data-view="classes"] .study-heading{background:linear-gradient(115deg,var(--h34-mint),var(--h34-paper) 76%)!important}
+#view-root:is([data-view="statistics"],[data-view="learning-report"]) :is(.stats-top-bar,.h5-page-hero){background:linear-gradient(115deg,var(--h34-blue),var(--h34-paper) 76%)!important}
+#view-root:is([data-view="settings"],[data-view="my-library"],[data-view="personal-review"]) :is(.section-header:first-child,.h3-pagehero,.h5-page-hero){background:linear-gradient(115deg,var(--h34-lilac),var(--h34-paper) 76%)!important}
+#view-root:is([data-view="statistics"],[data-view="settings"],[data-view="review"],[data-view="custom-practice"],[data-view="classes"],[data-view="exercises"],[data-view="exercise-detail"],[data-view="exercise-result"],[data-view="personal-review"],[data-view="my-library"],[data-view="learning-report"],[data-view="more"]) :is(.stats-top-bar,.study-heading,.section-header:first-child,.h3-pagehero,.h5-page-hero) h1{font-family:var(--font-display);font-size:clamp(27px,3vw,38px)!important;font-weight:850!important;letter-spacing:-.045em;line-height:1.15;margin:0 0 7px!important}
+#view-root:is([data-view="statistics"],[data-view="settings"],[data-view="review"],[data-view="custom-practice"],[data-view="classes"],[data-view="exercises"],[data-view="exercise-detail"],[data-view="exercise-result"],[data-view="personal-review"],[data-view="my-library"],[data-view="learning-report"],[data-view="more"]) :is(.stats-top-bar,.study-heading,.section-header:first-child,.h3-pagehero,.h5-page-hero) p{max-width:65ch;color:var(--muted);line-height:1.55;margin:0}
+#view-root:is([data-view="statistics"],[data-view="settings"],[data-view="review"],[data-view="custom-practice"],[data-view="classes"],[data-view="exercises"],[data-view="exercise-detail"],[data-view="exercise-result"],[data-view="personal-review"],[data-view="my-library"],[data-view="learning-report"],[data-view="more"]) :is(.card,.kpi-card,.hm-card,.stats-chart-card,.hb-matrix-card,.hb-form,.hb-hero,.study-class-card,.study-class-entry,.adm-card,.adm-composer,.adm-contact-card,.theme-picker-card,.tests-wip-card,.h5-metrics>div,.h3-queue-card,.h5-library-item){
+ min-width:0;border:1px solid var(--h34-edge)!important;border-radius:var(--hs-card-radius)!important;background-color:var(--h34-paper)!important;box-shadow:0 4px 0 var(--h34-edge),0 7px 16px var(--h34-shade)!important;
+}
+#view-root[data-view="statistics"] .stats-kpi-grid{gap:16px;margin-bottom:24px}
+#view-root[data-view="statistics"] .kpi-card:nth-child(1){background:linear-gradient(135deg,var(--h34-gold),var(--h34-paper) 90%)!important}
+#view-root[data-view="statistics"] .kpi-card:nth-child(2){background:linear-gradient(135deg,var(--h34-mint),var(--h34-paper) 90%)!important}
+#view-root[data-view="statistics"] .kpi-card:nth-child(3){background:linear-gradient(135deg,var(--h34-blue),var(--h34-paper) 90%)!important}
+#view-root[data-view="statistics"] .kpi-card:nth-child(4){background:linear-gradient(135deg,var(--h34-lilac),var(--h34-paper) 90%)!important}
+#view-root[data-view="statistics"] .kpi-value{font-size:clamp(23px,2.5vw,34px);letter-spacing:-.04em;font-weight:850}
+#view-root[data-view="statistics"] :is(.chart-svg,.hm-card,.stats-chart-card){max-width:100%}
+#view-root[data-view="statistics"] .chart-svg{height:auto}
+#view-root[data-view="statistics"] :is(.charts-grid,.stats-kpi-grid){min-width:0}
+#view-root[data-view="statistics"] .stats-tabs{background:var(--h34-paper);border:1px solid var(--h34-edge);border-radius:13px;max-width:100%;flex-wrap:wrap}
+#view-root[data-view="statistics"] :is(.stats-tab.is-active,.stats-range-btn.is-active){background:var(--h34-blue);color:var(--folio-ink);box-shadow:none}
+#view-root[data-view="statistics"] .stats-cmp-strip{border:1px solid var(--h34-edge);border-radius:14px;background:var(--h34-paper)}
+#view-root[data-view="classes"] .study-class-entry{padding:24px;background:linear-gradient(125deg,var(--h34-mint),var(--h34-paper) 70%)!important}
+#view-root[data-view="classes"] .study-class-form{gap:10px}
+#view-root[data-view="classes"] .study-class-input{min-width:0;border:1px solid var(--h34-edge);background:var(--h34-paper);min-height:45px;border-radius:12px}
+#view-root[data-view="classes"] .adm-section{margin-top:8px;padding-top:22px}
+#view-root[data-view="classes"] .adm-card{overflow:hidden}
+#view-root[data-view="classes"] .adm-card-media{border-bottom:1px solid var(--h34-edge)}
+#view-root[data-view="classes"] .adm-card-btn{min-height:42px}
+#view-root:is([data-view="my-library"],[data-view="learning-report"],[data-view="personal-review"]) :is(.h5-report-card,.h5-list article,.h5-empty,.h3-queue article,.h5-metrics>div){min-width:0;background:var(--h34-paper)!important;border:1px solid var(--h34-edge)!important;border-radius:19px;box-shadow:0 4px 0 var(--h34-edge);overflow-wrap:anywhere}
+#view-root[data-view="learning-report"] .h5-metrics>div:nth-child(1){background:var(--h34-mint)!important}
+#view-root[data-view="learning-report"] .h5-metrics>div:nth-child(2){background:var(--h34-blue)!important}
+#view-root[data-view="learning-report"] .h5-metrics>div:nth-child(3){background:var(--h34-gold)!important}
+#view-root[data-view="learning-report"] .h5-metrics>div:nth-child(4){background:var(--h34-lilac)!important}
+#view-root[data-view="settings"]>.section-header{padding:24px 27px!important;border:1px solid var(--h34-edge);border-radius:23px;background:linear-gradient(115deg,var(--h34-lilac),var(--h34-paper) 76%);box-shadow:0 5px 0 var(--h34-edge);margin-bottom:22px}
+#view-root[data-view="settings"]>.section-header h1{font-family:var(--font-display);font-size:clamp(27px,3vw,38px)!important;font-weight:850!important;letter-spacing:-.045em}
+#view-root[data-view="settings"] .h5-settings-tools{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 20px}
+#view-root[data-view="settings"] .hs-settings-layout{display:grid!important;grid-template-columns:minmax(0,1fr);max-width:none!important;gap:22px!important}
+#view-root[data-view="settings"] .setting-row{gap:16px;min-width:0}
+#view-root[data-view="settings"] .setting-row>div:first-child{min-width:0;overflow-wrap:anywhere}
+#view-root[data-view="settings"] :is(.setting-title,.setting-desc){line-height:1.45}
+#view-root[data-view] :is(button,a,input,select,textarea,[tabindex]):focus-visible{outline:3px solid var(--p);outline-offset:3px}
+#view-root[data-view="flashcards"] .srs-prompt-card{background:var(--h34-paper);border:1px solid var(--h34-edge);border-radius:23px;box-shadow:0 5px 0 var(--h34-edge),0 10px 22px var(--h34-shade)}
+#view-root[data-view="flashcards"] .srs-grade-row{gap:10px}
+#view-root[data-view="flashcards"] .srs-grade-btn{position:relative;min-height:68px;border:1px solid var(--h34-edge);border-radius:14px;padding:10px 8px;transition:border-color .15s,box-shadow .15s}
+#view-root[data-view="flashcards"] .srs-grade-btn[aria-pressed="true"]{border:2px solid var(--p);box-shadow:0 0 0 3px color-mix(in srgb,var(--p) 16%,transparent)}
+.hs-grade-key{font-size:11px;display:inline-flex;align-items:center;justify-content:center;background:var(--h34-paper);border:1px solid var(--h34-edge);border-radius:6px;min-width:19px;height:19px;margin-right:5px;font-weight:800;color:var(--ink)}
+.hs-recall-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:12px;border-top:1px solid var(--h34-edge)}
+.hs-recall-actions .btn-fc-primary{min-height:43px}
+.hs-recall-actions small{color:var(--muted);font-size:12px}
+@media(max-width:850px){
+ #view-root[data-view="statistics"] .stats-kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #view-root[data-view="statistics"] .charts-grid{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:600px){
+ #view-root:is([data-view="statistics"],[data-view="settings"],[data-view="review"],[data-view="custom-practice"],[data-view="classes"],[data-view="exercises"],[data-view="exercise-detail"],[data-view="exercise-result"],[data-view="personal-review"],[data-view="my-library"],[data-view="learning-report"],[data-view="more"]) :is(.stats-top-bar,.study-heading,.section-header:first-child,.h3-pagehero,.h5-page-hero){padding:17px!important;gap:12px!important;margin-bottom:16px!important}
+ #view-root[data-view="statistics"] .stats-kpi-grid{gap:11px}
+ #view-root[data-view="statistics"] .kpi-card{padding:12px}
+ #view-root[data-view="statistics"] .stats-tabs{width:100%}
+ #view-root[data-view="classes"] .study-class-entry{padding:16px}
+ #view-root[data-view="classes"] .study-class-form{display:grid;grid-template-columns:minmax(0,1fr)}
+ #view-root[data-view="classes"] .study-class-form :is(input,button){width:100%}
+ #view-root[data-view="settings"] .setting-row{flex-wrap:wrap}
+ #view-root[data-view="flashcards"] .srs-grade-row{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .hs-recall-actions .btn-fc-primary{width:100%}
+}
+
 </style>
 </head>
 <body>
@@ -10370,6 +10448,7 @@ function parseGrammarSegments(raw, english, fallback) {
               });
               return;
             }
+            if(FlashcardEngine.state().screen==='recall-session' && FlashcardEngine.state().recall?.index < FlashcardEngine.state().recall?.queue.length){FlashcardEngine.saveRecallSession();}
             if (FlashcardEngine.previewSeq && FlashcardEngine.previewSeq.playing) {
               FlashcardEngine.stopPreviewSeq();
             }
@@ -10687,13 +10766,14 @@ function parseGrammarSegments(raw, english, fallback) {
 
           const root = document.getElementById('view-root');
           if (!root) return;
+          root.dataset.view=AppState.currentView;
 
-          const dataViews=['home','courses','course-detail','custom-practice','classes','exercises','review','vocabulary','flashcards','statistics','dictation','results','lesson-review','personal-review','my-library','learning-report'];
+          const dataViews=['home','courses','course-detail','custom-practice','classes','exercises','review','vocabulary','flashcards','dictation','results','lesson-review','personal-review','my-library'];
           if(dataViews.includes(AppState.currentView)&&AppState.data.source==='loading'){
             root.className='container';root.innerHTML=StudyUI.loading();refreshIcons();return;
           }
           const requiresCourses = ['course-detail','custom-practice','dictation','results'].includes(AppState.currentView);
-          if ((requiresCourses||['review','vocabulary','flashcards','statistics'].includes(AppState.currentView)) && AppState.data.source === 'error' && AppState.data.courses.length === 0) {
+          if ((requiresCourses||['review','vocabulary','flashcards'].includes(AppState.currentView)) && AppState.data.source === 'error' && AppState.data.courses.length === 0) {
             root.className = 'container';
             root.innerHTML = this.renderEmptyOrErrorState(
               '	Không thể tải dữ liệu bài học',
@@ -12893,7 +12973,7 @@ function parseGrammarSegments(raw, english, fallback) {
             const p = JSON.parse(raw);
             if (!p || !Array.isArray(p.queueIds) || !p.queueIds.length) return null;
             const map = this.getAllAvailableItemsMap();
-            const queue = p.queueIds.map(id => {
+            const resolvedItems = p.queueIds.map(id => {
               const found = map.get(id);
               if (found) return found;
               const rec = AppState.vocabSRS && AppState.vocabSRS[id];
@@ -12901,8 +12981,10 @@ function parseGrammarSegments(raw, english, fallback) {
                 id, phrase: rec.phrase, english: rec.english || '', vietnamese: rec.vietnamese || '',
                 courseId: rec.courseId || '', courseName: rec.courseName || 'Ôn tập', lessonName: rec.lessonName || ''
               } : null;
-            }).filter(Boolean);
-            const idx = Math.max(0, Number(p.index) || 0);
+            });
+            const oldIndex = Math.max(0,Number(p.index)||0);
+            const idx=resolvedItems.slice(0,oldIndex).filter(Boolean).length;
+            const queue=resolvedItems.filter(Boolean);
             if (!queue.length || idx >= queue.length) return null;
             return {
               title: p.title || 'Henglish Recall',
@@ -13001,6 +13083,7 @@ function parseGrammarSegments(raw, english, fallback) {
           rc.picked = null;
           rc.hintShown = false;
           rc.checked = null;
+          rc.selectedGrade=null;
         },
         /* ---------- STEP 3 MATCH ---------- */
         initMatch(roundIdx) {
@@ -14238,9 +14321,10 @@ function parseGrammarSegments(raw, english, fallback) {
           const g = splitVocabGloss(it.phrase);
           const en = g.en || it.phrase;
           const rec = this.getRecord(it.id);
-          const pct = Math.round(((rc.index + 1) / rc.queue.length) * 100);
+          const pct = Math.round((rc.index / rc.queue.length) * 100);
           const intervals = [1, 2, 3, 4].map(q => this.formatInterval(this.computeNextSRS(rec, q).intervalDays));
           const qLabels = ['Quên', 'Khó', 'Tốt', 'Dễ'];
+          const selectedGrade = rc.selectedGrade || (rc.checked === true ? 3 : rc.checked === false ? 2 : 1);
 
           let interactionHtml = '';
           if (ch.type === 'type') {
@@ -14301,8 +14385,9 @@ function parseGrammarSegments(raw, english, fallback) {
                 (it.vietnamese ? '<div style="font-size:13px;color:var(--muted)">' + escapeHtml(it.vietnamese) + '</div>' : '') +
               '</div>' +
               (ch.type === 'grammar_role' && ch.fullSentence && typeof GrammarAnalysis !== 'undefined' ? '<div class="srs-grammar-wrap">' + GrammarAnalysis.render(ch.fullSentence) + (ch.note ? '<p style="font-size:12.5px;color:var(--muted);margin:10px 0 0"><strong>Ghi chú:</strong> ' + escapeHtml(ch.note) + '</p>' : '') + '</div>' : '') +
-              '<div style="font-size:12.5px;color:var(--muted);font-weight:600">Bạn nhớ mục này tốt đến mức nào? (Phím 1–4)</div>' +
-              '<div class="srs-grade-row">' + [1, 2, 3, 4].map((q, qi) => '<button type="button" class="srs-grade-btn" data-q="' + q + '" data-srs-grade="' + q + '"><strong>' + qLabels[qi] + '</strong><small>' + intervals[qi] + '</small></button>').join('') + '</div>'
+              '<div style="font-size:13px;color:var(--muted);font-weight:700">Bạn nhớ mục này tốt đến mức nào?</div>' +
+              '<div class="srs-grade-row" role="group" aria-label="Mức độ ghi nhớ">' + [1, 2, 3, 4].map((q, qi) => '<button type="button" class="srs-grade-btn" aria-pressed="' + (selectedGrade === q) + '" data-q="' + q + '" data-srs-grade="' + q + '"><strong><span class="hs-grade-key">' + q + '</span>' + qLabels[qi] + '</strong><small>' + intervals[qi] + '</small></button>').join('') + '</div>' +
+              '<div class="hs-recall-actions"><small>Phím 1–4 chọn mức nhớ · Enter xác nhận mức đang chọn</small><button type="button" class="btn-fc-primary" data-srs-next>' + (rc.index === rc.queue.length-1 ? 'Hoàn thành ôn tập' : 'Câu tiếp theo') + ' ' + renderSvgIcon('arrow-right',{width:16,height:16}) + '</button></div>'
             : '';
 
           return '<div class="fc-shell">' +
@@ -14350,7 +14435,7 @@ function parseGrammarSegments(raw, english, fallback) {
         },
         bind() {
           document.addEventListener('click', e => {
-            const t = e.target.closest('[data-fc-speak-text],[data-fc-preview-play-all],[data-fc-mode],[data-fc-toggle-course],[data-fc-open-lesson],[data-fc-open-saved],[data-fc-open-due],[data-fc-back],[data-fc-step],[data-fc-complete-step],[data-fc-grade],[data-fc-nav],[data-fc-match-left],[data-fc-match-right],[data-fc-match-round],[data-fc-quiz-opt],[data-fc-quiz-next],[data-fc-retry-test-weak],[data-fc-to-recall],[data-fc-test-mode],[data-fc-test-count],[data-fc-test-type],[data-fc-test-preset],[data-fc-test-start],[data-fc-test-setup],[data-fc-test-opt],[data-fc-test-tf],[data-fc-test-check-type],[data-fc-test-check-dict],[data-fc-test-hint],[data-fc-test-match-left],[data-fc-test-match-right],[data-fc-test-next],[data-fc-exam-jump],[data-fc-exam-opt],[data-fc-exam-tf],[data-fc-exam-clear],[data-fc-exam-reset],[data-fc-exam-submit],[data-srs-mode],[data-srs-format],[data-srs-switch-format],[data-srs-reveal],[data-srs-skip-reveal],[data-srs-opt],[data-srs-tf],[data-srs-check-dict],[data-srs-hint],[data-srs-grade],[data-srs-pause],[data-srs-resume-saved],[data-srs-discard-saved],#fc-flip-scene');
+            const t = e.target.closest('[data-fc-speak-text],[data-fc-preview-play-all],[data-fc-mode],[data-fc-toggle-course],[data-fc-open-lesson],[data-fc-open-saved],[data-fc-open-due],[data-fc-back],[data-fc-step],[data-fc-complete-step],[data-fc-grade],[data-fc-nav],[data-fc-match-left],[data-fc-match-right],[data-fc-match-round],[data-fc-quiz-opt],[data-fc-quiz-next],[data-fc-retry-test-weak],[data-fc-to-recall],[data-fc-test-mode],[data-fc-test-count],[data-fc-test-type],[data-fc-test-preset],[data-fc-test-start],[data-fc-test-setup],[data-fc-test-opt],[data-fc-test-tf],[data-fc-test-check-type],[data-fc-test-check-dict],[data-fc-test-hint],[data-fc-test-match-left],[data-fc-test-match-right],[data-fc-test-next],[data-fc-exam-jump],[data-fc-exam-opt],[data-fc-exam-tf],[data-fc-exam-clear],[data-fc-exam-reset],[data-fc-exam-submit],[data-srs-mode],[data-srs-format],[data-srs-switch-format],[data-srs-reveal],[data-srs-skip-reveal],[data-srs-opt],[data-srs-tf],[data-srs-check-dict],[data-srs-hint],[data-srs-grade],[data-srs-next],[data-srs-pause],[data-srs-resume-saved],[data-srs-discard-saved],#fc-flip-scene');
             if (!t) return;
             const st = this.state();
 
@@ -14388,6 +14473,7 @@ function parseGrammarSegments(raw, english, fallback) {
             if (t.hasAttribute('data-fc-open-saved')) { this.openSavedDeck(); return; }
             if (t.hasAttribute('data-fc-open-due')) { this.openDueRecall(); return; }
             if (t.hasAttribute('data-fc-back')) {
+              if(st.screen==='recall-session' && st.recall?.index < st.recall?.queue.length)this.saveRecallSession();
               this.confirmLeaveExam(() => { this.stopPreviewSeq(); st.screen = 'catalog'; UIEngine.render(); });
               return;
             }
@@ -14678,10 +14764,6 @@ function parseGrammarSegments(raw, english, fallback) {
               const expected = ch ? ch.en : (splitVocabGloss(rc.queue[rc.index].phrase).en || '');
               rc.checked = AnswerEngine.normalizeText(rc.typed, false, true) === AnswerEngine.normalizeText(expected, false, true);
               rc.revealed = true;
-              if (ch && ch.skill && rc.bySkill[ch.skill]) {
-                rc.bySkill[ch.skill].total++;
-                if (rc.checked) rc.bySkill[ch.skill].ok++;
-              }
               UIEngine.render(); return;
             }
             if (t.hasAttribute('data-srs-opt')) {
@@ -14690,10 +14772,6 @@ function parseGrammarSegments(raw, english, fallback) {
               rc.picked = oi;
               rc.checked = !!(ch && ch.options[oi] && ch.options[oi].correct);
               rc.revealed = true;
-              if (ch && ch.skill && rc.bySkill[ch.skill]) {
-                rc.bySkill[ch.skill].total++;
-                if (rc.checked) rc.bySkill[ch.skill].ok++;
-              }
               UIEngine.render(); return;
             }
             if (t.hasAttribute('data-srs-tf')) {
@@ -14702,10 +14780,6 @@ function parseGrammarSegments(raw, english, fallback) {
               rc.picked = pick;
               rc.checked = pick === ch.isTrue;
               rc.revealed = true;
-              if (ch && ch.skill && rc.bySkill[ch.skill]) {
-                rc.bySkill[ch.skill].total++;
-                if (rc.checked) rc.bySkill[ch.skill].ok++;
-              }
               UIEngine.render(); return;
             }
             if (t.hasAttribute('data-srs-check-dict')) {
@@ -14719,10 +14793,6 @@ function parseGrammarSegments(raw, english, fallback) {
               rc.dictResults = results;
               rc.checked = allOk;
               rc.revealed = true;
-              if (ch.skill && rc.bySkill[ch.skill]) {
-                rc.bySkill[ch.skill].total++;
-                if (allOk) rc.bySkill[ch.skill].ok++;
-              }
               UIEngine.render(); return;
             }
             if (t.hasAttribute('data-srs-pause')) {
@@ -14744,9 +14814,17 @@ function parseGrammarSegments(raw, english, fallback) {
               return;
             }
             if (t.hasAttribute('data-srs-grade')) {
-              const rc = st.recall; if (!rc) return;
-              const q = Number(t.getAttribute('data-srs-grade'));
-              const it = rc.queue[rc.index];
+              const rc = st.recall; if (!rc || !rc.revealed) return;
+              rc.selectedGrade=Number(t.getAttribute('data-srs-grade'));
+              document.querySelectorAll('[data-srs-grade]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.srsGrade)===rc.selectedGrade)));
+              return;
+            }
+            if (t.hasAttribute('data-srs-next')) {
+              const rc=st.recall; if(!rc || !rc.revealed || !rc.queue[rc.index])return;
+              const q=rc.selectedGrade || (rc.checked===true?3:rc.checked===false?2:1);
+              const it=rc.queue[rc.index];
+              const skill=rc.challenge?.skill;
+              if(rc.checked!==null && skill && rc.bySkill[skill]){rc.bySkill[skill].total++;if(rc.checked)rc.bySkill[skill].ok++;}
               this.gradeSRS(it, q);
               rc.reviewed++;
               if (q === 1) rc.forgot++;
@@ -14807,9 +14885,28 @@ function parseGrammarSegments(raw, english, fallback) {
           });
 
           document.addEventListener('keydown', e => {
-            if (AppState.currentView !== 'flashcards') return;
+            if (AppState.currentView !== 'flashcards' || e.defaultPrevented || e.isComposing || e.repeat || ['settings-modal','shortcuts-modal','confirm-modal','sentence-drawer','image-lightbox'].some(id=>{const m=document.getElementById(id);return m&&!m.classList.contains('hidden');}) || document.querySelector('dialog[open]')) return;
             const st = this.state();
             const inField = !!e.target.closest('input,textarea,select');
+            // Confirm a revealed Recall card before other handlers (including mini-dictation inputs).
+            if(st.screen==='recall-session' && st.recall?.revealed && !e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.shiftKey){
+              if(e.key==='Enter' && !e.target.closest('a,textarea,select,[contenteditable=true]')){
+                const focused=e.target.closest('button');
+                if(!focused || focused.matches('[data-srs-grade],[data-srs-next]')){
+                  e.preventDefault();document.querySelector('[data-srs-next]')?.click();return;
+                }
+              }
+              if(/^[1-4]$/.test(e.key)&&!inField){
+                e.preventDefault();document.querySelector('[data-srs-grade="'+e.key+'"]')?.click();return;
+              }
+            }
+            if(!inField && !e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.shiftKey && /^[1-4]$/.test(e.key)){
+              let selector='';
+              if(st.screen==='recall-session' && st.recall && !st.recall.revealed)selector='[data-srs-opt]';
+              else if(st.screen==='quiz' && st.quiz && st.quiz.picked===null)selector='[data-fc-quiz-opt]';
+              else if(st.screen==='summary' && st.test?.phase==='run' && !st.test.answered)selector='[data-fc-test-opt]';
+              if(selector){const b=document.querySelectorAll(selector)[Number(e.key)-1];if(b&&!b.disabled){e.preventDefault();b.click();return;}}
+            }
             // Quick audio shortcuts: R or Shift+Space (replay 1x), S or Alt+S (slow 0.72x)
             const wantReplay = (e.shiftKey && e.code === 'Space' && !e.ctrlKey && !e.metaKey)
               || (!inField && !e.ctrlKey && !e.metaKey && !e.altKey && (e.key === 'r' || e.key === 'R'));
@@ -14834,7 +14931,7 @@ function parseGrammarSegments(raw, english, fallback) {
               } else if (e.key === 'ArrowRight' && st.index < st.items.length - 1) {
                 st.index++; st.flipped = false; this._lastAutoSpeakKey = ''; UIEngine.render(); this.syncEnhancements();
               }
-            } else if (st.screen === 'quiz' && st.quiz && st.quiz.picked !== null && e.key === 'Enter' && !e.target.closest('button,a,select,textarea,input')) {
+            } else if (st.screen === 'quiz' && st.quiz && st.quiz.picked !== null && e.key === 'Enter' && !e.target.closest('button:not([data-fc-quiz-next]),a,select,textarea,input') && !e.ctrlKey && !e.metaKey && !e.altKey) {
               e.preventDefault();
               const nextBtn = document.querySelector('[data-fc-quiz-next]');
               if (nextBtn) nextBtn.click();
@@ -14864,9 +14961,6 @@ function parseGrammarSegments(raw, english, fallback) {
               if (e.target.id === 'srs-type-input' && e.key === 'Enter') {
                 e.preventDefault();
                 const btn = document.querySelector('[data-srs-reveal]');
-                if (btn) btn.click();
-              } else if (st.recall.revealed && ['1','2','3','4'].includes(e.key) && !e.target.closest('input,textarea,select')) {
-                const btn = document.querySelector('[data-srs-grade="' + e.key + '"]');
                 if (btn) btn.click();
               }
             }
@@ -14926,7 +15020,8 @@ function parseGrammarSegments(raw, english, fallback) {
           ['Nghe lại từ / câu hiện tại', 'R', 'Shift+Space'],
           ['Nghe chậm (0.7×)', 'S', 'Alt+S'],
           ['Kiểm tra đáp án / qua ô tiếp / sang câu kế', 'Enter'],
-          ['Chấm mức độ nhớ trong Henglish Recall', '1–4']
+          ['Chọn mức độ nhớ trong Henglish Recall', '1–4'],
+          ['Xác nhận mức nhớ và sang câu tiếp theo', 'Enter']
         ];
 
         const authorImg = 'https://res.cloudinary.com/dhxf4lkiu/image/upload/v1797645566/IMG_4964_jbeesn.jpg';
@@ -16032,7 +16127,7 @@ function parseGrammarSegments(raw, english, fallback) {
               '<p class="section-subtitle">Tùy chỉnh giọng đọc, trải nghiệm nghe chép, phím tắt và sao lưu dữ liệu</p>' +
             '</div>' +
           '</div>' +
-          '<div style="display:flex;flex-direction:column;gap:20px;max-width:860px">' +
+          '<div class="hs-settings-layout" style="display:flex;flex-direction:column;gap:20px;max-width:860px">' +
             this.renderSettingsGroupsHTML(false) +
           '</div>';
       };
@@ -17335,7 +17430,7 @@ function parseGrammarSegments(raw, english, fallback) {
           const admComposer=activeAdm?`<div class="adm-composer" id="adm-composer"><div class="adm-composer-head"><div><h3>Gợi ý tin nhắn lớp ${escapeHtml(activeAdm.name)}</h3><p>Chọn hình thức học phù hợp rồi sao chép để gửi qua Zalo hoặc Facebook Đào Hân bên dưới.</p></div><button type="button" class="btn btn-outline btn-sm" data-adm-close aria-label="Đóng">${this.icon('x',14)} Đóng</button></div><div class="adm-composer-grid"><div><span class="adm-pick-label">Hình thức học</span><div class="adm-format-toggle">${activeAdm.formats.map(f=>`<button type="button" class="adm-fmt-btn ${this.admFormat===f?'is-active':''}" data-adm-format="${escapeHtml(f)}">${escapeHtml(f)}</button>`).join('')}</div></div><div><label class="adm-pick-label" for="adm-goal-input">Mục tiêu / trình độ hiện tại (tùy chọn)</label><input id="adm-goal-input" class="adm-goal-input" type="text" maxlength="160" placeholder="Ví dụ: đang ở mức nền tảng, mục tiêu 6.5 sau 6 tháng..." value="${escapeHtml(this.admGoal||'')}"></div></div><div class="adm-preview" id="adm-preview-text">${escapeHtml(this.buildAdmissionMessage(activeAdm,this.admFormat,this.admGoal))}</div><div class="adm-composer-foot"><small>Sao chép nhanh rồi gửi trực tiếp qua Zalo hoặc Facebook.</small><button type="button" class="btn btn-primary btn-sm" data-adm-copy>${this.icon('copy',14)} Sao chép nội dung</button></div></div>`:'';
           const admContact=`<div class="adm-contact-card" id="adm-contact-card"><div class="adm-qr-panel"><div class="adm-qr-frame" data-lightbox-src="${escapeHtml(contact.zaloQr)}" title="Chạm để phóng to mã QR Zalo"><img src="${escapeHtml(contact.zaloQr)}" alt="Mã QR liên hệ Zalo" loading="lazy"></div><button type="button" class="adm-qr-caption" data-lightbox-src="${escapeHtml(contact.zaloQr)}">${this.icon('maximize-2',12)}<span>Phóng to mã QR Zalo</span></button></div><div class="adm-contact-body"><span class="adm-contact-kicker">${this.icon('send',11)} Kết nối trực tiếp</span><h3>Trao đổi lộ trình qua Zalo hoặc Facebook</h3><p>Quét mã QR Zalo bên cạnh để nhắn tin nhanh, hoặc kết nối trực tiếp qua Facebook <strong>${escapeHtml(contact.fbName)}</strong> để hỏi thêm về học phí, lịch học và hình thức 1–1 / 1–2.</p><div class="adm-channels"><button type="button" class="adm-channel is-zalo" data-lightbox-src="${escapeHtml(contact.zaloQr)}"><span class="adm-channel-icon">${zaloMark}</span><span class="adm-channel-copy"><strong>Zalo</strong><span>Quét mã QR để kết bạn &amp; nhắn tin</span></span><span class="adm-channel-arrow">${this.icon('maximize-2',15)}</span></button><a class="adm-channel is-fb" href="${escapeHtml(contact.fbUrl)}" target="_blank" rel="noopener noreferrer"><span class="adm-channel-icon">${fbMark}</span><span class="adm-channel-copy"><strong>Facebook · ${escapeHtml(contact.fbName)}</strong><span>${escapeHtml(contact.fbHandle)}</span></span><span class="adm-channel-arrow">${this.icon('arrow-right',15)}</span></a></div></div></div>`;
           const admSection=`<section class="adm-section" aria-label="Các lớp đang tuyển sinh"><div class="adm-head"><div><h2>Các lớp đang tuyển sinh</h2><p>Lộ trình gọn gàng, theo sát năng lực từng học viên — ưu tiên học hiểu bản chất và thực hành đều.</p></div><div class="adm-format-note">Hình thức: <span>1–1</span><span>1–2</span><span>Nhóm nhỏ</span></div></div><div class="adm-grid">${admCards}</div>${admComposer}${admContact}</section>`;
-          return `<div class="study-shell">${this.head('Classes','Không gian học dành riêng cho học viên. Sử dụng mã lớp được giáo viên cung cấp để bắt đầu.')}${this.dataNotice()}<section class="study-class-entry"><div style="display:flex;gap:12px;align-items:center"><span class="study-choice-icon" style="background:#d5ebcc;color:#1e5c46">${this.icon('users',23)}</span><div><h2>Tham gia lớp học</h2><p>${escapeHtml(state)}</p></div></div><form id="class-enrollment-form" class="study-class-form" autocomplete="off"><label for="class-enrollment-key" style="width:100%">Enrollment key</label><input class="study-class-input" id="class-enrollment-key" type="password" inputmode="text" autocapitalize="characters" autocomplete="off" spellcheck="false" maxlength="128" required placeholder="Nhập mã lớp được cấp" ${enabled?'':'disabled'}><button type="submit" class="btn btn-primary" id="class-join-btn" ${!enabled||ClassAccess.pending?'disabled':''}>${ClassAccess.pending?'Đang xác minh...':'Xác nhận mã'}</button></form><div id="class-status" class="study-class-status" data-kind="${escapeHtml(ClassAccess.messageKind)}" role="status" aria-live="polite">${escapeHtml(ClassAccess.message||'')}</div></section><section class="study-section"><div class="study-section-head"><h2>Lớp của tôi (${classes.length})</h2><button class="btn btn-outline btn-sm" data-empty-action="refresh-data">${this.icon('refresh-cw',15)} Làm mới</button></div>${rows||this.info('Bạn chưa tham gia lớp nào. Nhập mã hợp lệ để học nội dung giáo viên đã gán.')}</section>${admSection}</div>`;
+          return `<div class="study-shell">${this.head('Lớp học','Không gian học dành riêng cho học viên. Sử dụng mã lớp được giáo viên cung cấp để bắt đầu.')}${this.dataNotice()}<section class="study-class-entry"><div style="display:flex;gap:12px;align-items:center"><span class="study-choice-icon" style="background:#d5ebcc;color:#1e5c46">${this.icon('users',23)}</span><div><h2>Tham gia lớp học</h2><p>${escapeHtml(state)}</p></div></div><form id="class-enrollment-form" class="study-class-form" autocomplete="off"><label for="class-enrollment-key" style="width:100%">Mã tham gia lớp</label><input class="study-class-input" id="class-enrollment-key" type="password" inputmode="text" autocapitalize="characters" autocomplete="off" spellcheck="false" maxlength="128" required placeholder="Nhập mã lớp được cấp" ${enabled?'':'disabled'}><button type="submit" class="btn btn-primary" id="class-join-btn" ${!enabled||ClassAccess.pending?'disabled':''}>${ClassAccess.pending?'Đang xác minh...':'Xác nhận mã'}</button></form><div id="class-status" class="study-class-status" data-kind="${escapeHtml(ClassAccess.messageKind)}" role="status" aria-live="polite">${escapeHtml(ClassAccess.message||'')}</div></section><section class="study-section"><div class="study-section-head"><h2>Lớp của tôi (${classes.length})</h2><button class="btn btn-outline btn-sm" data-empty-action="refresh-data">${this.icon('refresh-cw',15)} Làm mới</button></div>${rows||this.info('Bạn chưa tham gia lớp nào. Nhập mã hợp lệ để học nội dung giáo viên đã gán.')}</section>${admSection}</div>`;
         },
         more(){const links=[['focus','clock','Không gian tập trung','focus'],['continue','play-circle','Tiếp tục học','dictation'],['custom-practice','compass','Luyện tập tùy chỉnh','compass'],['review','rotate-ccw','Ôn tập & lỗi sai','review'],['saved','bookmark','Câu đã lưu','saved'],['vocabulary','book-open','Sổ tay từ vựng','vocab'],['flashcards','layers','Flashcards','flashcards'],['statistics','bar-chart-3','Thống kê','stats'],['settings','settings','Cài đặt','settings'],['about','info','About HENGLISH','about']];return `<div class="study-shell">${this.head('Thư viện & công cụ','Quản lý học tập và các công cụ cá nhân.')}<div class="study-course-grid">${links.map(([route,icon,name,tone])=>`<button class="study-choice" data-route="${route}" data-nav-tone="${tone}"><span class="study-choice-icon">${this.icon(icon,23)}</span><strong>${name}</strong><span class="study-choice-check">${this.icon('arrow-right',17)}</span></button>`).join('')}</div></div>`;}
       };
@@ -18502,7 +18597,7 @@ function parseGrammarSegments(raw, english, fallback) {
         bookmark(id){return '<button type="button" class="icon-btn h3-bookmark '+(AppState.bookmarks[id]?'active':'')+'" data-h3-bookmark="'+escapeHtml(id)+'" aria-label="'+(AppState.bookmarks[id]?'Bỏ lưu câu':'Lưu câu')+'" title="'+(AppState.bookmarks[id]?'Bỏ lưu câu':'Lưu câu')+'">'+this.icon('bookmark',18)+'</button>';},
         openQueue(filter='due'){this.queueFilter=filter;this.queuePage=0;Router.navigate('personal-review');},
         queueHTML(){const all=this.dueRows(this.queueFilter),pageSize=20,pages=Math.max(1,Math.ceil(all.length/pageSize));this.queuePage=Math.max(0,Math.min(pages-1,this.queuePage));const due=this.dueRows().length;
-          return '<div class="h3-queue"><div class="h3-pagehero"><div><p class="h3-kicker">Ôn tập cá nhân</p><h1>Review Queue</h1><p>'+due+' câu cần ôn · Lịch nhắc dựa trên độ tự tin và kết quả luyện tập.</p><button class="btn btn-primary" data-h3-queue-start '+(!all.length?'disabled':'')+'>Luyện '+Math.min(20,all.length)+' câu '+this.icon('arrow-right',17)+'</button></div><div class="h3-art h3-art-3"></div></div><div class="h3-tabs">'+[['due','Đến hạn'],['upcoming','Sắp tới'],['saved','Đã lưu'],['all','Tất cả']].map(([k,v])=>'<button data-h3-filter="'+k+'" class="'+(this.queueFilter===k?'active':'')+'">'+v+'</button>').join('')+'</div><div class="h3-queue-list">'+(all.length?all.slice(this.queuePage*pageSize,(this.queuePage+1)*pageSize).map(x=>{const s=x.meta.sentence;return '<article class="h3-queue-row"><div class="h3-q-main"><small>'+escapeHtml(x.meta.lesson?.name||'Dictation')+' · '+(x.due>Date.now()?'Ôn '+new Date(x.due).toLocaleDateString('vi-VN'):'Sẵn sàng ôn')+'</small><details><summary>Xem transcript</summary><strong>'+escapeHtml(s.english)+'</strong><p>'+escapeHtml(s.vietnamese||'')+'</p></details>'+this.rating(x.id)+'</div><button class="icon-btn" data-h3-speak="'+escapeHtml(x.id)+'" aria-label="Nghe câu">'+this.icon('volume-2')+'</button>'+this.bookmark(x.id)+'</article>';}).join(''):'<div class="h3-empty"><div class="h3-art h3-art-5"></div><h2>Chưa có câu trong danh sách này</h2><p>Học một bài hoặc đánh giá độ tự tin để tạo lịch ôn.</p><button class="btn btn-primary" data-route="courses">Khám phá bài học</button></div>')+'</div>'+(pages>1?'<div class="hen2-pagination"><button class="btn btn-outline" data-h3-queue-page="-1" '+(!this.queuePage?'disabled':'')+'>Trước</button><span>'+(this.queuePage+1)+' / '+pages+'</span><button class="btn btn-outline" data-h3-queue-page="1" '+(this.queuePage===pages-1?'disabled':'')+'>Sau</button></div>':'')+'</div>';
+          return '<div class="h3-queue"><div class="h3-pagehero"><div><p class="h3-kicker">Ôn tập cá nhân</p><h1>Hàng đợi ôn tập</h1><p>'+due+' câu cần ôn · Lịch nhắc dựa trên độ tự tin và kết quả luyện tập.</p><button class="btn btn-primary" data-h3-queue-start '+(!all.length?'disabled':'')+'>Luyện '+Math.min(20,all.length)+' câu '+this.icon('arrow-right',17)+'</button></div><div class="h3-art h3-art-3"></div></div><div class="h3-tabs">'+[['due','Đến hạn'],['upcoming','Sắp tới'],['saved','Đã lưu'],['all','Tất cả']].map(([k,v])=>'<button data-h3-filter="'+k+'" class="'+(this.queueFilter===k?'active':'')+'">'+v+'</button>').join('')+'</div><div class="h3-queue-list">'+(all.length?all.slice(this.queuePage*pageSize,(this.queuePage+1)*pageSize).map(x=>{const s=x.meta.sentence;return '<article class="h3-queue-row"><div class="h3-q-main"><small>'+escapeHtml(x.meta.lesson?.name||'Dictation')+' · '+(x.due>Date.now()?'Ôn '+new Date(x.due).toLocaleDateString('vi-VN'):'Sẵn sàng ôn')+'</small><details><summary>Xem transcript</summary><strong>'+escapeHtml(s.english)+'</strong><p>'+escapeHtml(s.vietnamese||'')+'</p></details>'+this.rating(x.id)+'</div><button class="icon-btn" data-h3-speak="'+escapeHtml(x.id)+'" aria-label="Nghe câu">'+this.icon('volume-2')+'</button>'+this.bookmark(x.id)+'</article>';}).join(''):'<div class="h3-empty"><div class="h3-art h3-art-5"></div><h2>Chưa có câu trong danh sách này</h2><p>Học một bài hoặc đánh giá độ tự tin để tạo lịch ôn.</p><button class="btn btn-primary" data-route="courses">Khám phá bài học</button></div>')+'</div>'+(pages>1?'<div class="hen2-pagination"><button class="btn btn-outline" data-h3-queue-page="-1" '+(!this.queuePage?'disabled':'')+'>Trước</button><span>'+(this.queuePage+1)+' / '+pages+'</span><button class="btn btn-outline" data-h3-queue-page="1" '+(this.queuePage===pages-1?'disabled':'')+'>Sau</button></div>':'')+'</div>';
         },
         startQueue(){const ids=this.dueRows(this.queueFilter).slice(0,20).map(x=>x.id);if(!ids.length)return;Hen2.stop();Hen2.cursor=0;Hen2.review={courseId:null,lessonId:null,ids,checked:null,tab:'all',en:false,vi:false,page:0,back:'personal-review',title:'Ôn theo lịch cá nhân'};Router.navigate('lesson-review');},
         next(){const saved=StorageService.loadSavedSession();if(saved&&!saved.isCompleted&&saved.sentenceIds?.length&&saved.sentenceIds.every(id=>findSentenceMeta(id)))return {title:saved.title||'Bài học đang dở',sub:'Tiếp tục từ câu '+(Number(saved.sentenceIndex||0)+1),action:'data-route="continue"',label:'Tiếp tục học'};
@@ -18637,12 +18732,12 @@ function parseGrammarSegments(raw, english, fallback) {
           if(this.libraryTab==='saved')body='<div class="h5-list">'+(saved.length?saved.map(m=>'<article><div><strong>'+escapeHtml(m.sentence.english)+'</strong><p>'+escapeHtml(m.sentence.vietnamese||'')+'</p></div><button class="icon-btn" data-h5-listen="'+escapeHtml(m.sentence.id)+'" aria-label="Nghe câu">'+this.icon('volume-2')+'</button><button class="icon-btn" data-h5-note-sentence="'+escapeHtml(m.sentence.id)+'" aria-label="Ghi chú">'+this.icon('edit-3')+'</button>'+Hen3.bookmark(m.sentence.id)+'</article>').join(''):'<p>Chưa lưu câu.</p>')+'</div>';
           if(this.libraryTab==='notes')body='<button class="btn btn-primary" data-h5-note-new>'+this.icon('plus',16)+' Thêm ghi chú</button><div class="h5-list">'+notes.map(n=>'<article><div><strong>'+escapeHtml(n.title)+'</strong><p class="h5-note-text">'+escapeHtml(n.text)+'</p><small>'+new Date(n.at).toLocaleDateString('vi-VN')+'</small></div><button class="icon-btn" data-h5-note-edit="'+escapeHtml(n.id)+'" aria-label="Sửa">'+this.icon('edit-3')+'</button><button class="icon-btn" data-h5-note-delete="'+escapeHtml(n.id)+'" aria-label="Xóa">'+this.icon('trash-2')+'</button></article>').join('')+oldNotes.map(([id,t])=>'<article><div><strong>'+escapeHtml(findSentenceMeta(id).sentence.english)+'</strong><p class="h5-note-text">'+escapeHtml(t)+'</p><small>Ghi chú Dictation</small></div><button class="icon-btn" data-h5-note-sentence="'+escapeHtml(id)+'" aria-label="Ghi chú mới">'+this.icon('edit-3')+'</button></article>').join('')+'</div>';
           if(this.libraryTab==='vocab')body='<div class="h5-empty"><h3>Sổ tay từ vựng</h3><p>Mở kho từ vựng đã lưu và hệ thống Recall.</p><button class="btn btn-primary" data-route="vocabulary">Mở từ vựng</button><button class="btn btn-outline" data-route="flashcards">Flashcards</button><button class="btn btn-outline" data-h5-note-word>Ghi chú từ vựng</button></div>';
-          return '<div class="h5-page"><div class="h5-page-hero"><div><h1>My Library</h1><p>Khóa học yêu thích, câu đã lưu và ghi chú của bạn.</p></div>'+Hen4.image(0)+'</div><div class="h3-tabs">'+[['favorites','Yêu thích ('+fav.length+')'],['saved','Câu đã lưu ('+saved.length+')'],['notes','Ghi chú ('+(notes.length+oldNotes.length)+')'],['vocab','Từ vựng']].map(([k,l])=>'<button class="'+(this.libraryTab===k?'active':'')+'" data-h5-library-tab="'+k+'">'+l+'</button>').join('')+'</div>'+body+'</div>';
+          return '<div class="h5-page"><div class="h5-page-hero"><div><h1>Thư viện cá nhân</h1><p>Khóa học yêu thích, câu đã lưu và ghi chú của bạn.</p></div>'+Hen4.image(0)+'</div><div class="h3-tabs">'+[['favorites','Yêu thích ('+fav.length+')'],['saved','Câu đã lưu ('+saved.length+')'],['notes','Ghi chú ('+(notes.length+oldNotes.length)+')'],['vocab','Từ vựng']].map(([k,l])=>'<button class="'+(this.libraryTab===k?'active':'')+'" data-h5-library-tab="'+k+'">'+l+'</button>').join('')+'</div>'+body+'</div>';
         },
         date(offset){const d=new Date();d.setDate(d.getDate()+offset);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');},
         reportDay(date){const row=(AppState.history||[]).find(x=>x.date===date)||{},sessions=this.read().sessions.filter(s=>s.date===date);return {date,n:Array.isArray(row.practicedIds)&&row.practicedIds.length?row.practicedIds.length:Number(row.sentences)||0,mins:Math.floor((Number(row.timeSec)||0)/60),focus:sessions.reduce((n,s)=>n+s.minutes,0),acc:row.accuracyCount?Math.round((Number(row.totalAccuracy)||0)/row.accuracyCount):null};},
         reports(){const days=Array.from({length:7},(_,i)=>this.reportDay(this.date(i-6-this.period*7))),now=this.reportDay(this.date(0)),sum=k=>days.reduce((n,x)=>n+x[k],0),max=Math.max(1,...days.map(x=>x.n)),calendar=Array.from({length:84},(_,i)=>this.reportDay(this.date(i-83))),sessionCount=this.read().sessions.length;
-          return '<div class="h5-page"><div class="h5-page-hero"><div><h1>Learning report</h1><p>Hoạt động thực tế từ dữ liệu trên trình duyệt.</p></div>'+Hen4.image(5)+'</div><section><h2>Daily recap</h2><div class="h5-metrics">'+[['Câu luyện hôm nay',now.n],['Dictation (phút)',now.mins],['Focus (phút)',now.focus],['Độ chính xác',now.acc==null?'—':now.acc+'%']].map(([l,v])=>'<div><span>'+l+'</span><strong>'+v+'</strong></div>').join('')+'</div></section><section class="h5-report-card"><div class="h5-section-head"><div><h2>Weekly report</h2><small>'+days[0].date+' – '+days.at(-1).date+'</small></div><div><button class="btn btn-outline btn-sm" data-h5-week="1">‹</button> <button class="btn btn-outline btn-sm" data-h5-week="-1" '+(!this.period?'disabled':'')+'>›</button></div></div><div class="h5-metrics">'+[['Câu luyện',sum('n')],['Dictation (phút)',sum('mins')],['Focus (phút)',sum('focus')]].map(([l,v])=>'<div><span>'+l+'</span><strong>'+v+'</strong></div>').join('')+'</div><div class="h3-chart">'+days.map(d=>'<div><strong>'+d.n+'</strong><div><i style="height:'+(d.n/max*100)+'%"></i></div><small>'+d.date.slice(5)+'</small></div>').join('')+'</div></section><section class="h5-report-card"><h2>Learning calendar</h2><p class="h5-muted">12 tuần gần nhất · Mức độ dựa trên số câu đã luyện và phút Focus.</p><div class="h5-heatmap">'+calendar.map(d=>{const level=d.n||d.focus?Math.min(4,Math.max(1,Math.ceil((d.n+d.focus)/10))):0;return '<button class="h5-heat-cell l'+level+'" title="'+d.date+' · '+d.n+' câu, '+d.focus+' phút Focus" data-h5-day="'+d.date+'" aria-label="'+d.date+' '+d.n+' câu"></button>';}).join('')+'</div><div class="h5-heat-info" id="h5-heat-info">Chọn một ngày để xem hoạt động.</div><p class="h5-muted">Focus chi tiết: '+sessionCount+' phiên ghi nhận từ bản 3.2. Tổng số phiên cũ vẫn được giữ ở Focus Space.</p></section></div>';
+          return '<div class="h5-page"><div class="h5-page-hero"><div><h1>Báo cáo học tập</h1><p>Hoạt động thực tế từ dữ liệu trên trình duyệt.</p></div>'+Hen4.image(5)+'</div><section><h2>Tổng kết hôm nay</h2><div class="h5-metrics">'+[['Câu luyện hôm nay',now.n],['Dictation (phút)',now.mins],['Focus (phút)',now.focus],['Độ chính xác',now.acc==null?'—':now.acc+'%']].map(([l,v])=>'<div><span>'+l+'</span><strong>'+v+'</strong></div>').join('')+'</div></section><section class="h5-report-card"><div class="h5-section-head"><div><h2>Weekly report</h2><small>'+days[0].date+' – '+days.at(-1).date+'</small></div><div><button class="btn btn-outline btn-sm" data-h5-week="1">‹</button> <button class="btn btn-outline btn-sm" data-h5-week="-1" '+(!this.period?'disabled':'')+'>›</button></div></div><div class="h5-metrics">'+[['Câu luyện',sum('n')],['Dictation (phút)',sum('mins')],['Focus (phút)',sum('focus')]].map(([l,v])=>'<div><span>'+l+'</span><strong>'+v+'</strong></div>').join('')+'</div><div class="h3-chart">'+days.map(d=>'<div><strong>'+d.n+'</strong><div><i style="height:'+(d.n/max*100)+'%"></i></div><small>'+d.date.slice(5)+'</small></div>').join('')+'</div></section><section class="h5-report-card"><h2>Learning calendar</h2><p class="h5-muted">12 tuần gần nhất · Mức độ dựa trên số câu đã luyện và phút Focus.</p><div class="h5-heatmap">'+calendar.map(d=>{const level=d.n||d.focus?Math.min(4,Math.max(1,Math.ceil((d.n+d.focus)/10))):0;return '<button class="h5-heat-cell l'+level+'" title="'+d.date+' · '+d.n+' câu, '+d.focus+' phút Focus" data-h5-day="'+d.date+'" aria-label="'+d.date+' '+d.n+' câu"></button>';}).join('')+'</div><div class="h5-heat-info" id="h5-heat-info">Chọn một ngày để xem hoạt động.</div><p class="h5-muted">Focus chi tiết: '+sessionCount+' phiên ghi nhận từ bản 3.2. Tổng số phiên cũ vẫn được giữ ở Focus Space.</p></section></div>';
         },
         quickPool(){const all=AppState.data.courses||[],fav=this.read().favorites,p=Hen4.read(),regex={toeic:/toeic/i,ielts:/ielts/i,school:/thpt|school/i,general:/general|everyday|giao tiếp|\ba[12]\b/i}[p?.goal],rank=c=>(fav.includes(c.id)?3:0)+(regex?.test(c.name)?4:0),ordered=all.slice().sort((a,b)=>rank(b)-rank(a)),pool=[],seen=new Set(),add=m=>{const x=m?.sentence||m;if(x?.id&&!seen.has(x.id)&&findSentenceMeta(x.id)){seen.add(x.id);pool.push(x);}};Hen3.dueRows('due').forEach(x=>add(findSentenceMeta(x.id||x.sentenceId||x.sent?.id)));for(const c of ordered)for(const l of c.lessons)for(const s of l.sentences)if(!AppState.progress[s.id]?.isCompleted)add(s);for(const c of ordered)for(const l of c.lessons)l.sentences.forEach(add);return pool;},
         startQuick(n){let pool=this.quickPool().slice(0,n);if(!pool.length)return;this.close();const start=()=>DictationEngine.startSession({mode:'custom',title:'Luyện nhanh',subtitle:pool.length+' câu theo mục tiêu',sentences:pool});const saved=StorageService.loadSavedSession();if(saved&&!saved.isCompleted&&saved.sentenceIds?.length)showConfirm('Bắt đầu phiên luyện nhanh?','Phiên chưa xong sẽ không còn là phiên tiếp tục gần nhất. Tiến độ từng câu vẫn được giữ.',start);else start();},
@@ -18666,7 +18761,8 @@ function parseGrammarSegments(raw, english, fallback) {
       const h5Course=StudyUI.course.bind(StudyUI);
       StudyUI.course=function(c,i){return '<div class="h5-course-wrap">'+h5Course(c,i)+Hen5.favoriteButton(c.id)+'</div>';};
       const h5Settings=UIEngine.renderSettingsView.bind(UIEngine);
-      UIEngine.renderSettingsView=function(){return '<div class="h5-settings-tools"><button class="btn btn-outline" data-h5-panel="avatar">'+Hen5.avatarHTML('small')+' Avatar Studio</button><button class="btn btn-outline" data-h5-panel="theme">'+Hen5.icon('palette')+' Theme Studio</button></div>'+h5Settings();};
+      UIEngine.renderSettingsView=function(){return h5Settings().replace('<div class="hs-settings-layout"','<div class="h5-settings-tools"><button class="btn btn-outline" data-h5-panel="avatar">'+Hen5.avatarHTML('small')+' Avatar Studio</button><button class="btn btn-outline" data-h5-panel="theme">'+Hen5.icon('palette')+' Theme Studio</button></div><div class="hs-settings-layout"');};
+      /* legacy settings toolbar removed */
       const h5Vocab=UIEngine.renderVocabulary.bind(UIEngine);
       UIEngine.renderVocabulary=function(){return '<div class="h5-note-action"><button class="btn btn-outline btn-sm" data-h5-note-word>'+Hen5.icon('edit-3',15)+' Ghi chú từ vựng</button></div>'+h5Vocab();};
 
@@ -18807,7 +18903,7 @@ function parseGrammarSegments(raw, english, fallback) {
       const h33Render=UIEngine.render.bind(UIEngine);
       UIEngine.render=function(){const result=h33Render();if(Hen33.tourActive){if(AppState.currentView!=='home')Hen33.end(false);else Hen33.refreshTour();}else Hen33.schedule();return result;};
       const h33Settings=UIEngine.renderSettingsView.bind(UIEngine);
-      UIEngine.renderSettingsView=function(){return '<div class="h33-setting-guide"><button class="btn btn-outline" data-h33-tour-start>'+Hen33.icon('info',18)+' Xem lại hướng dẫn sử dụng</button></div>'+h33Settings();};
+      UIEngine.renderSettingsView=function(){const html=h33Settings();const header=html.match(/<div class="section-header"><div><h1[^>]*>Cài đặt<\/h1><p[^>]*>[\s\S]*?<\/p><\/div><\/div>/);const guide='<div class="h33-setting-guide"><button class="btn btn-outline" data-h33-tour-start>'+Hen33.icon('info',18)+' Xem lại hướng dẫn sử dụng</button></div>';return header?header[0]+guide+html.replace(header[0],''):guide+html;};
       const h33Reset=StorageService.resetAllData.bind(StorageService);
       StorageService.resetAllData=function(){h33Reset();Hen33.end(false);try{localStorage.removeItem(Hen33.checkKey);localStorage.removeItem(Hen33.tourKey);}catch(_){}};
       const h33Export=StorageService.exportAllJSON.bind(StorageService);
