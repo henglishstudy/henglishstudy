@@ -4,7 +4,7 @@
   <!-- 01. Meta tags -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>HENGLISH STUDY — 3.9</title>
+  <title>HENGLISH STUDY — 4.0</title>
   <meta name="description" content="Không gian học tiếng Anh HENGLISH STUDY: Dictation, bài tập, từ vựng, ôn tập cá nhân và lớp học." />
   <meta property="og:title" content="HENGLISH STUDY" />
   <meta property="og:description" content="Không gian luyện tiếng Anh với Dictation, từ vựng, bài tập và lớp học." />
@@ -2596,7 +2596,7 @@ body.focus-immersive .main-content{padding:0!important}
 body.focus-immersive #view-root{max-width:none}
 body.focus-immersive .focus-room{min-height:100dvh;border-radius:0}
 body.focus-immersive .focus-room-main{max-width:1250px}
-#content-protection-overlay{position:fixed;inset:0;z-index:2147483647!important;background:white!important;color:#202020!important;font:600 17px/1.55 system-ui,-apple-system,sans-serif;display:grid;place-items:center;text-align:center;padding:18px;outline:none}
+#content-protection-overlay{position:fixed;inset:0;z-index:2147483647!important;background:white!important;color:#202020!important;font:600 17px/1.55 var(--font-sans);display:grid;place-items:center;text-align:center;padding:18px;outline:none}
 #content-protection-overlay[hidden]{display:none!important}
 body.content-protected{overflow:hidden!important}
 body.content-protected #app{visibility:hidden!important;pointer-events:none!important}
@@ -6859,6 +6859,63 @@ html.dark .h39-page{--h39-route:#436f80;--h39-accent:#8acbdf}
  .hs-recall-actions .btn-fc-primary{width:100%}
 }
 
+
+/* 4.0 — one typography system, contrast-safe surfaces and distraction-free focus */
+:root{
+ --font-sans:'Nunito',system-ui,-apple-system,BlinkMacSystemFont,sans-serif;
+ --font-display:'Bricolage Grotesque','Nunito',system-ui,sans-serif;
+ --font-mono:var(--font-sans);
+ --font-reading:var(--font-sans);
+ --font-editorial:var(--font-sans);
+ --font-note:var(--font-sans);
+}
+body,button,input,select,textarea,option,summary,dialog{font-family:var(--font-sans)}
+body :is(input,select,textarea,button,option){font-family:var(--font-sans)!important}
+body :is(h1,h2,h3,h4,h5,h6){font-family:var(--font-display)!important}
+body :is(.tabular-nums,.kpi-value,.focus-clock-display,.sb-tile,.mono,.kbd-key){font-family:var(--font-sans)!important;font-variant-numeric:tabular-nums lining-nums}
+body :is(.h34-side-mark,.brand-name,.h34-brand-copy){font-family:var(--font-display)!important}
+body :is(.fc-word-en,.fc-stack-word,.fc-flip-word,.ws-slot,.vocab-chip-gloss,.qe4-reading-text,.qe-passage,.hen2-review-en,.hen2-review-vi,.h33-subhead){font-family:var(--font-sans)!important}
+.focus-room input.focus-session-goal-input{font-family:var(--font-display)!important;font-optical-sizing:auto;font-weight:650!important;letter-spacing:-.025em!important;text-align:center;font-size:clamp(17px,2.1vw,26px)!important}
+.focus-room input.focus-session-goal-input::placeholder{font-family:inherit;font-weight:600!important;color:#f4f5f1d9!important}
+.focus-room input.focus-session-goal-input:focus-visible{outline:2px solid #e7efe5!important;outline-offset:3px;border-radius:8px}
+#view-root[data-view="classes"] .study-class-entry{
+ --hs-join-ink:#193f34;--hs-join-muted:#3d5d50;--hs-join-field:#fffdf7;--hs-join-border:#9bb9aa;
+ --hs-join-action:#245d4b;--hs-join-action-ink:#fff;--hs-join-placeholder:#536e62;
+ --hs-join-ok:#19553b;--hs-join-warn:#6b4c14;--hs-join-error:#8d302c;
+ color:var(--hs-join-ink)!important;
+}
+html.dark #view-root[data-view="classes"] .study-class-entry{
+ --hs-join-ink:#ecf6ef;--hs-join-muted:#c5d9ce;--hs-join-field:#202c28;--hs-join-border:#6c8c80;
+ --hs-join-action:#b8e2ca;--hs-join-action-ink:#163b2d;--hs-join-placeholder:#b1c8ba;
+ --hs-join-ok:#b7ebc7;--hs-join-warn:#f3d9a1;--hs-join-error:#ffbdb6;
+}
+#view-root[data-view="classes"] .study-class-entry :is(h2,label){color:var(--hs-join-ink)!important}
+#view-root[data-view="classes"] .study-class-entry p{color:var(--hs-join-muted)!important}
+#view-root[data-view="classes"] .study-class-input{color:var(--hs-join-ink)!important;background:var(--hs-join-field)!important;border-color:var(--hs-join-border)!important;caret-color:var(--hs-join-ink)}
+#view-root[data-view="classes"] .study-class-input::placeholder{color:var(--hs-join-placeholder)!important;opacity:1}
+#view-root[data-view="classes"] .study-class-entry .btn-primary{background:var(--hs-join-action)!important;color:var(--hs-join-action-ink)!important;border-color:var(--hs-join-action)!important;font-weight:800;min-height:45px}
+#view-root[data-view="classes"] .study-class-entry .btn-primary:not(:disabled):hover{filter:brightness(.92)}
+#view-root[data-view="classes"] .study-class-entry :is(input,button):disabled{opacity:1;cursor:not-allowed;filter:saturate(.45)}
+#view-root[data-view="classes"] .study-class-entry input:focus-visible{outline:2px solid var(--hs-join-action)!important;outline-offset:3px}
+#view-root[data-view="classes"] .study-class-status{color:var(--hs-join-muted)!important;background:color-mix(in srgb,var(--hs-join-field) 75%,transparent);border:1px solid var(--hs-join-border)}
+#view-root[data-view="classes"] .study-class-status[data-kind=success]{color:var(--hs-join-ok)!important}
+#view-root[data-view="classes"] .study-class-status[data-kind=pending]{color:var(--hs-join-warn)!important}
+#view-root[data-view="classes"] .study-class-status[data-kind=error]{color:var(--hs-join-error)!important}
+#view-root[data-view="classes"] .study-class-status[data-kind=pending]:before{border-color:var(--hs-join-border);border-top-color:var(--hs-join-warn)}
+/* Pastel page headers use their own text token instead of legacy dark-banner white. */
+#view-root:is([data-view="statistics"],[data-view="settings"],[data-view="classes"],[data-view="exercises"],[data-view="exercise-detail"],[data-view="exercise-result"],[data-view="review"],[data-view="custom-practice"],[data-view="my-library"],[data-view="learning-report"],[data-view="personal-review"],[data-view="more"]) :is(.study-heading,.stats-top-bar,.section-header,.h3-pagehero,.h5-page-hero) :is(h1,h2){color:var(--folio-ink)!important}
+#view-root:is([data-view="statistics"],[data-view="learning-report"]) :is(.kpi-card,.h5-metrics>div) :is(.kpi-value,.kpi-label,strong){color:var(--folio-ink)}
+/* Minimal timer occupies the whole viewport, with no labels or decoration. */
+body.hs-focus-minimal{overflow:hidden!important}
+#hs-focus-minimal{position:fixed!important;inset:0;z-index:2147483000;display:grid;place-items:center;width:100%;height:100%;height:100dvh;background:#131e1a;color:#edf2ea;isolation:isolate;overscroll-behavior:contain;touch-action:manipulation;box-sizing:border-box}
+#hs-focus-minimal-clock{display:block;appearance:none;border:0;border-radius:0;background:transparent!important;color:inherit!important;box-shadow:none!important;margin:0;padding:0;line-height:1;font-family:var(--font-display)!important;font-weight:700;font-optical-sizing:auto;font-size:clamp(70px,20vw,250px);font-variant-numeric:tabular-nums lining-nums;letter-spacing:-.065em;cursor:pointer;outline:none;white-space:nowrap;text-align:center}
+#hs-focus-minimal-clock:focus-visible{outline:2px solid #b8d7ca;outline-offset:14px;border-radius:7px}
+@media(min-width:601px) and (max-height:450px){#hs-focus-minimal-clock{font-size:clamp(64px,35vh,160px)}}
+/* Playback highlight stays clearly identifiable in both themes. */
+.hen2-review-row.is-playing,.grv-item.is-speaking{background:color-mix(in srgb,var(--p) 12%,var(--surface))!important;box-shadow:inset 4px 0 0 var(--p)!important}
+.fc-word-table tr.is-speaking td{background:color-mix(in srgb,var(--p) 13%,var(--surface))!important}
+.hen2-review-row,.grv-item,.fc-word-table tr{scroll-margin-block:24px;scroll-margin-inline:10px}
+
 </style>
 </head>
 <body>
@@ -9512,6 +9569,7 @@ function parseGrammarSegments(raw, english, fallback) {
           document.querySelectorAll('.grv-item[data-grv-idx]').forEach(function (el) {
             el.classList.toggle('is-speaking', Number(el.getAttribute('data-grv-idx')) === idx);
           });
+          if(idx>=0&&this._seqActive)followPlaybackRow(document.querySelector('.grv-item[data-grv-idx="'+idx+'"]'),()=>this._seqActive&&this._speakingIdx===idx);
         },
         updateSeqBtn() {
           const btn = document.querySelector('[data-grv-play-all]');
@@ -13401,18 +13459,14 @@ function parseGrammarSegments(raw, english, fallback) {
             const row = document.querySelector('.fc-word-table tr[data-preview-row="' + idx + '"]');
             if (row) {
               row.classList.add('is-speaking');
-              try {
-                const rect = row.getBoundingClientRect();
-                if (rect.top < 80 || rect.bottom > window.innerHeight - 60) {
-                  row.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                }
-              } catch (e) {}
+              followPlaybackRow(row,()=>token===this.previewSeq.token&&this.previewSeq.playing&&this.previewSeq.index===idx);
             }
             const g = splitVocabGloss(items[idx].phrase);
             const word = g.en || items[idx].phrase;
             AudioEngine.speak(word, {
               repeats: 1,
               _fromPreviewSeq: true,
+              onError:()=>{if(token===this.previewSeq.token){this.stopPreviewSeq(true);showToast('Không phát được từ','Bạn có thể nhấn Nghe toàn bộ để thử lại.','warning');}},
               onEnded: () => {
                 if (token !== this.previewSeq.token || !this.previewSeq.playing) return;
                 this.previewSeq.timer = setTimeout(() => step(idx + 1), 1500);
@@ -16885,6 +16939,32 @@ function parseGrammarSegments(raw, english, fallback) {
 
       /* Study hub, dynamic Dictation catalog, and Classes. */
       /* Personal study board — planning and focus timer, stored locally (no class data). */
+      const FocusMinimal={
+        active:false,prior:null,appWasInert:false,
+        open(){
+          if(this.active||AppState.currentView!=='focus')return;
+          const app=document.getElementById('app');
+          this.prior=document.activeElement;this.appWasInert=!!app?.inert;this.active=true;
+          const layer=document.createElement('div');layer.id='hs-focus-minimal';layer.setAttribute('role','dialog');layer.setAttribute('aria-modal','true');layer.setAttribute('aria-label','Đồng hồ tập trung tối giản');
+          layer.innerHTML='<button type="button" id="hs-focus-minimal-clock" title="Bấm để trở lại giao diện đầy đủ (Esc)" aria-label="Thoát đồng hồ tối giản">'+formatDuration(StudyPlanner.timerRemaining())+'</button>';
+          document.body.appendChild(layer);document.body.classList.add('hs-focus-minimal');
+          if(app)app.inert=true;
+          layer.addEventListener('click',()=>this.close());
+          layer.querySelector('button').focus({preventScroll:true});
+        },
+        tick(){if(!this.active)return;if(AppState.currentView!=='focus'){this.close(false);return;}const b=document.getElementById('hs-focus-minimal-clock');if(b)b.textContent=formatDuration(StudyPlanner.timerRemaining());},
+        close(restore=true){
+          if(!this.active)return;this.active=false;
+          document.getElementById('hs-focus-minimal')?.remove();document.body.classList.remove('hs-focus-minimal');
+          const app=document.getElementById('app');if(app)app.inert=this.appWasInert;
+          if(restore&&AppState.currentView==='focus'){const target=this.prior?.isConnected?this.prior:document.querySelector('[data-focus-minimal]');target?.focus?.({preventScroll:true});}
+          this.prior=null;
+        },
+        bind(){
+          document.addEventListener('click',e=>{if(e.target.closest('[data-focus-minimal]'))this.open();});
+          document.addEventListener('keydown',e=>{if(!this.active)return;if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();this.close();}else if(e.key==='Tab'){e.preventDefault();document.getElementById('hs-focus-minimal-clock')?.focus();}},true);
+        }
+      };
       const StudyPlanner = {
         key:'henglish_study_planner_v1', selected:'', editing:'', adding:false, goalOpen:false,
         skills:{dictation:'Dictation',ielts:'IELTS',toeic:'TOEIC',tnthpt:'TN THPT',vocab:'Từ vựng',general:'Bài tập',review:'Ôn tập',other:'Khác'},
@@ -17007,6 +17087,7 @@ function parseGrammarSegments(raw, english, fallback) {
         },
         tick(){
           if(this.finishTimer()&&['home','focus'].includes(AppState.currentView))this.render();
+          FocusMinimal.tick();
           if(AppState.currentView==='flashcards'&&typeof FlashcardEngine!=='undefined')FlashcardEngine.tickExamTimer();
           const clock=document.getElementById('board-clock');
           if(clock){const now=new Date(),p=this.clockParts(now);if(clock.dataset.sig!==p.sig){clock.dataset.sig=p.sig;clock.innerHTML=this.clockInner(now);clock.setAttribute('aria-label',p.sig);}}
@@ -17134,7 +17215,7 @@ function parseGrammarSegments(raw, english, fallback) {
           const bgStyle=isSafeBg?' style="background-image:url(\''+esc(customBg.replace(/'/g,'%27'))+'\')"':'';
           const sceneList=[['forest','Góc thư viện'],['twilight','Bàn luyện đề'],['ocean','Góc nghe'],['rain','Đêm mưa'],['cafe','Café sách'],['library','Lớp học'],...Hen5.sceneNames.map((n,i)=>['studio'+i,n])];
           const chimeOn=d.chimeEnabled!==false;
-          return '<div class="focus-room scene-'+sc+(isSafeBg?' has-custom-bg':'')+'"'+bgStyle+'><header class="focus-room-header"><button class="focus-ghost" type="button" data-route="home" aria-label="Về tổng quan">← <span>Tổng quan</span></button><div class="focus-room-title"><span class="focus-status-dot"></span> Không gian tập trung</div><div class="focus-room-header-actions"><button class="focus-ghost" type="button" data-h5-cinema aria-pressed="'+Hen5.cinema+'">'+(Hen5.cinema?'Thoát toàn cảnh':'Toàn cảnh')+'</button><button class="focus-ghost focus-chime-btn '+(chimeOn?'':'is-muted')+'" type="button" data-plan-chime aria-pressed="'+chimeOn+'" title="'+(chimeOn?'Đang bật chuông báo hết giờ':'Đã tắt chuông báo hết giờ')+'" aria-label="'+(chimeOn?'Tắt chuông báo hết giờ':'Bật chuông báo hết giờ')+'">'+StudyUI.icon(chimeOn?'bell':'bell-off',16)+'</button><button class="focus-ghost" type="button" data-immersive="'+(ImmersiveUI.focusExpanded?'focus-close':'focus-open')+'">'+(ImmersiveUI.focusExpanded?'↙ Thu nhỏ':'⛶ Toàn màn hình')+'</button></div></header>'+
+          return '<div class="focus-room scene-'+sc+(isSafeBg?' has-custom-bg':'')+'"'+bgStyle+'><header class="focus-room-header"><button class="focus-ghost" type="button" data-route="home" aria-label="Về tổng quan">← <span>Tổng quan</span></button><div class="focus-room-title"><span class="focus-status-dot"></span> Không gian tập trung</div><div class="focus-room-header-actions"><button class="focus-ghost" type="button" data-focus-minimal title="Chỉ hiển thị đồng hồ; chạm màn hình hoặc Esc để thoát">Tối giản</button><button class="focus-ghost" type="button" data-h5-cinema aria-pressed="'+Hen5.cinema+'">'+(Hen5.cinema?'Thoát toàn cảnh':'Toàn cảnh')+'</button><button class="focus-ghost focus-chime-btn '+(chimeOn?'':'is-muted')+'" type="button" data-plan-chime aria-pressed="'+chimeOn+'" title="'+(chimeOn?'Đang bật chuông báo hết giờ':'Đã tắt chuông báo hết giờ')+'" aria-label="'+(chimeOn?'Tắt chuông báo hết giờ':'Bật chuông báo hết giờ')+'">'+StudyUI.icon(chimeOn?'bell':'bell-off',16)+'</button><button class="focus-ghost" type="button" data-immersive="'+(ImmersiveUI.focusExpanded?'focus-close':'focus-open')+'">'+(ImmersiveUI.focusExpanded?'↙ Thu nhỏ':'⛶ Toàn màn hình')+'</button></div></header>'+
             '<div class="focus-room-main"><section class="focus-primary"><div class="focus-session-mode"><span class="focus-wave"></span>'+ (t.end?'Đang tập trung':rem===0?'Hoàn thành phiên':'Sẵn sàng tập trung')+'</div>'+
             '<div class="focus-session-goal-box"><input id="focus-session-goal-input" class="focus-session-goal-input" type="text" maxlength="120" value="'+esc(sessionGoalVal)+'" placeholder="'+esc(sessionGoalPh)+'" aria-label="Mục tiêu của phiên học này" /></div>'+
             '<div class="focus-clock-ring" id="board-timer-ring" style="--timer-pct:'+pct+'%"><div class="focus-clock-face"><div class="focus-clock-display tabular-nums" id="board-timer">'+formatDuration(rem)+'</div><span>'+t.duration+' phút · phiên tập trung</span></div></div>'+
@@ -18266,6 +18347,33 @@ function parseGrammarSegments(raw, english, fallback) {
       ========================================= */
       /* HENGLISH UI/UX 2.0 — local review, visual learning and session analytics */
       /* Review playlist: recover from missing end events and retry one failed sentence. */
+      function followPlaybackRow(row,activeCheck){
+        if(!row)return;
+        requestAnimationFrame(()=>{
+          if(!row.isConnected || (activeCheck && !activeCheck()))return;
+          const rect=row.getBoundingClientRect();
+          const header=document.getElementById('global-header');
+          const controls=document.querySelector('.hen2-review-controls');
+          const nav=document.querySelector('.mobile-nav');
+          let top=16,bottom=window.innerHeight-20;
+          for(const el of [header,controls]){
+            if(!el || !el.getClientRects().length)continue;
+            const style=getComputedStyle(el),r=el.getBoundingClientRect();
+            if(['sticky','fixed'].includes(style.position)&&r.top<bottom&&r.bottom>0){
+              if(el===header||r.top<=top+100)top=Math.max(top,r.bottom+12);
+            }
+          }
+          if(nav&&nav.getClientRects().length&&getComputedStyle(nav).position==='fixed'){
+            const r=nav.getBoundingClientRect();if(r.top>top&&r.top<bottom)bottom=r.top-12;
+          }
+          const usable=Math.max(100,bottom-top);
+          const long=rect.height>usable;
+          if(long ? (rect.top>=bottom-60||rect.top<top-8) : (rect.top<top||rect.bottom>bottom)){
+            const behavior=window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth';
+            row.scrollIntoView({behavior,block:long?'start':'center',inline:'nearest'});
+          }
+        });
+      }
       const ReviewPlayback = {
         job:null,
         optionPauseMs:1200,
@@ -18496,6 +18604,7 @@ function parseGrammarSegments(raw, english, fallback) {
             this.playMessage='Đang phát '+(pos+1)+'/'+list.length+' câu';
             const p=pages.get(x.i)||0;if(p!==this.review.page){this.review.page=p;UIEngine.render();}
             this.updatePlayer();
+            followPlaybackRow(document.querySelector('[data-hen2-row="'+x.i+'"]'),()=>token===this.token&&this.playing&&this.activeIndex===x.i);
             ReviewPlayback.play('hen2',x.sent,{rate:this.reviewRate,
               onEnded:()=>{if(token!==this.token)return;pos++;this.timer=setTimeout(step,Math.max(350,Number(AppState.settings.repeatDelayMs)||650));},
               onError:reason=>{if(token!==this.token)return;
@@ -18769,7 +18878,7 @@ function parseGrammarSegments(raw, english, fallback) {
       const h5Render=UIEngine.render.bind(UIEngine);
       UIEngine.render=function(){const result=h5Render();Hen5.refreshProfile();if(AppState.currentView==='focus')Hen5.styleFocus();return result;};
       const h5Nav=Router.navigate.bind(Router);
-      Router.navigate=function(view,params){const result=h5Nav(view,params);if(AppState.currentView!=='focus'){Hen5.stopAmbient();Hen5.cinema=false;document.body.classList.remove('h5-cinema-global');}return result;};
+      Router.navigate=function(view,params){const result=h5Nav(view,params);if(AppState.currentView!=='focus'){FocusMinimal.close(false);Hen5.stopAmbient();Hen5.cinema=false;document.body.classList.remove('h5-cinema-global');}return result;};
       const h5Timer=StudyPlanner.finishTimer.bind(StudyPlanner);
       StudyPlanner.finishTimer=function(){const t=this.read().timer,end=t.end,minutes=t.duration,goal=this.read().sessionGoal||this.read().goal||'';const result=h5Timer();if(result&&end){const v=Hen5.read();if(!v.sessions.some(x=>x.end===end)){const d=new Date(end),date=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');Hen5.update({sessions:[{end,minutes,goal,date},...v.sessions].slice(0,500)});}}return result;};
       StudyPlanner.SCENES.push(...Hen5.sceneNames.map((_,i)=>'studio'+i));
@@ -19106,6 +19215,7 @@ function parseGrammarSegments(raw, english, fallback) {
         bindGlobalEvents();
         bindStudyEvents();
         StudyPlanner.bind();
+        FocusMinimal.bind();
         CourseArt.bind();
         HabitBuilder.bind();
         StatsUI.bind();
