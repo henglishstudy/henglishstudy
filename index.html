@@ -4,7 +4,7 @@
   <!-- 01. Meta tags -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>HENGLISH STUDY — 3.4</title>
+  <title>HENGLISH STUDY — 3.5</title>
   <meta name="description" content="Không gian học tiếng Anh HENGLISH STUDY: Dictation, bài tập, từ vựng, ôn tập cá nhân và lớp học." />
   <meta property="og:title" content="HENGLISH STUDY" />
   <meta property="og:description" content="Không gian luyện tiếng Anh với Dictation, từ vựng, bài tập và lớp học." />
@@ -21,7 +21,7 @@
   <!-- 02. Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&amp;family=Bricolage+Grotesque:opsz,wght@12..96,600..800&amp;family=JetBrains+Mono:wght@400;500&amp;family=Newsreader:opsz,wght@6..72,400..700&amp;family=Nunito:wght@400..800&amp;family=Patrick+Hand&amp;display=swap" rel="stylesheet" />
 
   <!-- 03. Inline SVG Icon System Styles -->
   <style>
@@ -6508,6 +6508,19 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 @media(max-width:1080px){.h34-split{grid-template-columns:1fr}.h34-rail{position:static;display:grid;grid-template-columns:1fr 1fr;gap:10px}.h34-rail h2{grid-column:1/-1;margin-bottom:0}.h34-rail-box{margin:0}.h34-rail>.btn{grid-column:1/-1}}
 @media(max-width:600px){.h34-hero{padding:16px;gap:8px}.h34-hero-art{width:55px;height:55px;border-radius:12px}.h34-hero-art svg{width:30px;height:30px}.h34-hero h1{font-size:23px}.h34-road-nodes{grid-template-columns:repeat(2,minmax(0,1fr))}.h34-roadmap{padding:13px}.h34-rail{padding:12px}.h34-rail h2{font-size:19px}.h34-rail-box{padding:10px}.h34-profile-overview{grid-template-columns:1fr 1fr}.fc-course-acc-head{padding:13px!important}.h34-split .fc-shell{padding-inline:0!important}.h34-rail-num{font-size:25px}}
 @media(prefers-reduced-motion:reduce){.h34-course-paper,.h34-road-node,.h33-module,#sidebar .nav-item,.btn{transition:none!important;transform:none!important}}
+
+
+/* 3.5: Typography from the supplied font declarations; original HENGLISH layout. */
+:root{--font-display:'Bricolage Grotesque','Nunito',system-ui,sans-serif;--font-sans:'Nunito',system-ui,sans-serif;--font-mono:'JetBrains Mono',ui-monospace,monospace;--font-reading:'Andika','Nunito',sans-serif;--font-editorial:'Newsreader',Georgia,serif;--font-note:'Patrick Hand','Nunito',sans-serif}
+body,input,select,textarea,button{font-family:var(--font-sans)}
+h1,h2,h3,h4,.study-course-name,.h34-brand-copy,.brand-name,.h34-hero h1,.h34-rail h2{font-family:var(--font-display);letter-spacing:-.025em;font-weight:800;font-optical-sizing:auto}
+.h34-side-mark{font-family:var(--font-display);font-weight:800}
+.nav-item,.btn,.segmented-btn{font-weight:700}
+.h33-greeting h1,.h34-hero h1{font-weight:800;letter-spacing:-.04em}
+.h33-subhead,.h33-next-copy .h33-subhead{font-family:var(--font-note)}
+.qe4-reading-text,.qe-passage{font-family:var(--font-editorial);line-height:1.65}
+.fc-word-en,.fc-stack-word,.fc-flip-word,.ws-slot,.vocab-chip-gloss{font-family:var(--font-reading)}
+.mono{font-family:var(--font-mono)}
 
 </style>
 </head>
@@ -15687,7 +15700,7 @@ function parseGrammarSegments(raw, english, fallback) {
           '<div class="card" style="padding:20px">' +
             '<h3 style="font-size:16px;margin-bottom:12px">' + (compact ? '1.' : '2.') + ' Âm thanh (Audio)</h3>' +
             '<div class="setting-row">' +
-              '<div><div class="setting-title">Giọng phát âm</div><div class="setting-desc">Tự chọn giọng tự nhiên nhất đang có theo vùng phát âm, hoặc chọn giọng bạn thích.</div></div>' +
+              '<div><div class="setting-title">Giọng phát âm</div><div class="setting-desc">Chọn giọng thiết bị hoặc 4 giọng Azure Neural. Giọng Neural gửi câu cần đọc tới Azure; MP3 được lưu để nghe lại. Nếu dịch vụ chưa sẵn sàng, dùng giọng thiết bị.</div></div>' +
               '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">' +
                 '<select class="select-input" data-setting-select="voiceURI" style="max-width:275px">' + voiceOpts + '</select>' +
                 '<button id="voice-preview-btn" class="btn btn-outline btn-sm" title="Nghe thử giọng đọc hiện tại">' + renderSvgIcon('volume-2', { width: 15, height: 15 }) + '<span>Nghe thử</span></button>' +
@@ -17991,13 +18004,13 @@ function parseGrammarSegments(raw, english, fallback) {
               if(!guard())return;
               if(expected!==AppState.audio.playToken){finish(false,'interrupted');return;}
               const synth=window.speechSynthesis,elapsed=Date.now()-startedAt;
-              if(synth?.speaking&&!synth.paused)started=true;
-              if(started&&!synth?.speaking&&!synth?.pending&&!synth?.paused){
+              if((synth?.speaking&&!synth.paused)||(Hen35Audio.audio&&!Hen35Audio.audio.paused&&!Hen35Audio.audio.ended))started=true;
+              if(started&&!synth?.speaking&&!synth?.pending&&!synth?.paused&&!Hen35Audio.loading&&(!Hen35Audio.audio||Hen35Audio.audio.ended)){
                 if(++idle>=2){
                   AudioEngine.stop(true);advance();return;
                 }
               }else idle=0;
-              if((!started&&elapsed>6500)||elapsed>Math.max(30000,text.length*220/Math.max(.5,Number(opts.rate)||1)+10000)){
+              if((!started&&elapsed>10000)||elapsed>Math.max(30000,text.length*220/Math.max(.5,Number(opts.rate)||1)+10000)){
                 retry('timeout');return;
               }
               job.timer=setTimeout(poll,400);
@@ -18556,7 +18569,7 @@ function parseGrammarSegments(raw, english, fallback) {
         if(n===3){
           const opts=[{key:'',name:'Anh Mỹ (US)'},{key:'auto:en-GB',name:'Anh Anh (UK)'},{key:'auto:en-AU',name:'Anh Úc (AU)'}],voices=AppState.audio.voices||[];
           const options=opts.map(v=>'<option value="'+esc(v.key)+'" '+(this.voiceDraft===v.key?'selected':'')+'>'+esc(v.name)+'</option>').join('')+(voices.length?'<optgroup label="Giọng có sẵn trên thiết bị">'+voices.map(v=>'<option value="'+esc(v.voiceURI)+'" '+(v.voiceURI===this.voiceDraft?'selected':'')+'>'+esc(v.name+' · '+v.lang)+'</option>').join('')+'</optgroup>':'');
-          fields='<label class="h4-field"><span>Giọng đọc ưu tiên</span><select id="h33-voice-select" name="voice">'+options+'</select></label><button type="button" class="btn btn-outline" data-h33-voice-preview>'+i('volume-2',18)+' Nghe thử</button><div class="h4-survey-note">'+i('headphones',19)+' <span>Giọng có sẵn phụ thuộc trình duyệt và hệ điều hành. Mục tiêu là nghe dễ hiểu, không bắt buộc một accent cụ thể.</span></div>';
+          fields='<label class="h4-field"><span>Giọng đọc ưu tiên</span><select id="h33-voice-select" name="voice">'+options+Hen35Audio.options(this.voiceDraft)+'</select></label><button type="button" class="btn btn-outline" data-h33-voice-preview>'+i('volume-2',18)+' Nghe thử</button><div class="h4-survey-note">'+i('headphones',19)+' <span>Giọng Neural cần Azure được cấu hình và kết nối Internet. Nếu chưa có âm thanh, ứng dụng tự dùng giọng thiết bị.</span></div>';
         }
         if(n===4)fields='<label class="h4-field"><span>Thời lượng học mỗi ngày</span></label>'+this.choices('minutes',[[10,'10 phút'],[15,'15 phút'],[25,'25 phút'],[30,'30 phút'],[45,'45 phút'],[60,'60 phút']])+this.select('slot','Thời gian học ưa thích',this.slots);
         if(n===5)fields='<div class="h33-profile-summary"><div>'+i('user',18)+' <span>Học viên</span><strong>'+esc(p.name||'Học viên HENGLISH')+'</strong></div><div>'+i('layers',18)+' <span>Trình độ</span><strong>'+esc(this.label(this.levels,p.level))+'</strong></div><div>'+i('target',18)+' <span>Mục tiêu</span><strong>'+esc(this.label(this.goals,p.goal))+'</strong></div><div>'+i('clock',18)+' <span>Mỗi ngày</span><strong>'+p.minutes+' phút · '+esc(this.label(this.slots,p.slot))+'</strong></div></div><div class="h4-survey-note">'+i('lock',19)+' <span>Hồ sơ cá nhân và lựa chọn học được lưu trên trình duyệt. Giọng đọc sử dụng dịch vụ TTS của thiết bị; một số giọng trực tuyến có thể xử lý văn bản qua nhà cung cấp.</span></div>';
@@ -18597,6 +18610,79 @@ function parseGrammarSegments(raw, english, fallback) {
       Hen5.refreshProfile=function(){h34Profile();Hen34.side();};
       const h34Draw=Hen5.drawPanel.bind(Hen5);
       Hen5.drawPanel=function(){h34Draw();if(this.panel!=='profile')return;const d=document.getElementById('h5-dialog-body'),banner=d?.querySelector('.h5-avatar-banner');if(!banner)return;const m=Hen34.metrics(),st=StatisticsEngine.getSummary();banner.insertAdjacentHTML('afterend','<div class="h34-profile-overview"><div><small>Ngày điểm danh liên tiếp</small><strong>'+Hen33.streak(Hen33.checked())+'</strong></div><div><small>Câu đã luyện hôm nay</small><strong>'+Number(st.todayPracticed||0)+'</strong></div><div><small>Từ đã lưu</small><strong>'+m.saved+'</strong></div></div>');};
+
+      /* 3.5: Opt-in cloud voice, persistent cache, original engine as fallback. */
+      const Hen35Voices=[
+        ['en-US-JennyNeural','Jenny · Nữ Mỹ','en-US'],['en-US-GuyNeural','Guy · Nam Mỹ','en-US'],
+        ['en-GB-SoniaNeural','Sonia · Nữ Anh','en-GB'],['en-GB-RyanNeural','Ryan · Nam Anh','en-GB']
+      ];
+      const Hen35Audio={
+        audio:null,controller:null,url:null,cooldown:0,loading:false,fallbackUntil:0,
+        choice(key){return Hen35Voices.find(v=>'azure:'+v[0]===key)||null;},
+        options(key){return '<optgroup label="Microsoft Azure Neural · Internet">'+Hen35Voices.map(v=>'<option value="azure:'+v[0]+'" '+(key==='azure:'+v[0]?'selected':'')+'>'+v[1]+'</option>').join('')+'</optgroup>';},
+        reset(){this.controller?.abort();this.controller=null;this.loading=false;const a=this.audio;this.audio=null;if(a){a.onplaying=a.onended=a.onerror=null;try{a.pause();a.removeAttribute('src');a.load();}catch(_){}}if(this.url){URL.revokeObjectURL(this.url);this.url=null;}},
+        async get(text,voice,pitch,signal){
+          let cache,cacheKey;
+          try{if(window.isSecureContext&&window.caches&&crypto.subtle){const data=new TextEncoder().encode(JSON.stringify(['v1',voice,pitch,text]));const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',data)),b=>b.toString(16).padStart(2,'0')).join('');cacheKey=new Request(new URL('/api/tts?local-cache='+hash,location.origin));cache=await caches.open('henglish-azure-tts-v1');const hit=await cache.match(cacheKey);if(hit)return await hit.blob();}}catch(_){}
+          if(Date.now()<this.cooldown||location.protocol==='file:')throw Error('cloud unavailable');
+          const r=await fetch('/api/tts',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text,voice,pitch}),signal});
+          if(!r.ok||!String(r.headers.get('content-type')).includes('audio/mpeg')){if([429,502,503,404].includes(r.status))this.cooldown=Date.now()+60000;throw Error('cloud unavailable');}
+          const blob=await r.blob();if(!blob.size)throw Error('empty audio');
+          if(cache&&cacheKey){try{await cache.put(cacheKey,new Response(blob,{headers:{'Content-Type':'audio/mpeg'}}));const keys=await cache.keys();if(keys.length>600)await Promise.all(keys.slice(0,keys.length-600).map(k=>cache.delete(k)));}catch(_){}}
+          return blob;
+        },
+        speak(text,opts,v){
+          if(!opts._fromPreviewSeq&&typeof FlashcardEngine!=='undefined'&&FlashcardEngine.previewSeq?.playing)FlashcardEngine.stopPreviewSeq(true);
+          AudioEngine.unlockIOS();AudioEngine.stop(true);
+          const token=AppState.audio.playToken,live=()=>token===AppState.audio.playToken;
+          const rate=Math.max(.5,Math.min(1.5,Number(opts.rate||AppState.settings.rate)||1));const pitch=Math.max(70,Math.min(130,Math.round((Number(AppState.settings.pitch)||1)*20)*5));
+          const repeats=typeof opts.repeats==='number'?opts.repeats:1;
+          AppState.audio.remainingRepeats=repeats===0?9999:repeats;AppState.audio.lastRateUsed=rate;
+          this.loading=true;AudioEngine.setPlayerStatus('loading',false);
+          const ctrl=new AbortController();this.controller=ctrl;const limit=setTimeout(()=>ctrl.abort(),7500);
+          let began=false,finished=false;
+          const fallback=()=>{
+            if(!live()||finished)return;finished=true;clearTimeout(limit);this.reset();
+            if(began){AudioEngine.setPlayerStatus('ready',false);opts.onError?.('unavailable');return;}
+            if(Date.now()>this.fallbackUntil){this.fallbackUntil=Date.now()+60000;if(!opts.silentError)showToast('Đang dùng giọng dự phòng','Azure chưa sẵn sàng. HENGLISH tự chuyển sang giọng trên thiết bị.','warning');}
+            const native=AudioEngine.rankedVoices(v[2],AudioEngine.isIOS)[0]||AudioEngine.rankedVoices(v[2])[0]||null;
+            // Retain the listening controller's original token even though native speak internally starts a new play token.
+            // Its stop is synchronous before native playback callbacks become active.
+            if(!AudioEngine.supported){AudioEngine.setPlayerStatus('ready',false);opts.onError?.('unsupported');return;}
+            AppState.audio.playToken=token-1;
+            h35NativeSpeak(text,{...opts,voiceOverride:native,langOverride:v[2],_azureBypass:true});
+          };
+          const play=()=>{
+            if(!live()||finished)return;
+            const a=this.audio;if(!a)return;
+            a.currentTime=0;a.playbackRate=rate;try{a.preservesPitch=true;}catch(_){}
+            a.play().catch(fallback);
+          };
+          this.get(text,v[0],pitch,ctrl.signal).then(blob=>{
+            clearTimeout(limit);if(!live()||ctrl.signal.aborted){if(live())fallback();return;}
+            this.loading=false;this.url=URL.createObjectURL(blob);
+            const a=new Audio(this.url);this.audio=a;a.preload='auto';
+            a.onplaying=()=>{if(!live()||finished)return;AudioEngine.currentVoice={name:v[1]+' · Neural',lang:v[2]};AudioEngine.setPlayerStatus('playing',true);if(!began){began=true;opts.onStarted?.();}};
+            a.onerror=fallback;
+            a.onended=()=>{if(!live()||finished)return;AppState.audio.remainingRepeats--;if(AppState.audio.remainingRepeats>0&&AppState.currentView==='dictation'&&!AppState.session.isPaused){AppState.audio.loopTimer=setTimeout(play,Math.max(300,Math.min(2000,Number(AppState.settings.repeatDelayMs)||650)));}else{finished=true;this.reset();AudioEngine.setPlayerStatus(AppState.session.isPaused?'paused':'ready',false);opts.onEnded?.();}};
+            play();
+          }).catch(fallback);
+        }
+      };
+      const h35NativeSpeak=AudioEngine.speak.bind(AudioEngine),h35NativeStop=AudioEngine.stop.bind(AudioEngine);
+      const h35NativeOpts=AudioEngine.voiceOptions.bind(AudioEngine),h35Accent=AudioEngine.accent.bind(AudioEngine),h35Label=AudioEngine.getVoiceShortLabel.bind(AudioEngine);
+      AudioEngine.stop=function(...args){Hen35Audio.reset();return h35NativeStop(...args);};
+      AudioEngine.speak=function(text,options={}){const clean=String(text||'').trim(),v=Hen35Audio.choice(options.azureVoice||AppState.settings.voiceURI);
+        if(!clean)return;if(!v||options._azureBypass||options.reviewSystemVoice||(!options.azureVoice&&Object.prototype.hasOwnProperty.call(options,'voiceOverride'))||clean.length>1500)return h35NativeSpeak(text,options);
+        return Hen35Audio.speak(clean,options,v);
+      };
+      AudioEngine.voiceOptions=function(){const key=AppState.settings.voiceURI||'';let base=h35NativeOpts();if(Hen35Audio.choice(key))base=base.replace(/\sselected(?=[\s>])/g,'');return base+Hen35Audio.options(key);};
+      AudioEngine.accent=function(){return Hen35Audio.choice(AppState.settings.voiceURI)?.[2]||h35Accent();};
+      AudioEngine.getVoiceShortLabel=function(){const v=Hen35Audio.choice(AppState.settings.voiceURI);return this.currentVoice?h35Label():v?v[1]+' · Neural':h35Label();};
+      const h35OnboardPreview=Hen33.previewVoice.bind(Hen33);
+      Hen33.previewVoice=function(btn){const key=document.querySelector('#h33-voice-select')?.value||'';if(!Hen35Audio.choice(key))return h35OnboardPreview(btn);Hen4.voicePreview=true;const done=()=>{Hen4.voicePreview=false;if(btn.isConnected)btn.innerHTML=this.icon('volume-2',17)+' Nghe thử';};btn.innerHTML=this.icon('volume-2',17)+' Đang đọc…';AudioEngine.speak('Welcome to Henglish Study. Let’s practise a little English every day.',{azureVoice:key,rate:1,repeats:1,onEnded:done,onError:done});};
+      const h35AudioDOM=UIEngine.updateAudioStatusDOM.bind(UIEngine);
+      UIEngine.updateAudioStatusDOM=function(){h35AudioDOM();if(AppState.audio.status==='loading'){const label=document.getElementById('audio-status-label');if(label)label.textContent='Đang tải âm thanh…';}};
 
       function init() {
         StorageService.loadAll();
