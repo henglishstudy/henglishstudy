@@ -6077,6 +6077,15 @@ html.dark .hm-cell[data-lv="4"]{background:#8ad4b6;border-color:#9fe0c6}
   .srs-resume-actions{width:100%}
   .srs-resume-actions .btn,.srs-resume-actions .btn-fc-primary{flex:1;justify-content:center}
 }
+/* HENGLISH UX + performance update */
+.hen-loading{display:grid;gap:20px;max-width:1120px;margin:12px auto;padding:6px 0}
+.hen-loading-head{display:flex;gap:14px;align-items:center;flex-wrap:wrap}.hen-loading-head h2{font-size:20px;margin:0}.hen-loading-head p{margin:4px 0;color:var(--muted);font-size:13px}
+.hen-spinner{width:32px;height:32px;border:3px solid var(--line);border-top-color:var(--p);border-radius:50%;animation:hen-spin .8s linear infinite;flex:none}
+@keyframes hen-spin{to{transform:rotate(360deg)}}@keyframes hen-pulse{50%{opacity:.5}}
+.hen-skel-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.hen-skel{display:grid;gap:12px;border-radius:18px;border:1px solid var(--line);background:var(--surface);padding:16px;min-width:0}.hen-skel b,.hen-skel i{display:block;background:var(--line);border-radius:8px;animation:hen-pulse 1.4s ease-in-out infinite}.hen-skel b{height:110px}.hen-skel i{height:12px;width:82%}.hen-skel i:last-child{width:45%}.hen-skel.hero{padding:26px;height:150px;align-content:center}.hen-skel.hero i:first-child{height:24px;width:50%}
+.study-filters{flex-wrap:wrap}.study-filters .select-input{max-width:100%}.hen-grv-tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 12px;background:var(--surface);border:1px solid var(--line);border-radius:12px}.hen-grv-tools label{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted)}.hen-grv-tools select{min-width:68px;width:auto;min-height:34px;padding:4px 8px}.hen-grv-status{font-size:13px;color:var(--p);font-weight:650;margin-right:auto}.grv-wrap [hidden]{display:none!important}.grv-hidden-copy{font-size:13px;color:var(--muted);padding:7px 0}.hen-data-note{font-size:13px;color:var(--muted);border:1px solid var(--line);background:var(--surface);padding:10px 12px;border-radius:10px}.grv-speak-btn{width:44px;height:44px;flex-basis:44px}.grv-item:focus-visible{outline:2px solid var(--p);outline-offset:2px}
+@media(max-width:760px){.hen-skel-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hen-result-kpi{grid-template-columns:repeat(2,minmax(0,1fr))!important}.grv-photo-frame{min-height:0}.grv-photo-frame img{max-height:225px}.grv-head-actions{width:100%}.grv-head-actions .btn{flex:1 1 auto;min-height:42px}.grv-dock .btn{min-height:44px}.hen-grv-tools{gap:8px}.hen-grv-status{flex:1 1 100%}.study-filters{flex-wrap:wrap}.study-filters .select-input{min-width:0;max-width:100%;flex:1 1 130px}.grv-item{gap:8px}.grv-dock{padding-bottom:env(safe-area-inset-bottom,0px)}}
+@media(prefers-reduced-motion:reduce){.hen-spinner,.hen-skel b,.hen-skel i{animation:none}}
 </style>
 </head>
 <body>
@@ -6317,6 +6326,7 @@ html.dark .hm-cell[data-lv="4"]{background:#8ad4b6;border-color:#9fe0c6}
         autoPlayCount: 1, // 1, 2, 3, or 0 for continuous loop
         unlimitedReplay: true,
         showTranslation: false,
+        groupReviewShowEn:true, groupReviewShowVi:false, groupReviewGap:850, groupReviewRate:1,
         highlightVocabulary: true,
         showGrammarAnalysis: true,
         revealAfterWrong: false,
@@ -6787,7 +6797,7 @@ html.dark .hm-cell[data-lv="4"]{background:#8ad4b6;border-color:#9fe0c6}
         },
         saveActiveSession() {
           if (!AppState.settings.autoSave) return;
-          if (!AppState.session.sentences || AppState.session.sentences.length === 0) return;
+          if (!AppState.session.sentences || AppState.session.sentences.length === 0 || AppState.session.isCompleted) return;
           const payload = {
             mode: AppState.session.mode,
             title: AppState.session.title,
@@ -6804,10 +6814,20 @@ html.dark .hm-cell[data-lv="4"]{background:#8ad4b6;border-color:#9fe0c6}
             answerModes: AppState.session.answerModes,
             elapsedTime: AppState.session.elapsedTime,
             isCompleted: AppState.session.isCompleted,
+            groupReview: AppState.ui.groupReview ? {end:AppState.ui.groupReview.end,selectedIdx:AppState.ui.groupReview.selectedIdx} : null,
+            difficulty: AppState.settings.difficulty,activeSlotIndex:AppState.ui.activeSlotIndex,
             savedAt: Date.now()
           };
           this.write(STORAGE_KEYS.SESSION, payload);
+          if(payload.mode==='lesson'&&payload.courseId&&payload.lessonId){
+            try{const all=this.read('henglish_lesson_drafts_v1',{}),key=JSON.stringify([payload.courseId,payload.lessonId]);all[key]=payload;
+              const keep=Object.fromEntries(Object.entries(all).sort((a,b)=>b[1].savedAt-a[1].savedAt).slice(0,6));let packed=JSON.stringify(keep);
+              while(packed.length>500000&&Object.keys(keep).length>1){delete keep[Object.keys(keep).at(-1)];packed=JSON.stringify(keep);}
+              if(packed.length<=500000)localStorage.setItem('henglish_lesson_drafts_v1',packed);
+            }catch(_){}
+          }
         },
+        loadLessonDraft(courseId,lessonId){const latest=this.loadSavedSession();if(latest&&latest.courseId===courseId&&latest.lessonId===lessonId&&!latest.isCompleted)return latest;return this.read('henglish_lesson_drafts_v1',{})[JSON.stringify([courseId,lessonId])]||null;},
         loadSavedSession() {
           return this.read(STORAGE_KEYS.SESSION, null);
         },
@@ -6919,6 +6939,7 @@ html.dark .hm-cell[data-lv="4"]{background:#8ad4b6;border-color:#9fe0c6}
             localStorage.removeItem(STORAGE_KEYS.SESSION);
             localStorage.removeItem(STORAGE_KEYS.VOCAB_SRS);
             localStorage.removeItem(STORAGE_KEYS.VOCAB_MASTERY);
+            localStorage.removeItem('henglish_lesson_drafts_v1');
           } catch (e) {}
         }
       };
@@ -7168,7 +7189,7 @@ html.dark .hm-cell[data-lv="4"]{background:#8ad4b6;border-color:#9fe0c6}
             const res=await this.rpc('enrollClass',String(key).normalize('NFKC').trim(),this.tokens(),true);
             if(!res||!res.ok){this.messageKind='error';this.message=LearnerMessages.classFailure(res);return;}
             const entries=this.read().filter(x=>x.classId!==res.classId);entries.unshift({classId:res.classId,token:res.token,expiresAt:res.expiresAt});this.write(entries);
-            if(res.payload&&Array.isArray(res.payload.courses)){++DataService.requestId;DataService.applyPayload(res.payload,'gas');}
+            if(res.payload&&Array.isArray(res.payload.courses)){++DataService.requestId;AppState.data.syncing=false;AppState.data.slow=false;DataService.applyPayload(res.payload,'gas');}
             else await DataService.load(false);
             if((AppState.data.classes||[]).some(c=>c.id===res.classId)){
               this.messageKind='success';this.message='Đã tham gia '+res.className+'.';showToast('Đã tham gia lớp',res.className);
@@ -7188,57 +7209,103 @@ html.dark .hm-cell[data-lv="4"]{background:#8ad4b6;border-color:#9fe0c6}
           finally{this.pending=false;if(AppState.currentView==='classes')UIEngine.render();}
         }
       };
+      // Public snapshot only. Class payloads and grants are never persisted here.
+      const PublicSnapshot = {
+        db(){return new Promise((resolve,reject)=>{
+          if(!window.indexedDB)return reject(Error('no IndexedDB'));
+          const r=indexedDB.open('henglish_public_v3',1);
+          r.onupgradeneeded=()=>r.result.createObjectStore('snapshots');
+          r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);r.onblocked=()=>reject(Error('blocked'));
+        });},
+        async get(){let db;try{db=await this.db();return await new Promise((resolve,reject)=>{const r=db.transaction('snapshots').objectStore('snapshots').get('public');r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);});}catch(_){return null;}finally{if(db)db.close();}},
+        async put(data){let db;try{db=await this.db();await new Promise((resolve,reject)=>{const t=db.transaction('snapshots','readwrite');t.objectStore('snapshots').put(data,'public');t.oncomplete=resolve;t.onerror=()=>reject(t.error);t.onabort=()=>reject(t.error);});try{localStorage.removeItem('henglish_public_cache_v2');}catch(_){} }catch(_){}finally{if(db)db.close();}},
+        sanitize(payload){
+          if(!payload||!Array.isArray(payload.courses))return null;
+          const blocked=new Set([...(payload.privateCourseIds||[]),...ClassAccess.knownPrivate()]);
+          return {...payload,courses:payload.courses.filter(c=>!c.isPrivate&&!blocked.has(c.id)),tests:(payload.tests||[]).filter(t=>!t.isPrivate),classes:[],classesConfigured:false};
+        },
+        async fetch(){const c=new AbortController(),timer=setTimeout(()=>c.abort(),15000);try{const r=await fetch('./data.json',{cache:'no-cache',signal:c.signal});if(!r.ok)throw Error('snapshot');const data=this.sanitize(await r.json());if(!data)throw Error('snapshot');return data;}finally{clearTimeout(timer);}}
+      };
       const DataService = {
         requestId:0,
         async load(forceRefresh){
-          const request=++this.requestId;AppState.data.error=null;
+          const request=++this.requestId, inGas=!!(window.google&&window.google.script&&window.google.script.run);
+          const first=AppState.data.source==='loading'||AppState.data.source==='error';
+          const hasGrants=ClassAccess.tokens().length>0;
+          AppState.data.syncing=true;AppState.data.slow=false;AppState.data.error=null;
+          if(first)AppState.data.source='loading';
+          const active=()=>request===this.requestId;
+          const paint=()=>{if(!active())return;if(['dictation','results','exercise-run','exercise-result'].includes(AppState.currentView)&&!first){UIEngine.updateSidebarBadges();return;}if(['dictation','results','exercise-run','exercise-result'].includes(AppState.currentView)){UIEngine.updateSidebarBadges();return;}if(AppState.currentView==='flashcards'&&AppState.flashcardState.screen!=='catalog'){UIEngine.updateSidebarBadges();return;}UIEngine.render();};
+          const commit=(p,source)=>{if(!active()||!p)return false;this.applyPayload(p,source);paint();return true;};
+          const slow=setTimeout(()=>{if(active()){AppState.data.slow=true;if(AppState.data.source==='loading')paint();else UIEngine.updateSidebarBadges();}},4500);
+          paint();
+          let snapshot=null,cached=null,backend=null;
+          // Static public content can load in parallel with Apps Script, without exposing a gated class.
+          const staticTask=!inGas?PublicSnapshot.fetch().catch(()=>null):Promise.resolve(null);
+          const backendTask=ClassAccess.available()?ClassAccess.rpc('getLearningData',ClassAccess.tokens()).then(x=>x&&Array.isArray(x.courses)?x:null).catch(()=>null):Promise.resolve(null);
           try{
-            const gas=ClassAccess.available();let payload;
-            if(gas){
-              // Never import the old cache: it may contain pre-enrolment course data.
-              try{localStorage.removeItem(STORAGE_KEYS.SHEET_CACHE);}catch(e){}
-              try{payload=await ClassAccess.rpc('getLearningData',ClassAccess.tokens());if(!payload||!Array.isArray(payload.courses))throw Error(LearnerMessages.learningUnavailable);}catch(e){if(window.google&&window.google.script&&window.google.script.run)throw e;payload=null;}
+            if(!inGas&&first){
+              cached=PublicSnapshot.sanitize(await Promise.race([PublicSnapshot.get(),new Promise(r=>setTimeout(()=>r(null),350))])||StorageService.read('henglish_public_cache_v2',null));
+              if(cached&&active())commit(cached,'cache');
             }
-            const fromBackend=!!payload;
-            if(!fromBackend){
-              const response=await fetch('./data.json',{cache:'no-store'});
-              if(!response.ok)throw Error(LearnerMessages.learningUnavailable);
-              payload=await response.json();
-              // A static deployment must never display a private flagged course/test.
-              if(payload&&Array.isArray(payload.courses)){
-                const restricted=new Set([...(payload.privateCourseIds||[]),...(payload.schemaVersion>=2?[]:ClassAccess.knownPrivate())]);
-                payload.courses=payload.courses.filter(c=>!c.isPrivate&&!restricted.has(c.id));
-                payload.tests=(Array.isArray(payload.tests)?payload.tests:[]).filter(t=>!t.isPrivate);
-                payload.classes=[];payload.classesConfigured=false;
-                StorageService.write('henglish_public_cache_v2',payload);
-              }
+            const publicTask=staticTask.then(p=>{snapshot=p;if(p&&active()){PublicSnapshot.put(PublicSnapshot.sanitize(p));if(!backend&&(first||(!hasGrants&&AppState.data.source==='cache'))&&AppState.data.source!=='gas')commit(p,'github');}return p;});
+            backend=await backendTask;
+            if(!active())return AppState.data;
+            if(backend){commit(backend,'gas');}
+            else{
+              await publicTask;
+              if(!active())return AppState.data;
+              if(snapshot){if(AppState.data.source!=='github'||!first)commit(snapshot,'github');}
+              else if(!inGas){
+                cached=PublicSnapshot.sanitize(cached||await Promise.race([PublicSnapshot.get(),new Promise(r=>setTimeout(()=>r(null),500))])||StorageService.read('henglish_public_cache_v2',null));
+                if(!cached&&['github','cache'].includes(AppState.data.source))cached=PublicSnapshot.sanitize(AppState.data);
+                if(cached)commit(cached,'cache');
+                else commit({courses:[],tests:[],classes:[],privateCourseIds:ClassAccess.knownPrivate()},'error');
+              }else commit({courses:[],tests:[],classes:[],privateCourseIds:ClassAccess.knownPrivate()},'error');
             }
-            if(request!==this.requestId)return AppState.data;
-            if(!payload||!Array.isArray(payload.courses))throw Error(LearnerMessages.learningUnavailable);
-            this.applyPayload(payload,fromBackend?'gas':'github');
-            if(forceRefresh)showToast('Đã làm mới dữ liệu','Đã cập nhật '+AppState.data.totalSentences+' câu.');
-          }catch(error){
-            if(request!==this.requestId)return AppState.data;
-            const msg=LearnerMessages.learningUnavailable;
-            // Static public-only fallback; never use cached classroom content in GAS.
-            if(!(window.google&&window.google.script&&window.google.script.run)){
-              const cached=StorageService.read('henglish_public_cache_v2',null);
-              if(cached&&Array.isArray(cached.courses)){
-                const blocked=new Set([...(cached.privateCourseIds||[]),...ClassAccess.knownPrivate()]);
-                cached.courses=cached.courses.filter(c=>!c.isPrivate&&!blocked.has(c.id));cached.tests=(cached.tests||[]).filter(t=>!t.isPrivate);cached.classes=[];cached.classesConfigured=false;
-                this.applyPayload(cached,'cache');showToast('Đang học ngoại tuyến','Bạn vẫn có thể mở các bài học đã lưu.','warning');return AppState.data;
-              }
-            }
-            // Fail closed rather than showing private data from a stale browser cache.
-            this.applyPayload({courses:[],tests:[],classes:[],privateCourseIds:ClassAccess.knownPrivate()},'error');
-            AppState.data.error=msg;showToast('Nội dung chưa sẵn sàng',msg,'error');
+            if(forceRefresh&&active()&&['gas','github'].includes(AppState.data.source))showToast('Đã làm mới dữ liệu','Nội dung học tập đã được cập nhật.');
+          }catch(err){
+            if(active()&&AppState.data.source==='loading')commit({courses:[],tests:[],classes:[],privateCourseIds:ClassAccess.knownPrivate()},'error');
+          }finally{
+            clearTimeout(slow);
+            if(active()){AppState.data.syncing=false;AppState.data.slow=false;if(AppState.data.source==='error')AppState.data.error=LearnerMessages.learningUnavailable;paint();}
           }
           return AppState.data;
+        },
+        validateCourses(courses){
+          const entries=[], counts=new Map(),ids=new Set(),issues=[];
+          const hash=t=>{let h=2166136261;for(const ch of t){h^=ch.charCodeAt(0);h=Math.imul(h,16777619);}return (h>>>0).toString(36);};
+          courses.forEach(c=>(c.lessons||[]).forEach(l=>(l.sentences||[]).forEach((sent,i)=>{
+            const original=String(sent._henOriginalId||sent.id||'');entries.push({c,l,sent,i,original});counts.set(original,(counts.get(original)||0)+1);ids.add(original);
+          })));
+          const remaining=new Map(counts); let duplicates=0;
+          for(const {c,l,sent,i,original} of entries){
+            const left=remaining.get(original)-1;remaining.set(original,left);
+            if(!original||left>0){let id=(original||'sentence')+'~'+hash([c.id,l.id,i,sent.image||''].join('|'));while(ids.has(id))id+='x';ids.add(id);sent._henOriginalId=original;sent.id=id;duplicates++;}
+            else sent.id=original;
+            delete sent._henReview;
+          }
+          let incomplete=0;
+          courses.forEach(c=>(c.lessons||[]).forEach(l=>{
+            const arr=l.sentences||[], part=/\bpart\s*1\b/i.test(c.name)?'part1':/\bpart\s*2\b/i.test(c.name)?'part2':'';
+            if(!part)return;
+            const orderFallback=part==='part2'&&arr.length%4===0&&arr.length>0&&arr.every((sent,i)=>!DictationGroupReview.getGroupCode(sent)&&(i%4!==0||/\?\s*$/.test(sent.english||'')));
+            if(orderFallback){for(let i=0;i<arr.length;i++)arr[i]._henReview={id:c.id+'|'+l.id+'|'+Math.floor(i/4)*4,mode:part,order:i%4,len:4,image:'',code:''};return;}
+            const keyOf=sent=>part==='part1'?(DictationGroupReview.getGroupCode(sent)||DictationGroupReview.getImageKey(sent)):DictationGroupReview.getGroupCode(sent).toLowerCase();
+            for(let i=0;i<arr.length;){const key=keyOf(arr[i]);if(!key){if(part==='part1')incomplete++;i++;continue;}let end=i+1;while(end<arr.length&&keyOf(arr[end])===key)end++;
+              for(let a=i;a<end;a+=4){const len=Math.min(4,end-a);if(len!==4)incomplete++;
+                if(len>=2)for(let j=0;j<len;j++)arr[a+j]._henReview={id:c.id+'|'+l.id+'|'+a,mode:part,order:j,len,image:part==='part1'?DictationGroupReview.getImageKey(arr[a]):'',code:part==='part2'?key:''};
+              }i=end;
+            }
+          }));
+          if(duplicates)issues.push(duplicates+' ID câu trùng/thiếu đã được tách an toàn.');
+          if(incomplete)issues.push(incomplete+' nhóm TOEIC chưa đủ 4 câu; không bổ sung đáp án giả.');
+          AppState.data.validation=issues;
         },
         applyPayload(payload,source){
           const oldIndex=AppState.sentenceIndexMap,oldCourse=AppState.currentCourse;
           const oldPrivate=new Set(ClassAccess.knownPrivate());
-          const courses=payload.courses||[],privateIds=Array.from(new Set([...(payload.privateCourseIds||[]),...oldPrivate,...courses.filter(c=>c.isPrivate).map(c=>c.id)]));
+          const courses=payload.courses||[];this.validateCourses(courses);const privateIds=Array.from(new Set([...(payload.privateCourseIds||[]),...oldPrivate,...courses.filter(c=>c.isPrivate).map(c=>c.id)]));
           const allowed=new Set(courses.map(c=>c.id));
           StorageService.write(ClassAccess.knownKey,privateIds);
           AppState.data.courses=courses;AppState.data.exerciseNotice='';AppState.data.tests=(Array.isArray(payload.tests)?payload.tests:[]).filter(t=>source==='gas'||!t.isPrivate);AppState.data.classes=Array.isArray(payload.classes)?payload.classes:[];AppState.data.exerciseNotice=LearnerMessages.exerciseNotice(payload.exerciseNotice,AppState.data.tests);
@@ -7252,7 +7319,7 @@ html.dark .hm-cell[data-lv="4"]{background:#8ad4b6;border-color:#9fe0c6}
           if(oldCourse)AppState.currentCourse=courses.find(c=>c.id===oldCourse.id)||null;
           const invalid=AppState.session.sentences.some(s=>{const prev=oldIndex&&oldIndex.get(s.id);return prev&&(prev.course.isPrivate||privateIds.includes(prev.course.id))&&!allowed.has(prev.course.id);});
           const invalidCourse=AppState.currentView==='course-detail'&&oldCourse&&!allowed.has(oldCourse.id);
-          if(invalid){clearTimeout(AppState.ui.autoNextTimer);AudioEngine.stop();TimerManager.stop();StorageService.flushSaveActiveSession();AppState.session.sentences=[];AppState.session.checked={};AppState.session.answers={};AppState.focusMode=false;document.body.classList.remove('focus-mode');}
+          if(invalid){DictationGroupReview.stopSeq();AppState.ui.groupReview=null;clearTimeout(AppState.ui.autoNextTimer);AudioEngine.stop();TimerManager.stop();StorageService.flushSaveActiveSession();AppState.session.sentences=[];AppState.session.checked={};AppState.session.answers={};AppState.focusMode=false;document.body.classList.remove('focus-mode');}
           if((invalid&&['dictation','results'].includes(AppState.currentView))||invalidCourse){AppState.currentView='classes';showToast('Cần xác minh lại','Quyền truy cập khóa học này không còn hiệu lực.','warning');UIEngine.render();}
           ExerciseUI.onPayload();
         }
@@ -7397,7 +7464,7 @@ html.dark .hm-cell[data-lv="4"]{background:#8ad4b6;border-color:#9fe0c6}
           if (!cleanText) return;
           if (!this.supported) {
             showToast('Trình duyệt không hỗ trợ phát âm', 'Hãy dùng Chrome, Edge hoặc Safari phiên bản mới.', 'warning');
-            return;
+            if(options&&typeof options.onError==='function')options.onError();return;
           }
           this.unlockIOS();
           const opts = options || {};
@@ -7473,6 +7540,7 @@ html.dark .hm-cell[data-lv="4"]{background:#8ad4b6;border-color:#9fe0c6}
                 ended = true;
                 self._activeUtt = null;
                 self.setPlayerStatus(AppState.session.isPaused ? 'paused' : 'ready', false);
+                if(typeof opts.onError==='function')opts.onError();
                 if (reason !== 'canceled' && reason !== 'interrupted') {
                   showToast('Chưa thể phát âm thanh', self.isIOS ? 'Hãy tắt chế độ im lặng (công tắc bên hông iPhone) và bấm Nghe lại.' : 'Hãy nhấn nghe lại hoặc chọn giọng khác trong Cài đặt.', 'warning');
                 }
@@ -7981,7 +8049,8 @@ function parseGrammarSegments(raw, english, fallback) {
           clearTimeout(AppState.ui.autoNextTimer);
           AppState.ui.pendingReviewConfirm = false;
           AppState.ui.noteOpenFor = null;
-
+          DictationGroupReview.stopSeq();AppState.ui.groupReview=null;AppState.ui.lastGroupReviewKey='';
+          if(config.difficulty&&['basic','intermediate','vocab','mistake','advanced','expert','blind'].includes(config.difficulty))AppState.settings.difficulty=config.difficulty;
           const sentences = config.sentences || [];
           if (sentences.length === 0) {
             showToast('Không có câu nào', 'Danh sách luyện tập hiện đang trống.', 'warning');
@@ -7994,7 +8063,7 @@ function parseGrammarSegments(raw, english, fallback) {
             subtitle: config.subtitle || '',
             courseId: config.courseId || null,
             lessonId: config.lessonId || null,
-            sentenceIndex: Math.min(config.startIndex || 0, sentences.length - 1),
+            sentenceIndex: Math.max(0,Math.min(Number(config.startIndex)||0, sentences.length - 1)),
             sentences: sentences,
             answers: config.answers || {},
             rawAnswersByMode: config.rawAnswersByMode || {},
@@ -8011,14 +8080,18 @@ function parseGrammarSegments(raw, english, fallback) {
             isCompleted: false
           };
 
+          if(config.courseId){AppState.currentCourse=AppState.data.courses.find(c=>c.id===config.courseId)||null;AppState.currentLesson=AppState.currentCourse?.lessons.find(l=>l.id===config.lessonId)||null;}
           this.restoreModeDraft(this.getCurrentSentence());
-          AppState.ui.activeSlotIndex = 0;
+          if(config.groupReview&&config.groupReview.end===AppState.session.sentenceIndex){const g=DictationGroupReview.getGroupEndingAt(sentences,config.groupReview.end);if(g){g.selectedIdx=config.groupReview.selectedIdx??-1;AppState.ui.groupReview=g;AppState.ui.lastGroupReviewKey=g.key;}}
+          AppState.ui.activeSlotIndex = Math.max(0,Number(config.activeSlotIndex)||0);
           AppState.currentView = 'dictation';
           TimerManager.start();
           UIEngine.render();
 
-          if (AppState.settings.autoPlay) {
-            setTimeout(function () { AudioEngine.speakSentence(true); }, 250);
+          StorageService.flushSaveActiveSession();
+          const activeSession=AppState.session;
+          if (AppState.settings.autoPlay&&!AppState.ui.groupReview) {
+            setTimeout(function () { if(AppState.currentView==='dictation'&&AppState.session===activeSession&&!AppState.ui.groupReview)AudioEngine.speakSentence(true); }, 250);
           }
         },
         startLesson(courseId, lessonId, resume) {
@@ -8030,6 +8103,9 @@ function parseGrammarSegments(raw, english, fallback) {
           AppState.currentLesson = lesson;
 
           let startIndex = 0;
+          if(resume){const saved=StorageService.loadLessonDraft(courseId,lessonId);if(saved&&!saved.isCompleted&&saved.courseId===courseId&&saved.lessonId===lessonId&&Array.isArray(saved.sentenceIds)&&saved.sentenceIds.length===lesson.sentences.length&&saved.sentenceIds.every((id,i)=>id===lesson.sentences[i].id)){
+            this.startSession({mode:saved.mode,title:lesson.name,subtitle:course.name,courseId,lessonId,sentences:lesson.sentences,startIndex:saved.sentenceIndex,answers:saved.answers,rawAnswersByMode:saved.rawAnswersByMode,checked:saved.checked,slotReveals:saved.slotReveals,mistakeSlotIndices:saved.mistakeSlotIndices,answerModes:saved.answerModes,elapsedTime:saved.elapsedTime,groupReview:saved.groupReview,difficulty:saved.difficulty,activeSlotIndex:saved.activeSlotIndex});return;
+          }}
           if (resume) {
             const firstIncomplete = lesson.sentences.findIndex(function (s) {
               const p = AppState.progress[s.id];
@@ -8267,6 +8343,7 @@ function parseGrammarSegments(raw, english, fallback) {
             result: result,
             accuracy: result.accuracy,
             firstAccuracy: firstAcc,
+            firstHintsUsed:isFirstCheck?hintsUsed:(prevChecked.firstHintsUsed??prevChecked.hintsUsed??0),
             revealed: revealed,
             everRevealed: everRevealed,
             hintsUsed: hintsUsed,
@@ -8395,7 +8472,7 @@ function parseGrammarSegments(raw, english, fallback) {
           StorageService.flushSaveActiveSession();
           UIEngine.render();
           if (AppState.settings.autoPlay && !AppState.session.isPaused) {
-            setTimeout(function () { AudioEngine.speakSentence(true); }, 220);
+            const activeSession=AppState.session;setTimeout(function () { if(AppState.currentView==='dictation'&&AppState.session===activeSession&&activeSession.sentenceIndex===index&&!AppState.ui.groupReview)AudioEngine.speakSentence(true); }, 220);
           }
         },
         hasAttempt(sentenceId) {
@@ -8457,6 +8534,7 @@ function parseGrammarSegments(raw, english, fallback) {
           TimerManager.stop();
           clearTimeout(AppState.ui.autoNextTimer);
           AppState.session.isCompleted = true;
+          if(AppState.session.mode==='lesson'){try{const drafts=StorageService.read('henglish_lesson_drafts_v1',{});delete drafts[JSON.stringify([AppState.session.courseId,AppState.session.lessonId])];localStorage.setItem('henglish_lesson_drafts_v1',JSON.stringify(drafts));}catch(_){}}
           const deltaSec = Math.max(0, (AppState.session.elapsedTime || 0) - (AppState.session.lastRecordedTime || 0));
           StatisticsEngine.recordTime(deltaSec);
           AppState.session.lastRecordedTime = AppState.session.elapsedTime || 0;
@@ -8502,11 +8580,19 @@ function parseGrammarSegments(raw, english, fallback) {
           return normalizeImageUrl(sentence.image) || '';
         },
         getGroupEndingAt(sentences, endIdx) {
-          if (!Array.isArray(sentences) || endIdx < 3 || endIdx >= sentences.length) return null;
+          if (!Array.isArray(sentences) || endIdx < 1 || endIdx >= sentences.length) return null;
           const target = sentences[endIdx];
           if (!target) return null;
 
+          const meta=target._henReview;
+          if(meta){
+            if(meta.order!==meta.len-1||endIdx<meta.len-1)return null;
+            const start=endIdx-meta.len+1,group=sentences.slice(start,endIdx+1);
+            if(!group.every((s,i)=>s._henReview&&s._henReview.id===meta.id&&s._henReview.order===i))return null;
+            return {key:meta.id,mode:meta.mode,start,end:endIdx,imageUrl:meta.image,code:meta.code,sentences:group,selectedIdx:-1};
+          }
           // Priority 1: TOEIC Part 1 — 4 consecutive sentences sharing the exact same image URL
+          if(AppState.data.source!=='preview')return null;
           const imgKey = this.getImageKey(target);
           if (imgKey) {
             let runStart = endIdx;
@@ -8560,6 +8646,7 @@ function parseGrammarSegments(raw, english, fallback) {
           this.stopSeq();
           AppState.ui.groupReview = Object.assign({}, grp);
           AppState.ui.lastGroupReviewKey = grp.key;
+          StorageService.flushSaveActiveSession();
           UIEngine.renderDictationStageOnly();
           const stage = document.getElementById('dictation-stage');
           if (stage) stage.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -8582,9 +8669,14 @@ function parseGrammarSegments(raw, english, fallback) {
           if (grp) DictationEngine.goToSentence(grp.end);
           else UIEngine.renderDictationStageOnly();
         },
-        toggleVi() {
-          AppState.ui.groupReviewShowVi = !AppState.ui.groupReviewShowVi;
-          UIEngine.renderDictationStageOnly();
+        toggleVi(){this.toggleText('Vi');},
+        toggleText(lang){
+          const key='groupReviewShow'+lang;AppState.settings[key]=!(AppState.settings[key]!==false);
+          StorageService.saveSettings();
+          document.querySelectorAll('.grv-'+lang.toLowerCase()).forEach(el=>el.hidden=AppState.settings[key]===false);
+          const btn=document.querySelector('[data-grv-toggle-'+lang.toLowerCase()+']');
+          if(btn){const shown=AppState.settings[key]!==false;btn.setAttribute('aria-pressed',shown);btn.innerHTML=renderSvgIcon(shown?'eye-off':'eye',{width:15,height:15})+' '+(shown?'Ẩn':'Hiện')+(lang==='En'?' tiếng Anh':' tiếng Việt');}
+          document.querySelectorAll('.grv-hidden-copy').forEach(el=>el.hidden=AppState.settings.groupReviewShowEn!==false||AppState.settings.groupReviewShowVi!==false);
         },
         selectOption(idx) {
           const grp = AppState.ui.groupReview;
@@ -8592,19 +8684,19 @@ function parseGrammarSegments(raw, english, fallback) {
           if (grp.mode === 'part2' && idx === 0) return;
           grp.selectedIdx = grp.selectedIdx === idx ? -1 : idx;
           document.querySelectorAll('.grv-item[data-grv-idx]').forEach(function (el) {
-            el.classList.toggle('is-selected', Number(el.getAttribute('data-grv-idx')) === grp.selectedIdx);
-          });
+            const selected=Number(el.getAttribute('data-grv-idx'))===grp.selectedIdx;el.classList.toggle('is-selected',selected);if(el.hasAttribute('role'))el.setAttribute('aria-pressed',selected);
+          });StorageService.flushSaveActiveSession();
         },
         speakOne(idx) {
           const grp = AppState.ui.groupReview;
           if (!grp || !grp.sentences[idx]) return;
-          this.stopSeq();
+          const wasPlaying=AppState.audio.isPlaying&&this._speakingIdx===idx;this.stopSeq();AudioEngine.stop();if(wasPlaying)return;
           const txt = grp.sentences[idx].english || '';
           if (!txt) return;
           this.markSpeaking(idx);
           AudioEngine.speak(txt, {
-            repeats: 1,
-            onEnded: () => { if (!this._seqActive) this.markSpeaking(-1); }
+            repeats: 1,rate:AppState.settings.groupReviewRate,
+            onError:()=>this.stopSeq(),onEnded: () => { if (!this._seqActive) this.markSpeaking(-1); }
           });
         },
         toggleSeq() {
@@ -8630,12 +8722,12 @@ function parseGrammarSegments(raw, english, fallback) {
             }
             this.markSpeaking(this._seqIdx);
             AudioEngine.speak(cur.english || '', {
-              repeats: 1,
+              repeats: 1, rate:AppState.settings.groupReviewRate,onError:()=>this.stopSeq(),
               onEnded: () => {
                 if (!this._seqActive) return;
                 this._seqIdx++;
                 if (this._seqIdx < AppState.ui.groupReview.sentences.length) {
-                  this._seqTimer = setTimeout(step, 850);
+                  this._seqTimer = setTimeout(step, Number(AppState.settings.groupReviewGap)||850);
                 } else {
                   this.stopSeq();
                 }
@@ -8653,6 +8745,7 @@ function parseGrammarSegments(raw, english, fallback) {
           this.updateSeqBtn();
         },
         markSpeaking(idx) {
+          this._speakingIdx=idx;const status=document.querySelector('.hen-grv-status');if(status){const g=AppState.ui.groupReview;status.textContent=idx<0?'Sẵn sàng nghe':('Đang phát '+(g&&g.mode==='part2'?['Question','A','B','C'][idx]:['A','B','C','D'][idx]));}
           document.querySelectorAll('.grv-item[data-grv-idx]').forEach(function (el) {
             el.classList.toggle('is-speaking', Number(el.getAttribute('data-grv-idx')) === idx);
           });
@@ -8673,28 +8766,29 @@ function parseGrammarSegments(raw, english, fallback) {
         renderHTML() {
           const grp = AppState.ui.groupReview;
           if (!grp) return '';
-          const showVi = AppState.ui.groupReviewShowVi !== false;
+          const showVi = AppState.settings.groupReviewShowVi !== false, showEn=AppState.settings.groupReviewShowEn!==false;
           const isLastGroup = grp.end >= (AppState.session.sentences.length - 1);
           const rangeText = 'Câu ' + (grp.start + 1) + '–' + (grp.end + 1);
-          const seqLabel = grp.mode === 'part1' ? 'Nghe cả 4 câu (A→D)' : 'Nghe cả 4 câu (Q→C)';
+          const seqLabel = 'Nghe cả nhóm ('+grp.sentences.length+' câu)';
           const head =
             '<div class="grv-head">' +
               '<div class="grv-head-copy">' +
                 '<span class="grv-eyebrow">' +
                   renderSvgIcon('check-circle-2', { width: 15, height: 15 }) +
-                  (grp.mode === 'part1' ? 'Review Part 1 · 4 câu cùng ảnh' : 'Review Part 2 · 4 câu cùng nhóm') +
+                  (grp.mode === 'part1' ? 'TOEIC Part 1 · Review' : 'TOEIC Part 2 · Review') +
                   (grp.code ? '<span class="grv-code">· Mã ' + escapeHtml(grp.code) + '</span>' : '') +
                   '<span class="grv-code">· ' + rangeText + '</span>' +
                 '</span>' +
-                '<h2>' + (grp.mode === 'part1' ? 'So sánh 4 mô tả A–D cho bức tranh' : 'Xem lại Question &amp; 3 đáp án A–C') + '</h2>' +
+                '<h2>' + (grp.mode === 'part1' ? 'Nghe và đối chiếu mô tả bức tranh' : 'Nghe và đối chiếu phương án trả lời') + '</h2>' +
                 '<p>' + (grp.mode === 'part1'
-                  ? 'Quan sát bức tranh bên trái, nghe lại từng phương án và chạm vào câu mô tả đúng nhất.'
-                  : 'Đọc câu hỏi ở trên cùng, sau đó nghe và đối chiếu 3 phương án trả lời A, B, C bên dưới.') + '</p>' +
+                  ? 'Quan sát ảnh, nghe từng phương án và tự đối chiếu lựa chọn của bạn.'
+                  : 'Nghe câu hỏi và các phương án. Bật transcript khi cần đối chiếu.') + '</p>' +
               '</div>' +
               '<div class="grv-head-actions">' +
-                '<button type="button" class="btn btn-outline btn-sm" data-grv-toggle-vi>' +
+                '<button type="button" class="btn btn-outline btn-sm" data-grv-toggle-en aria-pressed="'+showEn+'">'+renderSvgIcon(showEn?'eye-off':'eye',{width:15,height:15})+' '+(showEn?'Ẩn':'Hiện')+' tiếng Anh</button>'+
+                '<button type="button" class="btn btn-outline btn-sm" data-grv-toggle-vi aria-pressed="'+showVi+'">' +
                   renderSvgIcon(showVi ? 'eye-off' : 'eye', { width: 15, height: 15 }) +
-                  ' ' + (showVi ? 'Ẩn nghĩa' : 'Hiện nghĩa') +
+                  ' ' + (showVi ? 'Ẩn tiếng Việt' : 'Hiện tiếng Việt') +
                 '</button>' +
                 '<button type="button" class="btn btn-soft btn-sm" data-grv-play-all data-seq-label="' + seqLabel + '">' +
                   renderSvgIcon(this._seqActive ? 'square' : 'volume-2', { width: 15, height: 15 }) +
@@ -8707,11 +8801,12 @@ function parseGrammarSegments(raw, english, fallback) {
           if (grp.mode === 'part1') {
             const labels = ['A', 'B', 'C', 'D'];
             const cards = grp.sentences.map((s, i) =>
-              '<div class="grv-item' + (grp.selectedIdx === i ? ' is-selected' : '') + '" data-grv-idx="' + i + '" role="button" tabindex="0" aria-label="Phương án ' + labels[i] + '">' +
+              '<div class="grv-item' + (grp.selectedIdx === i ? ' is-selected' : '') + '" data-grv-idx="' + i + '" role="button" tabindex="0" aria-pressed="'+(grp.selectedIdx===i)+'" aria-label="Phương án ' + labels[i] + '">' +
                 '<span class="grv-label">' + labels[i] + '.</span>' +
                 '<div class="grv-item-body">' +
-                  '<div class="grv-en">' + escapeHtml(s.english || '') + '</div>' +
-                  (showVi && s.vietnamese ? '<div class="grv-vi">' + escapeHtml(s.vietnamese) + '</div>' : '') +
+                  '<div class="grv-en" '+(showEn?'':'hidden')+'>' + escapeHtml(s.english || '') + '</div>' +
+                  (s.vietnamese ? '<div class="grv-vi" '+(showVi?'':'hidden')+'>' + escapeHtml(s.vietnamese) + '</div>' : '') +
+                  '<div class="grv-hidden-copy" '+(showEn||showVi?'hidden':'')+'>Nghe và tự đối chiếu</div>' +
                   '<div class="grv-meta-row">' + this.renderAccuracyMeta(s) + '</div>' +
                 '</div>' +
                 '<button type="button" class="grv-speak-btn" data-grv-speak="' + i + '" aria-label="Nghe câu ' + labels[i] + '" title="Nghe câu ' + labels[i] + '">' +
@@ -8723,7 +8818,7 @@ function parseGrammarSegments(raw, english, fallback) {
               '<div class="grv-part1-grid">' +
                 '<figure class="grv-photo-card" data-lightbox-src="' + escapeHtml(grp.imageUrl) + '" title="Nhấp để phóng to ảnh">' +
                   '<div class="grv-photo-frame">' +
-                    '<img src="' + escapeHtml(grp.imageUrl) + '" alt="Ảnh minh họa nhóm câu ' + rangeText + '" loading="eager" referrerpolicy="no-referrer" onerror="this.style.opacity=0.25" />' +
+                    '<img src="' + escapeHtml(grp.imageUrl) + '" alt="Ảnh minh họa nhóm câu ' + rangeText + '" loading="eager" referrerpolicy="no-referrer" onerror="this.hidden=true;this.nextElementSibling.hidden=false" /><div class="hen-data-note" hidden>Không tải được ảnh. <button type="button" class="btn btn-outline btn-sm" data-grv-retry-img>Thử lại</button></div>' +
                   '</div>' +
                   '<figcaption class="grv-photo-meta"><span>Ảnh chung · ' + rangeText + '</span><span>Nhấp để phóng to</span></figcaption>' +
                 '</figure>' +
@@ -8733,11 +8828,12 @@ function parseGrammarSegments(raw, english, fallback) {
             const labels = ['Question:', 'A.', 'B.', 'C.'];
             const cards = grp.sentences.map((s, i) => {
               const isQ = i === 0;
-              return '<div class="grv-item' + (isQ ? ' is-question' : (grp.selectedIdx === i ? ' is-selected' : '')) + '" data-grv-idx="' + i + '"' + (isQ ? '' : ' role="button" tabindex="0" aria-label="Phương án ' + labels[i] + '"') + '>' +
+              return '<div class="grv-item' + (isQ ? ' is-question' : (grp.selectedIdx === i ? ' is-selected' : '')) + '" data-grv-idx="' + i + '"' + (isQ ? '' : ' role="button" tabindex="0" aria-pressed="'+(grp.selectedIdx===i)+'" aria-label="Phương án ' + labels[i] + '"') + '>' +
                 '<span class="grv-label">' + labels[i] + '</span>' +
                 '<div class="grv-item-body">' +
-                  '<div class="grv-en">' + escapeHtml(s.english || '') + '</div>' +
-                  (showVi && s.vietnamese ? '<div class="grv-vi">' + escapeHtml(s.vietnamese) + '</div>' : '') +
+                  '<div class="grv-en" '+(showEn?'':'hidden')+'>' + escapeHtml(s.english || '') + '</div>' +
+                  (s.vietnamese ? '<div class="grv-vi" '+(showVi?'':'hidden')+'>' + escapeHtml(s.vietnamese) + '</div>' : '') +
+                  '<div class="grv-hidden-copy" '+(showEn||showVi?'hidden':'')+'>Nghe và tự đối chiếu</div>' +
                   '<div class="grv-meta-row">' + this.renderAccuracyMeta(s) + '</div>' +
                 '</div>' +
                 '<button type="button" class="grv-speak-btn" data-grv-speak="' + i + '" aria-label="Nghe ' + labels[i] + '" title="Nghe ' + labels[i] + '">' +
@@ -8759,7 +8855,9 @@ function parseGrammarSegments(raw, english, fallback) {
               '</button>' +
             '</div>';
 
-          return '<div class="grv-wrap">' + head + body + dock + '</div>';
+          return '<div class="grv-wrap">' + head +
+            '<div class="hen-grv-tools"><span class="hen-grv-status" role="status">Sẵn sàng nghe</span><label>Tốc độ <select id="hen-grv-rate" class="select-input">'+[0.75,0.85,1,1.1,1.25].map(v=>'<option value="'+v+'" '+(Number(AppState.settings.groupReviewRate)===v?'selected':'')+'>'+v+'×</option>').join('')+'</select></label><label>Khoảng nghỉ <select id="hen-grv-gap" class="select-input">'+[500,850,1500,2500].map(v=>'<option value="'+v+'" '+(Number(AppState.settings.groupReviewGap)===v?'selected':'')+'>'+v/1000+'s</option>').join('')+'</select></label></div>'+
+            (grp.sentences.length!==4?'<p class="hen-data-note">Nhóm này có '+grp.sentences.length+' câu trong dữ liệu. Chưa đủ 4 phương án.</p>':'')+body + dock + '</div>';
         }
       };
 
@@ -9577,6 +9675,8 @@ function parseGrammarSegments(raw, english, fallback) {
       const Router = {
         navigate(view, params) {
           if (!ExerciseUI.beforeNavigate(view,params)) return;
+          if(AppState.currentView==='results'&&view!=='results')AudioEngine.stop();
+          if(view==='continue'&&AppState.data.source==='loading'){AppState.currentView='courses';UIEngine.render();return;}
           if (AppState.currentView === 'flashcards' && view !== 'flashcards' && typeof FlashcardEngine !== 'undefined') {
             if (FlashcardEngine.hasUnsavedExamProgress() && !(params && params._bypassExamGuard)) {
               FlashcardEngine.confirmLeaveExam(() => {
@@ -9590,6 +9690,7 @@ function parseGrammarSegments(raw, english, fallback) {
             }
           }
           if (AppState.currentView === 'dictation' && view !== 'dictation') {
+            DictationGroupReview.stopSeq();
             clearTimeout(AppState.ui.autoNextTimer);
             AudioEngine.stop();
             TimerManager.stop();
@@ -9605,7 +9706,7 @@ function parseGrammarSegments(raw, english, fallback) {
 
           if (view === 'continue') {
             const saved = StorageService.loadSavedSession();
-            if (saved && Array.isArray(saved.sentenceIds) && saved.sentenceIds.length > 0) {
+            if (saved && !saved.isCompleted && Array.isArray(saved.sentenceIds) && saved.sentenceIds.length > 0) {
               const sentences = saved.sentenceIds.map(function (id) {
                 const m = findSentenceMeta(id);
                 return m ? m.sentence : null;
@@ -9625,12 +9726,13 @@ function parseGrammarSegments(raw, english, fallback) {
                   slotReveals: saved.slotReveals || {},
                   mistakeSlotIndices: saved.mistakeSlotIndices || {},
                   answerModes: saved.answerModes || {},
-                  elapsedTime: saved.elapsedTime || 0
+                  elapsedTime: saved.elapsedTime || 0, groupReview:saved.groupReview, difficulty:saved.difficulty,activeSlotIndex:saved.activeSlotIndex
                 });
                 return;
               }
             }
-            if(saved&&saved.sentenceIds&&saved.sentenceIds.length&&saved.sentenceIds.some(id=>!findSentenceMeta(id))){showToast('Không thể mở phiên trước','Nếu đây là bài của lớp, hãy nhập lại mã lớp.','warning');view='classes';}
+            if(saved&&!saved.isCompleted&&saved.sentenceIds&&saved.sentenceIds.length&&saved.sentenceIds.some(id=>!findSentenceMeta(id))&&AppState.data.syncing){showToast('Đang đồng bộ phiên học','Chờ xác minh nội dung lớp rồi tiếp tục bài học.','info');return;}
+            if(saved&&!saved.isCompleted&&saved.sentenceIds&&saved.sentenceIds.length&&saved.sentenceIds.some(id=>!findSentenceMeta(id))){showToast('Không thể mở phiên trước','Nếu đây là bài của lớp, hãy nhập lại mã lớp.','warning');view='classes';}
             else if (AppState.data.courses.length > 0 && AppState.data.courses[0].lessons.length > 0) {
               DictationEngine.startLesson(AppState.data.courses[0].id, AppState.data.courses[0].lessons[0].id, true);
               return;
@@ -9825,7 +9927,7 @@ function parseGrammarSegments(raw, english, fallback) {
           const dotEl = document.getElementById('sidebar-status-dot');
           if (dotEl) {
             dotEl.classList.remove('syncing', 'error');
-            if (AppState.data.source === 'cache' || AppState.data.source === 'loading') {
+            if (AppState.data.syncing || AppState.data.source === 'cache' || AppState.data.source === 'loading') {
               dotEl.classList.add('syncing');
             } else if (AppState.data.source === 'error') {
               dotEl.classList.add('error');
@@ -9836,7 +9938,7 @@ function parseGrammarSegments(raw, english, fallback) {
           const sumEl = document.getElementById('sidebar-data-summary');
           const timeEl = document.getElementById('sidebar-sync-time');
           if (srcEl) {
-            srcEl.textContent = AppState.data.source === 'github'
+            srcEl.textContent = AppState.data.syncing && AppState.data.source !== 'loading' ? 'Đang đồng bộ…' : AppState.data.source === 'github'
               ? 'Đã đồng bộ'
               : AppState.data.source === 'gas'
               ? 'Đã đồng bộ'
@@ -9849,7 +9951,7 @@ function parseGrammarSegments(raw, english, fallback) {
               : 'Khám phá bài học';
           }
           if (sumEl) {
-            sumEl.textContent = (AppState.data.totalCourses || 0) + ' khóa học · ' + (AppState.data.totalSentences || 0) + ' câu';
+            sumEl.textContent = AppState.data.source==='loading'?'Đang chuẩn bị nội dung':(AppState.data.totalCourses || 0) + ' khóa học · ' + (AppState.data.totalSentences || 0) + ' câu';
           }
           if (timeEl) {
             timeEl.textContent = AppState.data.lastSyncAt
@@ -9901,8 +10003,12 @@ function parseGrammarSegments(raw, english, fallback) {
           const root = document.getElementById('view-root');
           if (!root) return;
 
+          const dataViews=['home','courses','course-detail','custom-practice','classes','exercises','review','vocabulary','flashcards','statistics','dictation','results'];
+          if(dataViews.includes(AppState.currentView)&&AppState.data.source==='loading'){
+            root.className='container';root.innerHTML=StudyUI.loading();refreshIcons();return;
+          }
           const requiresCourses = ['course-detail','custom-practice','dictation','results'].includes(AppState.currentView);
-          if (requiresCourses && AppState.data.source === 'error' && AppState.data.courses.length === 0) {
+          if ((requiresCourses||['review','vocabulary','flashcards','statistics'].includes(AppState.currentView)) && AppState.data.source === 'error' && AppState.data.courses.length === 0) {
             root.className = 'container';
             root.innerHTML = this.renderEmptyOrErrorState(
               '	Không thể tải dữ liệu bài học',
@@ -10018,7 +10124,7 @@ function parseGrammarSegments(raw, english, fallback) {
           AppState.currentCourse = course;
 
           const cStats = this.getCourseStats(course);
-          const q = (AppState.lessonSearch || '').trim().toLowerCase();
+          const q = henSearch(AppState.lessonSearch);
           const filter = AppState.courseFilter || 'all';
           const sort = AppState.courseSort || 'sheet';
 
@@ -10028,7 +10134,7 @@ function parseGrammarSegments(raw, english, fallback) {
 
           if (q) {
             lessons = lessons.filter(function (item) {
-              return item.lesson.name.toLowerCase().indexOf(q) !== -1;
+              return item.henSearch(lesson.name).indexOf(q) !== -1;
             });
           }
           if (filter !== 'all') {
@@ -11053,10 +11159,10 @@ function parseGrammarSegments(raw, english, fallback) {
                 totalAcc += c.accuracy;
                 accCount++;
               }
-              if (c.revealed) {
+              if (c.revealed || c.everRevealed) {
                 revealedCount++;
                 wrongSentences.push(sent);
-              } else if (c.firstAccuracy === 100 && c.hintsUsed === 0) {
+              } else if (c.firstAccuracy === 100 && !((c.firstHintsUsed??c.hintsUsed)>0)) {
                 firstCorrect++;
               } else if (c.result && c.result.isPerfect) {
                 fixedCorrect++;
@@ -11123,7 +11229,7 @@ function parseGrammarSegments(raw, english, fallback) {
                     '<div style="font-size:12px;color:var(--muted)">Độ chính xác trung bình</div>' +
                   '</div>' +
                 '</div>' +
-                '<div class="kpi-grid-2x2" style="grid-template-columns:repeat(4,1fr);margin-bottom:24px">' +
+                '<div class="kpi-grid-2x2 hen-result-kpi" style="grid-template-columns:repeat(4,1fr);margin-bottom:24px">' +
                   '<div class="kpi-card"><div class="kpi-label">Đúng lần đầu</div><div class="kpi-value tabular-nums">' + firstCorrect + '/' + total + '</div></div>' +
                   '<div class="kpi-card"><div class="kpi-label">Cần ôn tập</div><div class="kpi-value tabular-nums">' + needReviewCount + '</div></div>' +
                   '<div class="kpi-card"><div class="kpi-label">Thời gian</div><div class="kpi-value tabular-nums">' + formatDuration(s.elapsedTime) + '</div></div>' +
@@ -11141,6 +11247,8 @@ function parseGrammarSegments(raw, english, fallback) {
                 '<div style="display:flex;flex-wrap:wrap;gap:10px">' +
                   (wrongSentences.length > 0 ? '<button id="res-review-wrong-btn" class="btn btn-outline-primary">Ôn tập ' + wrongSentences.length + ' câu chưa đúng lần đầu</button>' : '') +
                   '<button id="res-retry-lesson-btn" class="btn btn-outline">Làm lại bài học</button>' +
+                  '<button id="hen-result-vocab" class="btn btn-soft">Ôn từ vựng bài này</button>' +
+                  '<button id="hen-result-listen" class="btn btn-outline">Nghe lại toàn bài</button>' +
                   nextLessonBtn +
                   '<button class="btn btn-outline" data-route="' + (s.courseId ? 'course-detail' : 'home') + '">Quay lại</button>' +
                 '</div>' +
@@ -15212,6 +15320,7 @@ function parseGrammarSegments(raw, english, fallback) {
               '</select>' +
             '</div>' +
             '<div style="display:flex;flex-wrap:wrap;gap:10px">' +
+              (AppState.data.validation?.length?'<div class="hen-data-note" role="status">'+AppState.data.validation.map(escapeHtml).join('<br>')+'</div>':'')+
               '<button id="data-refresh-sheets" class="btn btn-primary btn-sm">' + renderSvgIcon('refresh-cw', { width: 15, height: 15 }) + '<span>Làm mới dữ liệu</span></button>' +
               '<button id="data-export-json" class="btn btn-outline btn-sm">' + renderSvgIcon('download', { width: 15, height: 15 }) + '<span>Tải bản sao lưu</span></button>' +
               '<label class="btn btn-outline btn-sm" style="cursor:pointer">' + renderSvgIcon('upload', { width: 15, height: 15 }) + '<span>Khôi phục tiến độ</span><input id="data-import-json" type="file" accept=".json,application/json" style="display:none" /></label>' +
@@ -16379,8 +16488,9 @@ function parseGrammarSegments(raw, english, fallback) {
         }
       };
 
+      function henSearch(v){return String(v||'').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').toLowerCase().trim();}
       const StudyUI = {
-        mode:'all', level:'all', status:'all', lessonLayout:'trail', category:'ALL', skill:'ALL',
+        mode:'all', level:'all', status:'all', courseTrack:'all', courseOrder:'sheet', lessonLayout:'trail', category:'ALL', skill:'ALL',
         admOpen:null, admFormat:'1–1', admGoal:'',
         ADMISSION_CONTACT:{
           zaloQr:'https://res.cloudinary.com/dhxf4lkiu/image/upload/v1797664389/1797664369618_132548067616202406_2991605137739736308_75a05d60f776eb3e3301ffd59cb2df83_xkmimh.jpg',
@@ -16426,10 +16536,11 @@ function parseGrammarSegments(raw, english, fallback) {
         course(c,idx=0){const s=UIEngine.getCourseStats(c),level=extractCourseLevel(c.name),cta=s.pct>=100?'Ôn lại khóa học':(s.pct>0?'Tiếp tục học':'Bắt đầu ngay');return `<button class="study-course" data-open-course="${escapeHtml(c.id)}" aria-label="${escapeHtml(c.name)}">${CourseArt.cover(c,idx,level)}<div class="study-course-main"><span class="study-course-name">${escapeHtml(c.name)}</span><div class="study-course-meta"><span>${c.totalLessons} bài học</span><span class="study-course-meta-dot">•</span><span>${c.totalSentences} câu</span>${c.isPrivate?'<span class="study-course-private">Lớp học</span>':''}</div><div class="study-course-last"><div class="study-course-prog-row"><div class="bar" aria-hidden="true"><i style="width:${s.pct}%"></i></div><span>${s.pct}%</span></div><div class="study-course-cta"><span>${cta}</span>${this.icon('arrow-right',16)}</div></div></div></button>`;},
         metric(icon,label,value,sub,tone=''){return `<div class="study-metric" ${tone?`data-metric-tone="${tone}"`:''}><div class="study-metric-top">${this.icon(icon,16)}<span>${escapeHtml(label)}</span></div><strong class="tabular-nums">${escapeHtml(value)}</strong><small>${escapeHtml(sub)}</small></div>`;},
         info(text,action=''){return `<div class="study-info">${escapeHtml(text)}${action}</div>`;},
-        dataNotice(){return AppState.data.source==='error'?this.info(LearnerMessages.learningUnavailable,' <button class="btn btn-outline btn-sm" data-empty-action="refresh-data">Tải lại</button>'):'';},
+        loading(){return '<section class="hen-loading" role="status" aria-live="polite" aria-busy="true"><div class="hen-loading-head"><div class="hen-spinner"></div><div><h2>Đang chuẩn bị bài học</h2><p>'+ (AppState.data.slow?'Kết nối đang chậm. Bạn có thể chờ thêm hoặc thử lại.':'HENGLISH STUDY · Đang đồng bộ nội dung')+'</p></div>'+(AppState.data.slow?'<button class="btn btn-outline btn-sm" data-empty-action="refresh-data">Thử lại</button>':'')+'</div><div class="hen-skel hero"><i></i><i></i><i></i></div><div class="hen-skel-grid">'+Array.from({length:6},()=>'<div class="hen-skel"><b></b><i></i><i></i></div>').join('')+'</div></section>';},
+        dataNotice(){if(AppState.data.source==='error')return this.info(LearnerMessages.learningUnavailable,' <button class="btn btn-outline btn-sm" data-empty-action="refresh-data">Tải lại</button>');if(AppState.data.source==='cache')return this.info(AppState.data.syncing?'Đang mở bài đã lưu · Đồng bộ trong nền':'Đang sử dụng bài học đã lưu.',' <button class="btn btn-outline btn-sm" data-empty-action="refresh-data">Đồng bộ lại</button>');return ''; },
         home(){
           const st=StatisticsEngine.getSummary(),daily=Math.max(5,Number(AppState.settings.dailyGoal||20)),pct=Math.min(100,Math.round(st.todayPracticed/daily*100));
-          const saved=StorageService.loadSavedSession(),course=saved&&AppState.data.courses.find(c=>c.id===saved.courseId),lesson=course&&course.lessons.find(l=>l.id===saved.lessonId),valid=saved&&Array.isArray(saved.sentenceIds)&&saved.sentenceIds.length>0&&saved.sentenceIds.every(id=>findSentenceMeta(id));
+          const rawSaved=StorageService.loadSavedSession(),saved=rawSaved&&!rawSaved.isCompleted?rawSaved:null,course=saved&&AppState.data.courses.find(c=>c.id===saved.courseId),lesson=course&&course.lessons.find(l=>l.id===saved.lessonId),valid=saved&&Array.isArray(saved.sentenceIds)&&saved.sentenceIds.length>0&&saved.sentenceIds.every(id=>findSentenceMeta(id));
           const rev=ReviewEngine.getCombinedReviewCount(),classes=AppState.data.classes||[],courses=AppState.data.courses||[];
           const srsDue=(typeof FlashcardEngine!=='undefined'&&FlashcardEngine.getDueCount)?FlashcardEngine.getDueCount():0;
           const now=new Date(),clk=StudyPlanner.clockParts(now);
@@ -16449,8 +16560,8 @@ function parseGrammarSegments(raw, english, fallback) {
             '<section class="study-section"><div class="study-section-head"><h2>Khóa Dictation dành cho bạn</h2><button class="btn btn-outline btn-sm" data-route="courses">Xem tất cả '+this.icon('arrow-right',15)+'</button></div>'+(courses.length?'<div class="study-course-grid">'+courses.slice(0,6).map((c,i)=>this.course(c,i)).join('')+'</div>':this.info('Chưa có khóa học khả dụng. Bạn có thể tham gia lớp hoặc tải lại dữ liệu.'))+'</section></div>';
         },
         catalog(){
-          const all=AppState.data.courses||[],query=(AppState.courseSearch||'').trim().toLowerCase();
-          const saved=StorageService.loadSavedSession();
+          const all=AppState.data.courses||[],query=henSearch(AppState.courseSearch);
+          const rawSaved=StorageService.loadSavedSession(),saved=rawSaved&&!rawSaved.isCompleted?rawSaved:null;
           const savedValid=saved&&Array.isArray(saved.sentenceIds)&&saved.sentenceIds.length>0&&saved.sentenceIds.every(id=>findSentenceMeta(id));
           let pinnedHtml='';
           if(savedValid){
@@ -16463,7 +16574,12 @@ function parseGrammarSegments(raw, english, fallback) {
             const sSub=(sCourse?sCourse.name+' · ':'')+doneCount+'/'+saved.sentenceIds.length+' câu hoàn thành';
             pinnedHtml=`<section class="dict-resume-card" aria-label="Bài đang học dở"><div class="dict-resume-left"><div class="dict-resume-icon">${this.icon('headphones',22)}</div><div class="dict-resume-copy"><span class="dict-resume-kicker">${this.icon('play',11)} Đang học dở</span><h3>${escapeHtml(sTitle)}</h3><p>${escapeHtml(sSub)}</p><div class="dict-resume-prog"><div class="dict-resume-bar"><i style="width:${sPct}%"></i></div><span>${sPct}%</span></div></div></div><button type="button" class="btn btn-primary dict-resume-btn" data-route="continue">Tiếp tục câu ${curIdx+1}/${saved.sentenceIds.length} ${this.icon('arrow-right',15)}</button></section>`;
           }
-          const baseFiltered=all.filter(c=>(this.level==='all'||extractCourseLevel(c.name)===this.level)&&(!query||c.name.toLowerCase().includes(query)||c.lessons.some(l=>l.name.toLowerCase().includes(query))));
+          const track=c=>/TOEIC/i.test(c.name)?'toeic':/IELTS/i.test(c.name)?'ielts':extractCourseLevel(c.name)?'general':'other';
+          const privateIds=new Set(AppState.data.privateCourseIds||[]);
+          const baseFiltered=all.filter(c=>(this.courseTrack==='all'||(this.courseTrack==='class'?privateIds.has(c.id)||c.isPrivate:track(c)===this.courseTrack))&&(this.level==='all'||extractCourseLevel(c.name)===this.level)&&(!query||henSearch(c.name).includes(query)||c.lessons.some(l=>henSearch(l.name).includes(query))));
+          if(this.courseOrder==='name')baseFiltered.sort((a,b)=>a.name.localeCompare(b.name,'vi'));
+          if(this.courseOrder==='progress')baseFiltered.sort((a,b)=>UIEngine.getCourseStats(b).pct-UIEngine.getCourseStats(a).pct);
+          if(this.courseOrder==='recent'){const times=new Map(baseFiltered.map(c=>[c.id,c.lessons.reduce((n,l)=>l.sentences.reduce((m,s)=>Math.max(m,Date.parse(AppState.progress[s.id]?.lastStudiedAt||'')||0),n),0)]));baseFiltered.sort((a,b)=>times.get(b.id)-times.get(a.id));}
           const statusOf=c=>{const p=UIEngine.getCourseStats(c).pct;return p>=100?'done':p>0?'in_progress':'not_started';};
           const counts={all:baseFiltered.length,in_progress:0,not_started:0,done:0};
           baseFiltered.forEach(c=>{counts[statusOf(c)]++;});
@@ -16482,7 +16598,7 @@ function parseGrammarSegments(raw, english, fallback) {
           const grouped=filteredLevels.map(l=>`<section class="study-level"><div class="level-icon">${l}</div><h3>${escapeHtml(labels[l])}</h3>${filtered.filter(c=>extractCourseLevel(c.name)===l).map((c,i)=>this.course(c,i)).join('')}</section>`).join('');
           const other=filtered.filter(c=>!extractCourseLevel(c.name));
           const cardContent=this.mode==='level'?`${grouped?`<div class="study-level-grid">${grouped}</div>`:''}${other.length?`<div class="study-section-head"><h2>Khóa theo chủ đề</h2></div><div class="study-course-grid">${other.map((c,i)=>this.course(c,i)).join('')}</div>`:''}`:`<div class="study-course-grid">${filtered.map((c,i)=>this.course(c,i)).join('')}</div>`;
-          return `<div class="study-shell">${this.head('Dictation','Luyện nghe chép chính tả theo trình độ, chủ đề và mục tiêu cá nhân.',`<button class="btn btn-soft" data-route="custom-practice">${this.icon('compass',17)} Luyện tùy chỉnh</button>`)}${this.dataNotice()}${pinnedHtml}<div class="study-choices"><button class="study-choice ${this.mode==='level'?'active':''}" data-study-mode="level" aria-pressed="${this.mode==='level'}"><span class="study-choice-icon">${this.icon('layers',24)}</span><span><strong>Học theo lộ trình</strong><small>Chọn kiến thức theo cấp độ A1–C2.</small></span>${this.mode==='level'?`<span class="study-choice-check">${this.icon('check-circle-2',19)}</span>`:''}</button><button class="study-choice ${this.mode==='all'?'active':''}" data-study-mode="all" aria-pressed="${this.mode==='all'}"><span class="study-choice-icon">${this.icon('headphones',24)}</span><span><strong>Tự học chủ động</strong><small>Khám phá mọi khóa nghe hiện có.</small></span>${this.mode==='all'?`<span class="study-choice-check">${this.icon('check-circle-2',19)}</span>`:''}</button></div><section class="study-section"><div class="study-section-head"><div><h2>${this.mode==='level'?'Lộ trình theo trình độ':'Kho bài nghe'}</h2><span class="study-course-meta">${filtered.length} / ${all.length} khóa · ${AppState.data.totalLessons||0} bài học</span></div><div class="study-filters"><input type="search" id="courses-filter-input" class="text-input" placeholder="Tìm khóa hoặc bài học..." value="${escapeHtml(AppState.courseSearch||'')}" aria-label="Tìm khóa học"><select id="study-level-filter" class="select-input" aria-label="Trình độ">${options}</select><button type="button" class="study-shuffle-btn" data-course-shuffle title="Random lại ảnh minh họa cho các khóa">${this.icon('refresh-cw',14)}<span>Đổi ảnh</span></button></div></div><div class="study-status-bar" role="group" aria-label="Lọc theo trạng thái học">${statusChips}</div>${filtered.length?cardContent:this.info(all.length?'Không có khóa phù hợp với bộ lọc.':'Chưa có khóa Dictation khả dụng.',all.length?' <button data-empty-action="clear-course-search" class="btn btn-outline btn-sm">Bỏ lọc</button>':' <button data-route="classes" class="btn btn-outline btn-sm">Tham gia lớp</button>')}</section></div>`;
+          return `<div class="study-shell">${this.head('Dictation','Luyện nghe chép chính tả theo trình độ, chủ đề và mục tiêu cá nhân.',`<button class="btn btn-soft" data-route="custom-practice">${this.icon('compass',17)} Luyện tùy chỉnh</button>`)}${this.dataNotice()}${pinnedHtml}<div class="study-choices"><button class="study-choice ${this.mode==='level'?'active':''}" data-study-mode="level" aria-pressed="${this.mode==='level'}"><span class="study-choice-icon">${this.icon('layers',24)}</span><span><strong>Học theo lộ trình</strong><small>Chọn kiến thức theo cấp độ A1–C2.</small></span>${this.mode==='level'?`<span class="study-choice-check">${this.icon('check-circle-2',19)}</span>`:''}</button><button class="study-choice ${this.mode==='all'?'active':''}" data-study-mode="all" aria-pressed="${this.mode==='all'}"><span class="study-choice-icon">${this.icon('headphones',24)}</span><span><strong>Tự học chủ động</strong><small>Khám phá mọi khóa nghe hiện có.</small></span>${this.mode==='all'?`<span class="study-choice-check">${this.icon('check-circle-2',19)}</span>`:''}</button></div><section class="study-section"><div class="study-section-head"><div><h2>${this.mode==='level'?'Lộ trình theo trình độ':'Kho bài nghe'}</h2><span class="study-course-meta">${filtered.length} / ${all.length} khóa · ${AppState.data.totalLessons||0} bài học</span></div><div class="study-filters"><input type="search" id="courses-filter-input" class="text-input" placeholder="Tìm khóa hoặc bài học..." value="${escapeHtml(AppState.courseSearch||'')}" aria-label="Tìm khóa học"><select id="hen-track" class="select-input" aria-label="Mục tiêu học">${[['all','Mọi mục tiêu'],['general','General English'],['toeic','TOEIC'],['ielts','IELTS'],['class','Lớp của tôi'],['other','Khác']].map(([v,l])=>`<option value="${v}" ${this.courseTrack===v?'selected':''}>${l}</option>`).join('')}</select><select id="hen-sort" class="select-input" aria-label="Sắp xếp">${[['sheet','Thứ tự mặc định'],['name','Tên khóa A–Z'],['progress','Tiến độ học'],['recent','Học gần đây']].map(([v,l])=>`<option value="${v}" ${this.courseOrder===v?'selected':''}>${l}</option>`).join('')}</select><select id="study-level-filter" class="select-input" aria-label="Trình độ">${options}</select><button type="button" class="study-shuffle-btn" data-course-shuffle title="Random lại ảnh minh họa cho các khóa">${this.icon('refresh-cw',14)}<span>Đổi ảnh</span></button></div></div><div class="study-status-bar" role="group" aria-label="Lọc theo trạng thái học">${statusChips}</div>${filtered.length?cardContent:this.info(all.length?'Không có khóa phù hợp với bộ lọc.':'Chưa có khóa Dictation khả dụng.',all.length?' <button data-empty-action="clear-course-search" class="btn btn-outline btn-sm">Bỏ lọc</button>':' <button data-route="classes" class="btn btn-outline btn-sm">Tham gia lớp</button>')}</section></div>`;
         },
         exercise(){return ExerciseUI.library();},
         classStatus(){
@@ -16498,7 +16614,7 @@ function parseGrammarSegments(raw, english, fallback) {
         },
         classes(){
           const gas=ClassAccess.available(),classes=AppState.data.classes||[],enabled=gas;
-          const state=!gas?'Tính năng tham gia lớp học hiện chưa khả dụng. Vui lòng liên hệ giáo viên.':!AppState.data.classesConfigured?'Chưa mở đăng ký lớp học. Vui lòng quay lại sau hoặc liên hệ giáo viên.':'Nhập mã giáo viên cung cấp để mở khóa nội dung lớp.';
+          const state=AppState.data.syncing&&!classes.length?'Đang xác minh dữ liệu lớp học…':!gas?'Tính năng tham gia lớp học hiện chưa khả dụng. Vui lòng liên hệ giáo viên.':!AppState.data.classesConfigured&&AppState.data.source!=='gas'?'Chưa kết nối được dữ liệu lớp. Bạn có thể thử mã hoặc đồng bộ lại.':!AppState.data.classesConfigured?'Chưa mở đăng ký lớp học. Vui lòng quay lại sau hoặc liên hệ giáo viên.':'Nhập mã giáo viên cung cấp để mở khóa nội dung lớp.';
           const rows=classes.map(c=>{
             const courses=(AppState.data.courses||[]).filter(x=>(c.courseIds||[]).includes(x.id)),tests=(AppState.data.tests||[]).filter(t=>(c.testIds||[]).includes(t.id));
             let totalDone=0,totalSent=0;
@@ -16662,6 +16778,7 @@ function parseGrammarSegments(raw, english, fallback) {
             const pressed = self.formatCombo(e);
 
             if (AppState.ui.groupReview && typeof DictationGroupReview !== 'undefined') {
+              if(e.target.closest?.('.grv-item[role=button]')&&(e.key==='Enter'||e.key===' ' )&&!e.target.closest('button')){e.preventDefault();DictationGroupReview.selectOption(Number(e.target.closest('.grv-item').dataset.grvIdx));return;}
               if (e.key === 'Enter' || pressed === sc.nextSentence) {
                 if (e.target && e.target.closest && e.target.closest('button, summary, select, a')) return;
                 e.preventDefault();
@@ -16673,6 +16790,9 @@ function parseGrammarSegments(raw, english, fallback) {
                 DictationGroupReview.backToLastSentence();
                 return;
               }
+              // Do not invoke normal dictation hint/check/typing shortcuts while reviewing a group.
+              if(e.key==='Escape'){DictationGroupReview.stopSeq();AudioEngine.stop();}
+              return;
             }
 
             if (pressed === sc.checkAnswer && !e.shiftKey) {
@@ -16768,19 +16888,20 @@ function parseGrammarSegments(raw, english, fallback) {
         const searchInput = document.getElementById('global-search-input');
         const searchDrop = document.getElementById('global-search-dropdown');
         searchInput.addEventListener('input', function () {
-          const q = searchInput.value.trim().toLowerCase();
+          const q = henSearch(searchInput.value);
           if (!q) {
             searchDrop.style.display = 'none';
             searchDrop.innerHTML = '';
             return;
           }
+          if(AppState.data.source==='loading'){searchDrop.innerHTML='<div style="padding:12px">Đang tải bài học…</div>';searchDrop.style.display='block';return;}
           const matches = [];
           AppState.data.courses.forEach(function (c) {
-            if (c.name.toLowerCase().indexOf(q) !== -1) {
+            if (henSearch(c.name).indexOf(q) !== -1) {
               matches.push({ type: 'course', courseId: c.id, title: c.name, sub: c.totalLessons + ' bài học · ' + c.totalSentences + ' câu' });
             }
             c.lessons.forEach(function (l) {
-              if (l.name.toLowerCase().indexOf(q) !== -1) {
+              if (henSearch(l.name).indexOf(q) !== -1) {
                 matches.push({ type: 'lesson', courseId: c.id, lessonId: l.id, title: l.name, sub: c.name + ' · ' + l.totalSentences + ' câu' });
               }
             });
@@ -17041,7 +17162,7 @@ function parseGrammarSegments(raw, english, fallback) {
           if (emptyActionBtn) {
             const act = emptyActionBtn.getAttribute('data-empty-action');
             if (act === 'refresh-data') DataService.load(true).then(function () { UIEngine.render(); });
-            else if (act === 'clear-course-search') { AppState.courseSearch = ''; StudyUI.level='all'; StudyUI.status='all'; UIEngine.render(); }
+            else if (act === 'clear-course-search') { AppState.courseSearch = ''; StudyUI.level='all'; StudyUI.status='all'; StudyUI.courseTrack='all'; StudyUI.courseOrder='sheet'; UIEngine.render(); }
             else if (act === 'clear-lesson-filter') { AppState.courseFilter = 'all'; AppState.lessonSearch = ''; UIEngine.render(); }
             else if (act === 'switch-vocab-all') { AppState.vocabTab = 'all'; UIEngine.render(); }
             else if (act === 'go-courses') Router.navigate('courses');
@@ -17194,7 +17315,7 @@ function parseGrammarSegments(raw, english, fallback) {
             case 'res-review-wrong-btn': {
               const wrongs = AppState.session.sentences.filter(function (sent) {
                 const c = AppState.session.checked[sent.id];
-                return !c || c.revealed || c.firstAccuracy !== 100 || c.hintsUsed > 0;
+                return !c || c.revealed || c.everRevealed || c.firstAccuracy !== 100 || (c.firstHintsUsed??c.hintsUsed)>0;
               });
               DictationEngine.startSession({
                 mode: 'mistakes',
@@ -17372,6 +17493,7 @@ function parseGrammarSegments(raw, english, fallback) {
         ContentGuard.bind();
         FlashcardEngine.bind();
         document.addEventListener('click',e=>{
+          if(e.target.closest('[data-grv-retry-img]')){e.stopPropagation();const im=document.querySelector('.grv-photo-frame img');if(im){im.hidden=false;im.nextElementSibling.hidden=true;const src=im.src;im.removeAttribute('src');im.src=src;}return;}
           const grvSpeak=e.target.closest('[data-grv-speak]');
           if(grvSpeak){
             e.stopPropagation();
@@ -17379,6 +17501,7 @@ function parseGrammarSegments(raw, english, fallback) {
             return;
           }
           if(e.target.closest('[data-grv-play-all]')){DictationGroupReview.toggleSeq();return;}
+          if(e.target.closest('[data-grv-toggle-en]')){DictationGroupReview.toggleText('En');return;}
           if(e.target.closest('[data-grv-toggle-vi]')){DictationGroupReview.toggleVi();return;}
           if(e.target.closest('[data-grv-back]')){DictationGroupReview.backToLastSentence();return;}
           if(e.target.closest('[data-grv-continue]')){DictationGroupReview.continue();return;}
@@ -17726,10 +17849,28 @@ function parseGrammarSegments(raw, english, fallback) {
         MiniWidget.init();
 
         ExerciseUI.bind();
+        const filters=StorageService.read('henglish_catalog_prefs_v1',{});
+        for(const k of ['mode','level','status','courseTrack','courseOrder'])if(typeof filters[k]==='string')StudyUI[k]=filters[k];
+        const saveFilters=()=>StorageService.write('henglish_catalog_prefs_v1',Object.fromEntries(['mode','level','status','courseTrack','courseOrder'].map(k=>[k,StudyUI[k]])));
+        let resultListenToken=0;
+        function stopResultListening(){resultListenToken++;AudioEngine.stop();const b=document.getElementById('hen-result-listen');if(b)b.textContent='Nghe lại toàn bài';}
+        document.addEventListener('change',e=>{
+          const t=e.target;if(t.id==='hen-track'||t.id==='hen-sort'){StudyUI[t.id==='hen-track'?'courseTrack':'courseOrder']=t.value;saveFilters();UIEngine.render();}
+          if(t.id==='study-level-filter')saveFilters();
+          if(t.id==='hen-grv-rate'||t.id==='hen-grv-gap'){AppState.settings[t.id==='hen-grv-rate'?'groupReviewRate':'groupReviewGap']=Number(t.value);StorageService.saveSettings();}
+        });
+        document.addEventListener('click',e=>{
+          if(e.target.closest('[data-study-status],[data-study-mode],[data-empty-action="clear-course-search"]'))saveFilters();
+          const v=e.target.closest('#hen-result-vocab');
+          if(v){stopResultListening();const ses=AppState.session,ids=new Set(ses.sentences.map(x=>x.id));const items=VocabularyEngine.getAllSheetVocab().filter(x=>ids.has(x.sentenceId));if(!items.length){showToast('Chưa có từ vựng','Bài này chưa có từ vựng trọng tâm.','warning');return;}Router.navigate('flashcards');FlashcardEngine.openDeck('session:'+ses.lessonId,ses.title,'Từ vựng của phiên vừa học',items);return;}
+          const b=e.target.closest('#hen-result-listen');
+          if(b){if(b.dataset.playing==='1'){delete b.dataset.playing;stopResultListening();return;}const token=++resultListenToken,sents=AppState.session.sentences.slice();b.dataset.playing='1';b.textContent='Dừng nghe';let i=0;const step=()=>{if(token!==resultListenToken||AppState.currentView!=='results')return;if(i>=sents.length){delete b.dataset.playing;b.textContent='Nghe lại toàn bài';return;}AudioEngine.speak(sents[i++].english,{repeats:1,onError:()=>{delete b.dataset.playing;stopResultListening();},onEnded:()=>setTimeout(step,650)});};step();return;}
+          if(AppState.currentView!=='results'&&resultListenToken){resultListenToken++;}
+        });
+        window.addEventListener('online',()=>{if(!ClassAccess.pending&&!AppState.data.syncing)DataService.load(false);});
         UIEngine.render();
 
         DataService.load(false).then(function () {
-          UIEngine.render();
           FlashcardEngine.maybeNotifyDue();
           MiniWidget.maybeDailyPrompt();
         });
