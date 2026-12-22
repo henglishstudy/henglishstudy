@@ -4,7 +4,7 @@
   <!-- 01. Meta tags -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>HENGLISH STUDY — 3.2</title>
+  <title>HENGLISH STUDY — 3.4</title>
   <meta name="description" content="Không gian học tiếng Anh HENGLISH STUDY: Dictation, bài tập, từ vựng, ôn tập cá nhân và lớp học." />
   <meta property="og:title" content="HENGLISH STUDY" />
   <meta property="og:description" content="Không gian luyện tiếng Anh với Dictation, từ vựng, bài tập và lớp học." />
@@ -6444,6 +6444,71 @@ html.dark .h33-module{background:color-mix(in srgb,var(--surface) 83%, var(--til
 .h33-first-art{position:relative;min-height:0;min-width:0;background:var(--soft);overflow:hidden}.h33-first-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 @media(max-width:700px){.h33-first{grid-template-columns:minmax(0,1fr);min-height:0}.h33-first-art{grid-row:1;height:170px}.h33-first-copy{gap:12px;padding:20px}.h33-first-copy p{font-size:13px}.h33-first h1{font-size:34px}}
 
+/* HENGLISH 3.4 — field notes. Original stationery-inspired visual system. */
+:root{--h34-paper:#fffdf7;--h34-canvas:#f3f2eb;--h34-edge:#deded2;--h34-shade:rgba(49,61,49,.10);--h34-mint:#d1e8df;--h34-blue:#d6e5f5;--h34-lilac:#e2dcf4;--h34-peach:#f2d9c8;--h34-gold:#f5e9b9;--h34-rose:#efdbe1;--h34-green:#285f50;--h34-radius:21px}
+html.dark{--h34-paper:#232c29;--h34-canvas:#161e1c;--h34-edge:#3c4a44;--h34-shade:#0005;--h34-mint:#29483d;--h34-blue:#2a4054;--h34-lilac:#42394f;--h34-peach:#4b3932;--h34-gold:#49432c;--h34-rose:#4a3541;--h34-green:#a4d6bd}
+body{background-color:var(--h34-canvas)}
+.app-body{background-color:var(--h34-canvas);background-image:radial-gradient(color-mix(in srgb,var(--h34-edge) 56%,transparent) .65px,transparent .65px);background-size:17px 17px}
+.h34-side-brand,.h34-side-profile{display:none}
+@media(min-width:901px){
+.app-shell:not(:has(#sidebar.hidden-mode)){grid-template-columns:252px minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:0}
+.app-shell:not(:has(#sidebar.hidden-mode)) .global-header{grid-column:2;grid-row:1;border-bottom:1px solid var(--h34-edge);background:var(--h34-paper)}
+.app-shell:not(:has(#sidebar.hidden-mode)) .global-header .brand-link{display:none}
+#sidebar.top-study-nav:not(.hidden-mode){grid-row:1 / 3;grid-column:1;position:sticky;top:12px;margin:12px 0 12px 12px;width:240px;height:calc(100dvh - 24px);padding:16px 11px 11px;display:flex;flex-direction:column;overflow:hidden;background:var(--h34-paper);border:1px solid var(--h34-edge);border-radius:24px;box-shadow:0 3px 0 var(--h34-edge),0 12px 26px var(--h34-shade);z-index:55}
+#sidebar .top-nav-inner{flex:1;min-height:0;overflow:auto;scrollbar-width:thin;scrollbar-color:transparent transparent;padding:2px 1px 12px}
+#sidebar .top-nav-inner:hover{scrollbar-color:var(--h34-edge) transparent}
+#sidebar .top-nav-primary{gap:3px}
+.h34-side-brand{display:flex;align-items:center;gap:9px;padding:4px 6px 15px;border-bottom:1px solid var(--h34-edge);margin-bottom:6px;text-align:left}
+.h34-side-mark{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--h34-green);color:var(--h34-paper);font-size:23px;font-family:Georgia,serif;font-weight:800;flex-shrink:0;box-shadow:0 3px 0 color-mix(in srgb,var(--h34-green) 65%,black)}
+.h34-brand-copy{display:flex;flex-direction:column;line-height:1.05;letter-spacing:-.05em;font-weight:850;font-size:16px;color:var(--h34-green)}.h34-brand-copy small{font-size:9px;letter-spacing:.26em;font-weight:700;margin-top:5px}
+#sidebar.top-study-nav .nav-item{border-radius:11px;padding:6px 8px;min-height:38px;gap:9px;border:1px solid transparent;font-size:13px;font-weight:650;transition:background .15s,transform .15s,border-color .15s}
+#sidebar .nav-item>span[data-icon]{display:grid;place-items:center;width:30px;height:30px;flex:0 0 30px;background:var(--h34-nav,var(--h34-mint));color:var(--h34-green);border-radius:9px;border:1px solid color-mix(in srgb,var(--h34-nav,var(--h34-mint)) 80%,var(--h34-green));box-shadow:0 2px 0 color-mix(in srgb,var(--h34-nav,var(--h34-mint)) 78%,var(--h34-edge))}
+#sidebar .nav-item>span[data-icon] svg{width:17px;height:17px}
+#sidebar .nav-item.active{background:color-mix(in srgb,var(--h34-nav,var(--h34-mint)) 70%,var(--h34-paper))!important;color:var(--ink)!important;border:1px solid color-mix(in srgb,var(--h34-nav,var(--h34-mint)) 52%,var(--h34-green));box-shadow:inset 3px 0 var(--h34-green)}
+#sidebar .nav-item:hover{background:color-mix(in srgb,var(--h34-nav,var(--h34-mint)) 40%,var(--h34-paper));transform:translateX(1px)}
+#sidebar .h3-nav-label,#sidebar .top-nav-menu-label{padding:11px 9px 5px!important;font-size:10px;font-weight:750;letter-spacing:.07em}
+#sidebar .top-nav-status{margin:10px 0 0;padding:9px!important}
+.h34-side-profile{display:block;padding:10px 9px 8px;background:color-mix(in srgb,var(--h34-mint) 32%,var(--h34-paper));border:1px solid var(--h34-edge);border-radius:16px;flex-shrink:0;margin-top:6px}
+.h34-profile-button{display:flex;align-items:center;width:100%;gap:9px;text-align:left;color:inherit;padding:0 0 8px;background:transparent;border:0}
+.h34-profile-name{display:flex;flex-direction:column;min-width:0;flex:1;line-height:1.4}.h34-profile-name strong,.h34-profile-name small{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.h34-profile-name small{font-size:11px;color:var(--muted)}
+.h34-profile-metrics{display:grid;grid-template-columns:1fr 1fr;gap:5px}.h34-profile-metrics div{background:var(--h34-paper);border:1px solid var(--h34-edge);padding:6px;border-radius:9px;font-size:11px;display:flex;flex-direction:column}.h34-profile-metrics strong{font-size:16px;font-weight:800;color:var(--h34-green)}
+.app-shell:has(#sidebar.collapsed):not(:has(#sidebar.hidden-mode)){grid-template-columns:80px minmax(0,1fr)}
+#sidebar.top-study-nav.collapsed{width:68px;padding:12px 6px}.collapsed .h34-brand-copy,.collapsed .h34-profile-name,.collapsed .h34-profile-metrics,.collapsed .h34-profile-button>svg{display:none}.collapsed .h34-side-brand{justify-content:center;padding:0 0 10px}.collapsed .h34-side-profile{padding:6px}.collapsed .h34-profile-button{justify-content:center;padding:0}#sidebar.collapsed .nav-item{padding:3px;justify-content:center}
+}
+#sidebar [data-nav-tone=home],#sidebar [data-route=my-library]{--h34-nav:var(--h34-gold)}#sidebar [data-nav-tone=dictation],#sidebar [data-nav-tone=compass]{--h34-nav:var(--h34-blue)}#sidebar [data-nav-tone=flashcards],#sidebar [data-nav-tone=vocab]{--h34-nav:var(--h34-lilac)}#sidebar [data-nav-tone=tests],#sidebar [data-nav-tone=classes]{--h34-nav:var(--h34-peach)}#sidebar [data-nav-tone=review],#sidebar [data-nav-tone=saved]{--h34-nav:var(--h34-rose)}#sidebar [data-nav-tone=focus],#sidebar [data-nav-tone=stats]{--h34-nav:var(--h34-mint)}
+.h34-hero-art.h34-art-flash{background-image:var(--h3-art-3);background-size:cover;background-position:center}.h34-hero-art.h34-art-vocab{background-image:var(--h3-art-0);background-size:cover;background-position:center}.h34-hero-art svg{filter:drop-shadow(0 1px 2px var(--h34-paper));background:color-mix(in srgb,var(--h34-paper) 85%,transparent);border-radius:9px;padding:6px}
+/* Paper surfaces — layers and offset edges, not uniform floating shadows. */
+.h33-week,.h33-next,.h33-panel,.hen2-course-head,.study-level,.fc-course-acc,.srs-forecast-card,.srs-config-card,.fc-mode-bar,.hen2-result-hero,.hen2-lesson-card,.h34-rail,.h34-hero,.h34-roadmap{border:1px solid var(--h34-edge)!important;border-radius:var(--h34-radius)!important;background-color:var(--h34-paper);box-shadow:0 4px 0 var(--h34-edge),0 10px 18px var(--h34-shade)}
+.h33-next,.hen2-course-head{background:linear-gradient(115deg,var(--h34-gold),var(--h34-paper))!important}
+.h33-module{border-radius:19px!important;border:1px solid color-mix(in srgb,var(--h34-edge) 85%,var(--h34-green))!important;box-shadow:0 4px 0 var(--h34-edge),0 8px 16px var(--h34-shade)!important;transition:transform .2s,box-shadow .2s}
+.h33-module:hover,.h34-course-paper:hover{transform:translateY(-3px)}
+.h33-module-art img{object-fit:contain!important}
+.study-shell>.section-header,.study-shell>.study-head,.fc-top-header{padding:18px 20px;border-radius:19px;background:var(--h34-paper);border:1px solid var(--h34-edge)}
+.study-choice{border-radius:17px!important;background:var(--h34-paper)!important;box-shadow:0 3px 0 var(--h34-edge)}
+.study-choice.active{background:var(--h34-blue)!important;border-color:color-mix(in srgb,var(--h34-blue) 60%,var(--h34-green))!important}
+.study-level{padding:16px!important;background-image:linear-gradient(90deg,transparent 95%,color-mix(in srgb,var(--h34-edge) 35%,transparent) 95%);background-size:22px 100%}
+.study-level-grid,.study-course-grid{gap:20px!important}
+.h34-course-paper{--h34-card-accent:var(--h34-blue);position:relative;min-width:0;transition:transform .2s}
+.h34-course-paper .study-course{border:1px solid var(--h34-edge)!important;border-radius:19px!important;overflow:hidden;background:var(--h34-paper)!important;box-shadow:0 5px 0 var(--h34-card-accent),0 10px 18px var(--h34-shade)!important}
+.h34-course-paper .study-course-cover{background-color:var(--h34-card-accent)!important}
+.h34-course-paper .study-course-name{font-weight:800;letter-spacing:-.025em}
+.h34-course-paper .study-course-main{padding:14px}
+.hen2-lesson-grid{gap:17px!important}.hen2-lesson-card{box-shadow:0 4px 0 var(--h34-blue),0 7px 15px var(--h34-shade)}.hen2-lesson-card.is-done{box-shadow:0 4px 0 var(--h34-mint),0 7px 15px var(--h34-shade)}.hen2-lesson-card.in-progress{box-shadow:0 4px 0 var(--h34-gold),0 7px 15px var(--h34-shade)}.hen2-lesson-num{background:var(--h34-blue)!important;color:var(--h34-green)!important}
+.h34-hero{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:15px;padding:22px 26px;margin:0 0 23px;background:linear-gradient(105deg,var(--h34-gold),var(--h34-paper));box-shadow:0 5px 0 var(--h34-gold),0 11px 22px var(--h34-shade)}
+.h34-hero h1{font-size:clamp(23px,3.1vw,37px);font-weight:850;letter-spacing:-.045em;line-height:1.2;margin:5px 0 6px}.h34-hero p{margin:0;color:var(--muted);font-size:13px}.h34-hero-label{font-weight:750;font-size:12px;display:flex;gap:7px;align-items:center;color:var(--h34-green)}.h34-hero-art{width:105px;height:90px;display:grid;place-items:center;border-radius:20px;background:var(--h34-lilac);transform:rotate(3deg);box-shadow:5px 5px 0 var(--h34-paper),6px 6px 0 var(--h34-edge);color:var(--h34-green)}.h34-hero-art svg{width:48px;height:48px}
+.h34-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,255px);align-items:start;gap:22px}.h34-main{min-width:0}.h34-rail{padding:16px;position:sticky;top:calc(var(--header-h) + 18px);min-width:0}.h34-rail h2{font-size:21px;letter-spacing:-.04em;line-height:1.2;margin:4px 0 14px;font-weight:850}.h34-rail h3{font-size:13px;margin:0 0 8px}.h34-rail p{font-size:12px;color:var(--muted);margin:8px 0;line-height:1.5}.h34-rail-box{padding:14px;background:var(--h34-gold);border-radius:14px;margin-bottom:12px;border:1px solid var(--h34-edge)}.h34-rail-box:nth-of-type(2){background:var(--h34-lilac)}.h34-rail-num{font-size:32px;line-height:1;font-weight:850;letter-spacing:-.055em;color:var(--h34-green)}.h34-rail .btn{width:100%;margin-top:7px;justify-content:center}.h34-rail-progress{height:7px;background:color-mix(in srgb,var(--h34-edge) 80%,transparent);overflow:hidden;border-radius:10px;margin-top:12px}.h34-rail-progress i{height:100%;display:block;background:var(--h34-green);border-radius:10px}
+.h34-vocab .two-col-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px}.h34-vocab .two-col-grid>.card{border:1px solid var(--h34-edge);background:var(--h34-paper);border-radius:18px;box-shadow:0 4px 0 var(--h34-lilac),0 7px 12px var(--h34-shade);padding:17px}.h34-vocab .section-header{gap:10px}.h34-vocab .h5-note-action{margin-bottom:8px}.h34-main .fc-shell{max-width:none!important}.h34-main .fc-top-header{padding:15px;margin-bottom:13px}.h34-main .fc-top-header h1{font-size:23px}.h34-main .fc-top-header .fc-kicker{display:none}
+.fc-course-acc{margin-bottom:18px!important;overflow:visible!important}.fc-course-acc:nth-child(3n+1){box-shadow:0 5px 0 var(--h34-lilac),0 9px 17px var(--h34-shade)}.fc-course-acc:nth-child(3n+2){box-shadow:0 5px 0 var(--h34-blue),0 9px 17px var(--h34-shade)}.fc-course-acc:nth-child(3n){box-shadow:0 5px 0 var(--h34-peach),0 9px 17px var(--h34-shade)}.fc-course-acc-head{padding:20px!important}.fc-course-acc-title h3{font-weight:800;letter-spacing:-.025em}.road-card{background:var(--h34-paper)!important;border-color:var(--h34-edge)!important;box-shadow:0 3px 0 var(--h34-edge)!important}.road-node-ring{background:var(--h34-paper)!important}.fc-mode-btn.active{background:var(--h34-lilac)!important;color:var(--h34-green)!important}.srs-stat-card{background:var(--h34-paper)!important;border:1px solid var(--h34-edge)!important;border-radius:15px!important}.srs-stat-card.due{background:var(--h34-gold)!important}.srs-stat-card.mastered{background:var(--h34-mint)!important}
+.fc-stage-card,.fc-overview-card,.hen2-results .card,.dictation-stage,.qe-passage{border-radius:19px!important;border-color:var(--h34-edge)!important;box-shadow:0 3px 0 var(--h34-edge),0 8px 18px var(--h34-shade)}
+.h34-roadmap{padding:17px 20px;margin:0 0 24px;background:var(--h34-paper)}.h34-road-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:15px}.h34-road-top h2{font-size:18px;margin:0;font-weight:800;letter-spacing:-.025em}.h34-road-top small{color:var(--muted)}.h34-road-nodes{display:grid;grid-template-columns:repeat(auto-fit,minmax(98px,1fr));gap:10px}.h34-road-node{position:relative;min-width:0;padding:8px 6px;text-align:center;background:var(--h34-canvas);border-radius:13px;border:1px solid var(--h34-edge);color:inherit;display:flex;flex-direction:column;align-items:center;gap:6px;transition:transform .15s}.h34-road-node:hover{transform:translateY(-2px)}.h34-road-node strong{font-size:12px;line-height:1.3;overflow-wrap:anywhere}.h34-road-node span{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--h34-paper);border:1px solid var(--h34-edge);font-weight:800}.h34-road-node.is-current{background:var(--h34-blue)}.h34-road-node.is-done{background:var(--h34-mint)}.h34-road-node small{font-size:10px;color:var(--muted)}
+.h5-avatar-banner{background:linear-gradient(120deg,var(--h34-peach),var(--h34-paper))!important;border-radius:18px!important}.h34-profile-overview{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}.h34-profile-overview>div{padding:12px;background:var(--h34-mint);border:1px solid var(--h34-edge);border-radius:12px;display:flex;flex-direction:column;gap:5px}.h34-profile-overview strong{font-size:23px;color:var(--h34-green)}.h34-profile-overview small{font-size:11px;color:var(--muted)}
+.btn,.nav-item,.segmented-btn,.fc-mode-btn{transition:background-color .17s,border-color .17s,box-shadow .17s,transform .17s}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--h34-green);outline-offset:3px}
+@media(max-width:1250px){.h34-split{grid-template-columns:minmax(0,1fr) 220px;gap:16px}.h34-main .fc-top-header{flex-wrap:wrap}}
+@media(max-width:1080px){.h34-split{grid-template-columns:1fr}.h34-rail{position:static;display:grid;grid-template-columns:1fr 1fr;gap:10px}.h34-rail h2{grid-column:1/-1;margin-bottom:0}.h34-rail-box{margin:0}.h34-rail>.btn{grid-column:1/-1}}
+@media(max-width:600px){.h34-hero{padding:16px;gap:8px}.h34-hero-art{width:55px;height:55px;border-radius:12px}.h34-hero-art svg{width:30px;height:30px}.h34-hero h1{font-size:23px}.h34-road-nodes{grid-template-columns:repeat(2,minmax(0,1fr))}.h34-roadmap{padding:13px}.h34-rail{padding:12px}.h34-rail h2{font-size:19px}.h34-rail-box{padding:10px}.h34-profile-overview{grid-template-columns:1fr 1fr}.fc-course-acc-head{padding:13px!important}.h34-split .fc-shell{padding-inline:0!important}.h34-rail-num{font-size:25px}}
+@media(prefers-reduced-motion:reduce){.h34-course-paper,.h34-road-node,.h33-module,#sidebar .nav-item,.btn{transition:none!important;transform:none!important}}
+
 </style>
 </head>
 <body>
@@ -6483,6 +6548,7 @@ html.dark .h33-module{background:color-mix(in srgb,var(--surface) 83%, var(--til
 
     <!-- Desktop horizontal navigation; mobile retains the bottom navigation. -->
     <nav id="sidebar" class="sidebar top-study-nav" aria-label="Điều hướng chính">
+      <button type="button" class="h34-side-brand" data-route="home" aria-label="HENGLISH Study – Trang chủ"><span class="h34-side-mark" aria-hidden="true">H</span><span class="h34-brand-copy">HENGLISH<small>STUDY</small></span></button>
       <div class="top-nav-inner">
         <div class="top-nav-primary"><span class="h3-nav-label">Không gian học</span>
           <button class="nav-item active" data-route="home" data-nav-tone="home"><span data-icon="home"></span><span class="nav-label">Tổng quan</span></button>
@@ -6515,6 +6581,7 @@ html.dark .h33-module{background:color-mix(in srgb,var(--surface) 83%, var(--til
           </div>
         </div>
       </div>
+    <div class="h34-side-profile" id="h34-side-profile"></div>
     </nav>
 
     <!-- App Body -->
@@ -18508,6 +18575,28 @@ function parseGrammarSegments(raw, english, fallback) {
       StorageService.exportAllJSON=function(){const v=JSON.parse(h33Export());v.checkInDates=Hen33.checked();return JSON.stringify(v,null,2);};
       const h33Import=StorageService.importAllJSON.bind(StorageService);
       StorageService.importAllJSON=function(j,mode){const v=JSON.parse(j),old=mode==='merge'?Hen33.checked():[];h33Import(j,mode);StorageService.write(Hen33.checkKey,Hen33.dates([...old,...(Array.isArray(v.checkInDates)?v.checkInDates:[])]));};
+
+      /* HENGLISH 3.4: retain all teaching engines and event bindings. */
+      const Hen34={
+        icon(name,size=20){return Hen3.icon(name,size);},
+        metrics(){const saved=VocabularyEngine.getAllItems();return {saved:saved.length,mastered:saved.filter(x=>x.mastered).length,due:FlashcardEngine.getDueCount(),all:VocabularyEngine.getAllSheetVocab().length};},
+        side(){const el=document.getElementById('h34-side-profile');if(!el)return;const p=Hen4.read(),name=p?.name||'Học viên HENGLISH',goal=p&&!p.skipped?Hen4.label(Hen4.goals,p.goal):'Hồ sơ học tập',st=StatisticsEngine.getSummary(),days=Hen33.streak(Hen33.checked());const markup='<button type="button" class="h34-profile-button" data-h5-panel="profile">'+Hen5.avatarHTML('small')+'<span class="h34-profile-name"><strong>'+escapeHtml(name)+'</strong><small>'+escapeHtml(String(goal||'Hồ sơ học tập'))+'</small></span>'+this.icon('settings',16)+'</button><div class="h34-profile-metrics"><div><strong>'+days+'</strong>Ngày điểm danh</div><div><strong>'+Number(st.todayPracticed||0)+'</strong>Câu hôm nay</div></div>';if(el.innerHTML!==markup)el.innerHTML=markup;},
+        hero(mode,m){const flash=mode==='flash';return '<section class="h34-hero"><div><span class="h34-hero-label">'+this.icon('calendar',16)+' '+(flash?'Flashcards · Ôn ngắt quãng':'Vocabulary · Sổ tay học tập')+'</span><h1>'+(flash?(m.due?m.due+' từ đến hạn hôm nay':'Chưa có từ đến hạn hôm nay'):'Từ vựng của bạn')+'</h1><p>'+(flash?'Chọn bài học hoặc chế độ Recall để bắt đầu.':m.all+' từ trọng tâm trong kho bài học · '+m.saved+' từ đã lưu')+'</p></div><span class="h34-hero-art '+(flash?'h34-art-flash':'h34-art-vocab')+'" aria-hidden="true">'+this.icon(flash?'layers':'book-open',48)+'</span></section>';},
+        rail(mode,m){const flash=mode==='flash',pct=m.saved?Math.round(m.mastered/m.saved*100):0;return '<aside class="h34-rail"><h2>'+ (flash?'Sổ tay ôn luyện':'Tiến độ từ vựng')+'</h2><div class="h34-rail-box"><h3>'+this.icon('clock',16)+' Đến hạn ôn</h3><div class="h34-rail-num">'+m.due+'</div><p>'+(m.due?'Ôn lại từ theo lịch ghi nhớ của bạn.':'Bạn chưa có từ đến hạn.')+'</p>'+(flash?'<button class="btn btn-outline btn-sm" data-fc-mode="recall">Mở Recall</button>':'<button class="btn btn-outline btn-sm" data-route="flashcards">Mở Flashcards</button>')+'</div><div class="h34-rail-box"><h3>'+this.icon('bookmark',16)+' Từ đã lưu</h3><div class="h34-rail-num">'+m.saved+'</div><p>'+m.mastered+' đã thuộc · '+pct+'%</p><div class="h34-rail-progress"><i style="width:'+pct+'%"></i></div>'+(flash?'<button class="btn btn-outline btn-sm" data-route="vocabulary">Mở sổ từ</button>':'<button class="btn btn-outline btn-sm" data-h5-note-word>Ghi chú từ vựng</button>')+'</div></aside>';},
+        roadmap(c){const ls=c.lessons||[];if(!ls.length)return '';const states=ls.map(l=>UIEngine.getLessonStats(l)),done=states.filter(st=>st.pct>=100).length,next=states.findIndex(st=>st.pct<100),start=Math.max(0,Math.min(next<0?ls.length-6:next-1,ls.length-6));return '<section class="h34-roadmap"><div class="h34-road-top"><h2>'+this.icon('compass',19)+' Hành trình khóa học</h2><small>'+done+'/'+ls.length+' bài thành thạo</small></div><div class="h34-road-nodes">'+ls.slice(start,start+6).map((l,j)=>{const i=start+j,st=states[i],finished=st.pct>=100,k=Hen2.key(c.id,l.id);return '<button type="button" class="h34-road-node '+(finished?'is-done':i===next?'is-current':'')+'" '+(finished?'data-hen2-review':'data-hen2-preview')+'="'+k+'"><span>'+(finished?this.icon('check',15):i+1)+'</span><strong>'+escapeHtml(l.name)+'</strong><small>'+(finished?'Review':i===next?'Bài tiếp theo':'Xem trước')+'</small></button>';}).join('')+'</div></section>';}
+      };
+      const h34Course=StudyUI.course.bind(StudyUI);
+      StudyUI.course=function(c,i=0){const colors=['--h34-blue','--h34-lilac','--h34-mint','--h34-peach','--h34-gold','--h34-rose'];const level=['A1','A2','B1','B2','C1','C2'].indexOf(extractCourseLevel(c.name));return '<div class="h34-course-paper" style="--h34-card-accent:var('+colors[level>=0?level:Math.abs(i)%colors.length]+')">'+h34Course(c,i)+'</div>';};
+      const h34Lesson=Hen2.lessonPage.bind(Hen2);
+      Hen2.lessonPage=function(){const html=h34Lesson(),c=AppState.currentCourse;return c?html.replace('<div class="hen2-lessons-filters">',Hen34.roadmap(c)+'<div class="hen2-lessons-filters">'):html;};
+      const h34Vocab=UIEngine.renderVocabulary.bind(UIEngine);
+      UIEngine.renderVocabulary=function(){const m=Hen34.metrics(),html=h34Vocab().replace(/<div class="hen2-feature-banner">[\s\S]*?<div class="hen2-art hen2-art-2"><\/div><\/div>/,'');return '<div class="h34-vocab">'+Hen34.hero('vocab',m)+'<div class="h34-split"><div class="h34-main">'+html+'</div>'+Hen34.rail('vocab',m)+'</div></div>';};
+      const h34Flash=UIEngine.renderFlashcards.bind(UIEngine);
+      UIEngine.renderFlashcards=function(){const html=h34Flash();if(AppState.flashcardState.screen!=='catalog')return html;const m=Hen34.metrics(),clean=html.replace(/<div class="hen2-feature-banner">[\s\S]*?<div class="hen2-art hen2-art-1"><\/div><\/div>/,'');return '<div class="h34-flash">'+Hen34.hero('flash',m)+'<div class="h34-split"><div class="h34-main">'+clean+'</div>'+Hen34.rail('flash',m)+'</div></div>';};
+      const h34Profile=Hen5.refreshProfile.bind(Hen5);
+      Hen5.refreshProfile=function(){h34Profile();Hen34.side();};
+      const h34Draw=Hen5.drawPanel.bind(Hen5);
+      Hen5.drawPanel=function(){h34Draw();if(this.panel!=='profile')return;const d=document.getElementById('h5-dialog-body'),banner=d?.querySelector('.h5-avatar-banner');if(!banner)return;const m=Hen34.metrics(),st=StatisticsEngine.getSummary();banner.insertAdjacentHTML('afterend','<div class="h34-profile-overview"><div><small>Ngày điểm danh liên tiếp</small><strong>'+Hen33.streak(Hen33.checked())+'</strong></div><div><small>Câu đã luyện hôm nay</small><strong>'+Number(st.todayPracticed||0)+'</strong></div><div><small>Từ đã lưu</small><strong>'+m.saved+'</strong></div></div>');};
 
       function init() {
         StorageService.loadAll();
