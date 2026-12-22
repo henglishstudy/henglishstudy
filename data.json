@@ -1163,7 +1163,8 @@
               "vietnamese": "Anh ấy đang câu cá từ một cầu tàu.",
               "image": "https://drive.google.com/thumbnail?id=1xGV3q49bfSRQoKqrsv278pzQ-R6DTyW_&sz=w1000",
               "vocab": [
-                "fish (v): câu cá; pier (n): cầu tàu"
+                "fish (v): câu cá",
+                "pier (n): cầu tàu"
               ],
               "grammarAnalysis": "S::He | AUX::is | V::fishing | A::from a pier.",
               "grammarSegments": [
@@ -1188,7 +1189,8 @@
               "vietnamese": "Anh ấy đang lên thuyền.",
               "image": "https://drive.google.com/thumbnail?id=1xGV3q49bfSRQoKqrsv278pzQ-R6DTyW_&sz=w1000",
               "vocab": [
-                "board (v): lên tàu/thuyền; boat (n): thuyền"
+                "board (v): lên tàu/thuyền",
+                "boat (n): thuyền"
               ],
               "grammarAnalysis": "S::He | AUX::is | V::boarding | O::a boat.",
               "grammarSegments": [
@@ -1213,7 +1215,8 @@
               "vietnamese": "Anh ấy đang đọc sách.",
               "image": "https://drive.google.com/thumbnail?id=1xGV3q49bfSRQoKqrsv278pzQ-R6DTyW_&sz=w1000",
               "vocab": [
-                "read (v): đọc; book (n): sách"
+                "read (v): đọc",
+                "book (n): sách"
               ],
               "grammarAnalysis": "S::He | AUX::is | V::reading | O::a book.",
               "grammarSegments": [
@@ -1238,7 +1241,8 @@
               "vietnamese": "Anh ấy đang nhặt một chiếc ba lô lên.",
               "image": "https://drive.google.com/thumbnail?id=1xGV3q49bfSRQoKqrsv278pzQ-R6DTyW_&sz=w1000",
               "vocab": [
-                "pick up (phr.v): nhặt lên; backpack (n): ba lô"
+                "pick up (phr.v): nhặt lên",
+                "backpack (n): ba lô"
               ],
               "grammarAnalysis": "S::He | AUX::is | V::picking up | O::a backpack.",
               "grammarSegments": [
@@ -1263,7 +1267,8 @@
               "vietnamese": "Cô ấy đang tìm kiếm bên trong một chiếc ví.",
               "image": "https://drive.google.com/thumbnail?id=1I5Qf80GETgr0hZp5WkgrR0HccRRhijnu&sz=w1000",
               "vocab": [
-                "look through (phr.v): xem xét/tìm kiếm bên trong; purse (n): ví xách tay"
+                "look through (phr.v): xem xét/tìm kiếm bên trong",
+                "purse (n): ví xách tay"
               ],
               "grammarAnalysis": "S::She | AUX::is | V::looking | A::through a purse.",
               "grammarSegments": [
@@ -1288,7 +1293,8 @@
               "vietnamese": "Cô ấy đang cầm một chiếc va-li.",
               "image": "https://drive.google.com/thumbnail?id=1I5Qf80GETgr0hZp5WkgrR0HccRRhijnu&sz=w1000",
               "vocab": [
-                "hold (v): cầm; suitcase (n): va-li"
+                "hold (v): cầm",
+                "suitcase (n): va-li"
               ],
               "grammarAnalysis": "S::She | AUX::is | V::holding | O::a suitcase.",
               "grammarSegments": [
@@ -1313,7 +1319,8 @@
               "vietnamese": "Cô ấy đang treo một tấm áp phích.",
               "image": "https://drive.google.com/thumbnail?id=1I5Qf80GETgr0hZp5WkgrR0HccRRhijnu&sz=w1000",
               "vocab": [
-                "hang (v): treo; poster (n): áp phích"
+                "hang (v): treo",
+                "poster (n): áp phích"
               ],
               "grammarAnalysis": "S::She | AUX::is | V::hanging | O::a poster.",
               "grammarSegments": [
@@ -1338,7 +1345,9 @@
               "vietnamese": "Cô ấy đang đặt một chiếc ô vào giỏ.",
               "image": "https://drive.google.com/thumbnail?id=1I5Qf80GETgr0hZp5WkgrR0HccRRhijnu&sz=w1000",
               "vocab": [
-                "put ... into (v): đặt ... vào; umbrella (n): ô; basket (n): giỏ"
+                "put ... into (v): đặt ... vào",
+                "umbrella (n): ô",
+                "basket (n): giỏ"
               ],
               "grammarAnalysis": "S::She | AUX::is | V::putting | O::an umbrella | A::into a basket.",
               "grammarSegments": [
@@ -1367,7 +1376,8 @@
               "vietnamese": "Họ đang đeo kính bảo hộ.",
               "image": "https://drive.google.com/thumbnail?id=1I-T9_Mkiuq2qry_5M5LHJFMXkRmctqrS&sz=w1000",
               "vocab": [
-                "put on (phr.v): đeo/mặc vào; safety glasses (n): kính bảo hộ"
+                "put on (phr.v): đeo/mặc vào",
+                "safety glasses (n): kính bảo hộ"
               ],
               "grammarAnalysis": "S::They | AUX::are | V::putting on | O::safety glasses.",
               "grammarSegments": [
@@ -1392,7 +1402,8 @@
               "vietnamese": "Họ đang viết lên bảng đen.",
               "image": "https://drive.google.com/thumbnail?id=1I-T9_Mkiuq2qry_5M5LHJFMXkRmctqrS&sz=w1000",
               "vocab": [
-                "write (v): viết; blackboard (n): bảng đen"
+                "write (v): viết",
+                "blackboard (n): bảng đen"
               ],
               "grammarAnalysis": "S::They | AUX::are | V::writing | A::on a blackboard.",
               "grammarSegments": [
@@ -1417,7 +1428,8 @@
               "vietnamese": "Họ đang nhìn vào một cuốn sách.",
               "image": "https://drive.google.com/thumbnail?id=1I-T9_Mkiuq2qry_5M5LHJFMXkRmctqrS&sz=w1000",
               "vocab": [
-                "look at (phr.v): nhìn vào; book (n): sách"
+                "look at (phr.v): nhìn vào",
+                "book (n): sách"
               ],
               "grammarAnalysis": "S::They | AUX::are | V::looking | A::at a book.",
               "grammarSegments": [
@@ -1442,7 +1454,8 @@
               "vietnamese": "Họ đang mở một chiếc hộp.",
               "image": "https://drive.google.com/thumbnail?id=1I-T9_Mkiuq2qry_5M5LHJFMXkRmctqrS&sz=w1000",
               "vocab": [
-                "open (v): mở; box (n): hộp"
+                "open (v): mở",
+                "box (n): hộp"
               ],
               "grammarAnalysis": "S::They | AUX::are | V::opening | O::a box.",
               "grammarSegments": [
@@ -1467,7 +1480,8 @@
               "vietnamese": "Cô ấy đang đánh bóng cửa sổ.",
               "image": "https://drive.google.com/thumbnail?id=1IiZGo0bIpT0MB4qgo4coTmuDVRsFZsj-&sz=w1000",
               "vocab": [
-                "polish (v): đánh bóng; window (n): cửa sổ"
+                "polish (v): đánh bóng",
+                "window (n): cửa sổ"
               ],
               "grammarAnalysis": "S::She | AUX::is | V::polishing | O::a window.",
               "grammarSegments": [
@@ -1492,7 +1506,8 @@
               "vietnamese": "Cô ấy đang thực hiện một cuộc gọi điện thoại.",
               "image": "https://drive.google.com/thumbnail?id=1IiZGo0bIpT0MB4qgo4coTmuDVRsFZsj-&sz=w1000",
               "vocab": [
-                "make a phone call: thực hiện cuộc gọi; phone call (n): cuộc gọi điện thoại"
+                "make a phone call: thực hiện cuộc gọi",
+                "phone call (n): cuộc gọi điện thoại"
               ],
               "grammarAnalysis": "S::She | AUX::is | V::making | O::a phone call.",
               "grammarSegments": [
@@ -1517,7 +1532,8 @@
               "vietnamese": "Cô ấy đang kiểm tra một chiếc lốp xe.",
               "image": "https://drive.google.com/thumbnail?id=1IiZGo0bIpT0MB4qgo4coTmuDVRsFZsj-&sz=w1000",
               "vocab": [
-                "examine (v): kiểm tra; tire (n): lốp xe"
+                "examine (v): kiểm tra",
+                "tire (n): lốp xe"
               ],
               "grammarAnalysis": "S::She | AUX::is | V::examining | O::a tire.",
               "grammarSegments": [
@@ -1542,7 +1558,8 @@
               "vietnamese": "Cô ấy đang bước vào một chiếc ô tô.",
               "image": "https://drive.google.com/thumbnail?id=1IiZGo0bIpT0MB4qgo4coTmuDVRsFZsj-&sz=w1000",
               "vocab": [
-                "get into (phr.v): bước vào; automobile (n): ô tô"
+                "get into (phr.v): bước vào",
+                "automobile (n): ô tô"
               ],
               "grammarAnalysis": "S::She | AUX::is | V::getting into | O::an automobile.",
               "grammarSegments": [
@@ -1567,7 +1584,8 @@
               "vietnamese": "Một người đàn ông đang lau sàn nhà.",
               "image": "https://drive.google.com/thumbnail?id=1HFbClG-bwwxdkjPn8BZ9jvHpNZH53Pju&sz=w1000",
               "vocab": [
-                "wash (v): lau/rửa; floor (n): sàn nhà"
+                "wash (v): lau/rửa",
+                "floor (n): sàn nhà"
               ],
               "grammarAnalysis": "S::A man | AUX::is | V::washing | O::the floor.",
               "grammarSegments": [
@@ -1596,7 +1614,8 @@
               "vietnamese": "Một người đàn ông đang sơn tường.",
               "image": "https://drive.google.com/thumbnail?id=1HFbClG-bwwxdkjPn8BZ9jvHpNZH53Pju&sz=w1000",
               "vocab": [
-                "paint (v): sơn; wall (n): bức tường"
+                "paint (v): sơn",
+                "wall (n): bức tường"
               ],
               "grammarAnalysis": "S::A man | AUX::is | V::painting | O::a wall.",
               "grammarSegments": [
@@ -1625,7 +1644,9 @@
               "vietnamese": "Một số chiếc hộp được xếp chồng lên nhau trên xe đẩy.",
               "image": "https://drive.google.com/thumbnail?id=1HFbClG-bwwxdkjPn8BZ9jvHpNZH53Pju&sz=w1000",
               "vocab": [
-                "box (n): hộp; stack (v): xếp chồng; cart (n): xe đẩy"
+                "box (n): hộp",
+                "stack (v): xếp chồng",
+                "cart (n): xe đẩy"
               ],
               "grammarAnalysis": "S::Some boxes | AUX::are | V::stacked | A::on a cart.",
               "grammarSegments": [
@@ -1654,7 +1675,9 @@
               "vietnamese": "Một số xe đẩy đang được đẩy ra ngoài trời.",
               "image": "https://drive.google.com/thumbnail?id=1HFbClG-bwwxdkjPn8BZ9jvHpNZH53Pju&sz=w1000",
               "vocab": [
-                "cart (n): xe đẩy; push (v): đẩy; outdoors (adv): ngoài trời"
+                "cart (n): xe đẩy",
+                "push (v): đẩy",
+                "outdoors (adv): ngoài trời"
               ],
               "grammarAnalysis": "S::Some carts | AUX::are being | V::pushed | A::outdoors.",
               "grammarSegments": [
@@ -1690,7 +1713,8 @@
               "vietnamese": "Anh ấy đang trồng cỏ.",
               "image": "https://drive.google.com/thumbnail?id=1M_8kjkw0NPrfwoHLDzRIKYWG1EdY3EWC&sz=w1000",
               "vocab": [
-                "plant (v): trồng; grass (n): cỏ"
+                "plant (v): trồng",
+                "grass (n): cỏ"
               ],
               "grammarAnalysis": "S::He | AUX::is | V::planting | O::some grass.",
               "grammarSegments": [
@@ -1715,7 +1739,8 @@
               "vietnamese": "Anh ấy đang sơn hàng rào.",
               "image": "https://drive.google.com/thumbnail?id=1M_8kjkw0NPrfwoHLDzRIKYWG1EdY3EWC&sz=w1000",
               "vocab": [
-                "paint (v): sơn; fence (n): hàng rào"
+                "paint (v): sơn",
+                "fence (n): hàng rào"
               ],
               "grammarAnalysis": "S::He | AUX::is | V::painting | O::a fence.",
               "grammarSegments": [
@@ -1740,7 +1765,8 @@
               "vietnamese": "Anh ấy đang làm việc trên một chiếc máy.",
               "image": "https://drive.google.com/thumbnail?id=1M_8kjkw0NPrfwoHLDzRIKYWG1EdY3EWC&sz=w1000",
               "vocab": [
-                "work on (phr.v): làm việc/sửa chữa; machine (n): máy móc"
+                "work on (phr.v): làm việc/sửa chữa",
+                "machine (n): máy móc"
               ],
               "grammarAnalysis": "S::He | AUX::is | V::working | A::on a machine.",
               "grammarSegments": [
@@ -1765,7 +1791,8 @@
               "vietnamese": "Anh ấy đang di chuyển một chiếc thùng chứa.",
               "image": "https://drive.google.com/thumbnail?id=1M_8kjkw0NPrfwoHLDzRIKYWG1EdY3EWC&sz=w1000",
               "vocab": [
-                "move (v): di chuyển; container (n): thùng chứa"
+                "move (v): di chuyển",
+                "container (n): thùng chứa"
               ],
               "grammarAnalysis": "S::He | AUX::is | V::moving | O::a container.",
               "grammarSegments": [
@@ -1790,7 +1817,8 @@
               "vietnamese": "Cô ấy đang đẩy một chiếc xe đẩy mua sắm.",
               "image": "https://drive.google.com/thumbnail?id=1l58nrIwYHPfXDVjgzrhnj-F1ypItppEg&sz=w1000",
               "vocab": [
-                "push (v): đẩy; shopping cart (n): xe đẩy mua sắm"
+                "push (v): đẩy",
+                "shopping cart (n): xe đẩy mua sắm"
               ],
               "grammarAnalysis": "S::She | AUX::is | V::pushing | O::a shopping cart.",
               "grammarSegments": [
@@ -1815,7 +1843,8 @@
               "vietnamese": "Cô ấy đang tháo kính.",
               "image": "https://drive.google.com/thumbnail?id=1l58nrIwYHPfXDVjgzrhnj-F1ypItppEg&sz=w1000",
               "vocab": [
-                "remove (v): tháo/bỏ ra; glasses (n): kính mắt"
+                "remove (v): tháo/bỏ ra",
+                "glasses (n): kính mắt"
               ],
               "grammarAnalysis": "S::She | AUX::is | V::removing | O::her glasses.",
               "grammarSegments": [
@@ -1840,7 +1869,9 @@
               "vietnamese": "Cô ấy đang đặt một vài chiếc túi lên kệ.",
               "image": "https://drive.google.com/thumbnail?id=1l58nrIwYHPfXDVjgzrhnj-F1ypItppEg&sz=w1000",
               "vocab": [
-                "put (v): đặt; bag (n): túi; shelf (n): kệ"
+                "put (v): đặt",
+                "bag (n): túi",
+                "shelf (n): kệ"
               ],
               "grammarAnalysis": "S::She | AUX::is | V::putting | O::some bags | A::on a shelf.",
               "grammarSegments": [
@@ -1869,7 +1900,8 @@
               "vietnamese": "Cô ấy đang nhìn một vài kiện hàng.",
               "image": "https://drive.google.com/thumbnail?id=1l58nrIwYHPfXDVjgzrhnj-F1ypItppEg&sz=w1000",
               "vocab": [
-                "look at (phr.v): nhìn vào; package (n): kiện hàng/gói hàng"
+                "look at (phr.v): nhìn vào",
+                "package (n): kiện hàng/gói hàng"
               ],
               "grammarAnalysis": "S::She | AUX::is | V::looking | A::at some packages.",
               "grammarSegments": [
@@ -1894,7 +1926,8 @@
               "vietnamese": "Cô ấy đang bám vào tay vịn.",
               "image": "https://drive.google.com/thumbnail?id=1eynOFOYQMSaZR-b1tUC6b76QzuRXbThO&sz=w1000",
               "vocab": [
-                "hold on to (phr.v): bám vào; handrail (n): tay vịn"
+                "hold on to (phr.v): bám vào",
+                "handrail (n): tay vịn"
               ],
               "grammarAnalysis": "S::She | AUX::is | V::holding on | A::to a handrail.",
               "grammarSegments": [
@@ -1919,7 +1952,9 @@
               "vietnamese": "Cô ấy đang cúi xuống để buộc dây giày.",
               "image": "https://drive.google.com/thumbnail?id=1eynOFOYQMSaZR-b1tUC6b76QzuRXbThO&sz=w1000",
               "vocab": [
-                "bend down (phr.v): cúi xuống; tie (v): buộc; shoe (n): giày"
+                "bend down (phr.v): cúi xuống",
+                "tie (v): buộc",
+                "shoe (n): giày"
               ],
               "grammarAnalysis": "S::She | AUX::is | V::bending down | A::to tie her shoe.",
               "grammarSegments": [
@@ -1944,7 +1979,8 @@
               "vietnamese": "Lối vào đang bị chặn lại.",
               "image": "https://drive.google.com/thumbnail?id=1eynOFOYQMSaZR-b1tUC6b76QzuRXbThO&sz=w1000",
               "vocab": [
-                "entryway (n): lối vào; block off (phr.v): chặn lại"
+                "entryway (n): lối vào",
+                "block off (phr.v): chặn lại"
               ],
               "grammarAnalysis": "S::The entryway | V::is blocked off.",
               "grammarSegments": [
@@ -1965,7 +2001,8 @@
               "vietnamese": "Cầu thang đang được sửa chữa.",
               "image": "https://drive.google.com/thumbnail?id=1eynOFOYQMSaZR-b1tUC6b76QzuRXbThO&sz=w1000",
               "vocab": [
-                "stairs (n): cầu thang; fix (v): sửa chữa"
+                "stairs (n): cầu thang",
+                "fix (v): sửa chữa"
               ],
               "grammarAnalysis": "S::The stairs | AUX::are being | V::fixed.",
               "grammarSegments": [
@@ -1990,7 +2027,9 @@
               "vietnamese": "Một người đàn ông đang đi dọc theo lối đi.",
               "image": "https://drive.google.com/thumbnail?id=1lXTe7SNxRZzJnwZxBONSMSStFZ-FGVHd&sz=w1000",
               "vocab": [
-                "walk (v): đi bộ; along (prep): dọc theo; path (n): lối đi"
+                "walk (v): đi bộ",
+                "along (prep): dọc theo",
+                "path (n): lối đi"
               ],
               "grammarAnalysis": "S::A man | AUX::is | V::walking | A::along a path.",
               "grammarSegments": [
@@ -2019,7 +2058,8 @@
               "vietnamese": "Một khu vực ngoài trời đông người.",
               "image": "https://drive.google.com/thumbnail?id=1lXTe7SNxRZzJnwZxBONSMSStFZ-FGVHd&sz=w1000",
               "vocab": [
-                "outdoor area (n): khu vực ngoài trời; crowded (adj): đông đúc"
+                "outdoor area (n): khu vực ngoài trời",
+                "crowded (adj): đông đúc"
               ],
               "grammarAnalysis": "S::An outdoor area | V::is | C::crowded with people.",
               "grammarSegments": [
@@ -2044,7 +2084,9 @@
               "vietnamese": "Một người đàn ông đang cởi áo khoác và tháo mũ.",
               "image": "https://drive.google.com/thumbnail?id=1lXTe7SNxRZzJnwZxBONSMSStFZ-FGVHd&sz=w1000",
               "vocab": [
-                "remove (v): cởi/tháo; jacket (n): áo khoác; hat (n): mũ"
+                "remove (v): cởi/tháo",
+                "jacket (n): áo khoác",
+                "hat (n): mũ"
               ],
               "grammarAnalysis": "S::A man | AUX::is | V::removing | O::his jacket and hat.",
               "grammarSegments": [
@@ -2073,7 +2115,9 @@
               "vietnamese": "Một lối đi được bố trí hai bên bằng những chiếc ghế dài.",
               "image": "https://drive.google.com/thumbnail?id=1lXTe7SNxRZzJnwZxBONSMSStFZ-FGVHd&sz=w1000",
               "vocab": [
-                "walkway (n): lối đi; be lined with: được bố trí/dọc hai bên là; bench (n): ghế dài"
+                "walkway (n): lối đi",
+                "be lined with: được bố trí/dọc hai bên là",
+                "bench (n): ghế dài"
               ],
               "grammarAnalysis": "S::A walkway | V::is lined | A::with benches.",
               "grammarSegments": [
@@ -2098,7 +2142,8 @@
               "vietnamese": "Anh ấy đang trồng cỏ.",
               "image": "https://drive.google.com/thumbnail?id=1pNLknruedPdpazd9gCspvfsCWa8CGJpG&sz=w1000",
               "vocab": [
-                "plant (v): trồng; grass (n): cỏ"
+                "plant (v): trồng",
+                "grass (n): cỏ"
               ],
               "grammarAnalysis": "S::He | AUX::is | V::planting | O::some grass.",
               "grammarSegments": [
@@ -2123,7 +2168,8 @@
               "vietnamese": "Anh ấy đang sơn hàng rào.",
               "image": "https://drive.google.com/thumbnail?id=1pNLknruedPdpazd9gCspvfsCWa8CGJpG&sz=w1000",
               "vocab": [
-                "paint (v): sơn; fence (n): hàng rào"
+                "paint (v): sơn",
+                "fence (n): hàng rào"
               ],
               "grammarAnalysis": "S::He | AUX::is | V::painting | O::a fence.",
               "grammarSegments": [
@@ -2148,7 +2194,8 @@
               "vietnamese": "Anh ấy đang làm việc trên một chiếc máy.",
               "image": "https://drive.google.com/thumbnail?id=1pNLknruedPdpazd9gCspvfsCWa8CGJpG&sz=w1000",
               "vocab": [
-                "work on (phr.v): làm việc/sửa chữa; machine (n): máy móc"
+                "work on (phr.v): làm việc/sửa chữa",
+                "machine (n): máy móc"
               ],
               "grammarAnalysis": "S::He | AUX::is | V::working | A::on a machine.",
               "grammarSegments": [
@@ -2173,7 +2220,8 @@
               "vietnamese": "Anh ấy đang di chuyển một chiếc thùng chứa.",
               "image": "https://drive.google.com/thumbnail?id=1pNLknruedPdpazd9gCspvfsCWa8CGJpG&sz=w1000",
               "vocab": [
-                "move (v): di chuyển; container (n): thùng chứa"
+                "move (v): di chuyển",
+                "container (n): thùng chứa"
               ],
               "grammarAnalysis": "S::He | AUX::is | V::moving | O::a container.",
               "grammarSegments": [
@@ -2205,7 +2253,8 @@
               "vietnamese": "Một người đàn ông đang nhìn ra ngoài cửa sổ.",
               "image": "https://drive.google.com/thumbnail?id=1tl5W44Y-7TlOghz3ro8hMXS5rjb42cCU&sz=w1000",
               "vocab": [
-                "look out (phr.v): nhìn ra ngoài; window (n): cửa sổ"
+                "look out (phr.v): nhìn ra ngoài",
+                "window (n): cửa sổ"
               ],
               "grammarAnalysis": "S::A man | AUX::is | V::looking | A::out a window.",
               "grammarSegments": [
@@ -2234,7 +2283,9 @@
               "vietnamese": "Một người đàn ông đang sửa một tấm trần nhà.",
               "image": "https://drive.google.com/thumbnail?id=1tl5W44Y-7TlOghz3ro8hMXS5rjb42cCU&sz=w1000",
               "vocab": [
-                "fix (v): sửa chữa; ceiling (n): trần nhà; tile (n): tấm ốp"
+                "fix (v): sửa chữa",
+                "ceiling (n): trần nhà",
+                "tile (n): tấm ốp"
               ],
               "grammarAnalysis": "S::A man | AUX::is | V::fixing | O::a ceiling tile.",
               "grammarSegments": [
@@ -2263,7 +2314,8 @@
               "vietnamese": "Một người đàn ông đang với lấy một chiếc áo khoác.",
               "image": "https://drive.google.com/thumbnail?id=1tl5W44Y-7TlOghz3ro8hMXS5rjb42cCU&sz=w1000",
               "vocab": [
-                "reach for (phr.v): với lấy; coat (n): áo khoác"
+                "reach for (phr.v): với lấy",
+                "coat (n): áo khoác"
               ],
               "grammarAnalysis": "S::A man | AUX::is | V::reaching | A::for a coat.",
               "grammarSegments": [
@@ -2292,7 +2344,9 @@
               "vietnamese": "Một người đàn ông đang lắp đặt sàn gỗ.",
               "image": "https://drive.google.com/thumbnail?id=1tl5W44Y-7TlOghz3ro8hMXS5rjb42cCU&sz=w1000",
               "vocab": [
-                "install (v): lắp đặt; wooden (adj): bằng gỗ; floor (n): sàn nhà"
+                "install (v): lắp đặt",
+                "wooden (adj): bằng gỗ",
+                "floor (n): sàn nhà"
               ],
               "grammarAnalysis": "S::A man | AUX::is | V::installing | O::a wooden floor.",
               "grammarSegments": [
@@ -2321,7 +2375,9 @@
               "vietnamese": "Một người phụ nữ đang đứng gần bàn làm việc.",
               "image": "https://drive.google.com/thumbnail?id=1lyiN9_LMQGnivCjGJN5TeAuUm180wSSQ&sz=w1000",
               "vocab": [
-                "stand (v): đứng; near (prep): gần; desk (n): bàn làm việc"
+                "stand (v): đứng",
+                "near (prep): gần",
+                "desk (n): bàn làm việc"
               ],
               "grammarAnalysis": "S::A woman | AUX::is | V::standing | A::near a desk.",
               "grammarSegments": [
@@ -2350,7 +2406,8 @@
               "vietnamese": "Một người phụ nữ đang leo cầu thang.",
               "image": "https://drive.google.com/thumbnail?id=1lyiN9_LMQGnivCjGJN5TeAuUm180wSSQ&sz=w1000",
               "vocab": [
-                "climb (v): leo; stairs (n): cầu thang"
+                "climb (v): leo",
+                "stairs (n): cầu thang"
               ],
               "grammarAnalysis": "S::A woman | AUX::is | V::climbing | O::some stairs.",
               "grammarSegments": [
@@ -2379,7 +2436,8 @@
               "vietnamese": "Một người phụ nữ đang bước vào một tòa nhà.",
               "image": "https://drive.google.com/thumbnail?id=1lyiN9_LMQGnivCjGJN5TeAuUm180wSSQ&sz=w1000",
               "vocab": [
-                "enter (v): đi vào; building (n): tòa nhà"
+                "enter (v): đi vào",
+                "building (n): tòa nhà"
               ],
               "grammarAnalysis": "S::A woman | AUX::is | V::entering | O::a building.",
               "grammarSegments": [
@@ -2408,7 +2466,8 @@
               "vietnamese": "Một người phụ nữ đang xem bản đồ.",
               "image": "https://drive.google.com/thumbnail?id=1lyiN9_LMQGnivCjGJN5TeAuUm180wSSQ&sz=w1000",
               "vocab": [
-                "look at (phr.v): nhìn/xem; map (n): bản đồ"
+                "look at (phr.v): nhìn/xem",
+                "map (n): bản đồ"
               ],
               "grammarAnalysis": "S::A woman | AUX::is | V::looking | A::at a map.",
               "grammarSegments": [
@@ -2437,7 +2496,8 @@
               "vietnamese": "Một người đàn ông đang đứng trên đường.",
               "image": "https://drive.google.com/thumbnail?id=1dIVONjHuFHLORHin2eMMZF2rDDok-YJr&sz=w1000",
               "vocab": [
-                "stand (v): đứng; road (n): con đường"
+                "stand (v): đứng",
+                "road (n): con đường"
               ],
               "grammarAnalysis": "S::A man | AUX::is | V::standing | A::in a road.",
               "grammarSegments": [
@@ -2466,7 +2526,8 @@
               "vietnamese": "Một người đàn ông đang mặc áo khoác.",
               "image": "https://drive.google.com/thumbnail?id=1dIVONjHuFHLORHin2eMMZF2rDDok-YJr&sz=w1000",
               "vocab": [
-                "wear (v): mặc; coat (n): áo khoác"
+                "wear (v): mặc",
+                "coat (n): áo khoác"
               ],
               "grammarAnalysis": "S::A man | AUX::is | V::wearing | O::a coat.",
               "grammarSegments": [
@@ -2495,7 +2556,8 @@
               "vietnamese": "Một người đàn ông mang theo dụng cụ đang cúi người xuống.",
               "image": "https://drive.google.com/thumbnail?id=1dIVONjHuFHLORHin2eMMZF2rDDok-YJr&sz=w1000",
               "vocab": [
-                "tool (n): dụng cụ; bend over (phr.v): cúi người"
+                "tool (n): dụng cụ",
+                "bend over (phr.v): cúi người"
               ],
               "grammarAnalysis": "S::A man with tools | AUX::is | V::bending over.",
               "grammarSegments": [
@@ -2520,7 +2582,8 @@
               "vietnamese": "Một người đàn ông đang đội mũ.",
               "image": "https://drive.google.com/thumbnail?id=1dIVONjHuFHLORHin2eMMZF2rDDok-YJr&sz=w1000",
               "vocab": [
-                "put on (phr.v): đội/mặc vào; hat (n): mũ"
+                "put on (phr.v): đội/mặc vào",
+                "hat (n): mũ"
               ],
               "grammarAnalysis": "S::A man | AUX::is | V::putting on | O::a hat.",
               "grammarSegments": [
@@ -2549,7 +2612,8 @@
               "vietnamese": "Cô ấy đang viết lên một tài liệu.",
               "image": "https://drive.google.com/thumbnail?id=1BMLMwb8rf5eTsoOMtqh2SMrdDMeL4rql&sz=w1000",
               "vocab": [
-                "write (v): viết; document (n): tài liệu"
+                "write (v): viết",
+                "document (n): tài liệu"
               ],
               "grammarAnalysis": "S::She | AUX::is | V::writing | A::on a document.",
               "grammarSegments": [
@@ -2574,7 +2638,9 @@
               "vietnamese": "Cô ấy đang ngắm một số tác phẩm nghệ thuật được đóng khung.",
               "image": "https://drive.google.com/thumbnail?id=1BMLMwb8rf5eTsoOMtqh2SMrdDMeL4rql&sz=w1000",
               "vocab": [
-                "look at (phr.v): ngắm/nhìn; framed (adj): được đóng khung; artwork (n): tác phẩm nghệ thuật"
+                "look at (phr.v): ngắm/nhìn",
+                "framed (adj): được đóng khung",
+                "artwork (n): tác phẩm nghệ thuật"
               ],
               "grammarAnalysis": "S::She | AUX::is | V::looking | A::at some framed artwork.",
               "grammarSegments": [
@@ -2599,7 +2665,8 @@
               "vietnamese": "Cô ấy đang mở một chiếc bìa hồ sơ.",
               "image": "https://drive.google.com/thumbnail?id=1BMLMwb8rf5eTsoOMtqh2SMrdDMeL4rql&sz=w1000",
               "vocab": [
-                "open (v): mở; folder (n): bìa hồ sơ"
+                "open (v): mở",
+                "folder (n): bìa hồ sơ"
               ],
               "grammarAnalysis": "S::She | AUX::is | V::opening | O::a folder.",
               "grammarSegments": [
@@ -2624,7 +2691,8 @@
               "vietnamese": "Cô ấy đang sắp xếp ngăn kéo bàn làm việc.",
               "image": "https://drive.google.com/thumbnail?id=1BMLMwb8rf5eTsoOMtqh2SMrdDMeL4rql&sz=w1000",
               "vocab": [
-                "organize (v): sắp xếp; desk drawer (n): ngăn kéo bàn làm việc"
+                "organize (v): sắp xếp",
+                "desk drawer (n): ngăn kéo bàn làm việc"
               ],
               "grammarAnalysis": "S::She | AUX::is | V::organizing | O::a desk drawer.",
               "grammarSegments": [
@@ -2649,7 +2717,8 @@
               "vietnamese": "Cô ấy đang lau chùi lò nướng.",
               "image": "https://drive.google.com/thumbnail?id=101ObAAvfqtfWLGofFVAQlKW81JU4Ln3N&sz=w1000",
               "vocab": [
-                "clean (v): lau chùi; oven (n): lò nướng"
+                "clean (v): lau chùi",
+                "oven (n): lò nướng"
               ],
               "grammarAnalysis": "S::She | AUX::is | V::cleaning | O::an oven.",
               "grammarSegments": [
@@ -2674,7 +2743,8 @@
               "vietnamese": "Cô ấy đang di chuyển một chiếc nồi.",
               "image": "https://drive.google.com/thumbnail?id=101ObAAvfqtfWLGofFVAQlKW81JU4Ln3N&sz=w1000",
               "vocab": [
-                "move (v): di chuyển; pot (n): nồi"
+                "move (v): di chuyển",
+                "pot (n): nồi"
               ],
               "grammarAnalysis": "S::She | AUX::is | V::moving | O::a pot.",
               "grammarSegments": [
@@ -2699,7 +2769,8 @@
               "vietnamese": "Cô ấy đang mở một chiếc tủ.",
               "image": "https://drive.google.com/thumbnail?id=101ObAAvfqtfWLGofFVAQlKW81JU4Ln3N&sz=w1000",
               "vocab": [
-                "open (v): mở; cabinet (n): tủ"
+                "open (v): mở",
+                "cabinet (n): tủ"
               ],
               "grammarAnalysis": "S::She | AUX::is | V::opening | O::a cabinet.",
               "grammarSegments": [
@@ -2724,7 +2795,8 @@
               "vietnamese": "Cô ấy đang cầm một chiếc khăn.",
               "image": "https://drive.google.com/thumbnail?id=101ObAAvfqtfWLGofFVAQlKW81JU4Ln3N&sz=w1000",
               "vocab": [
-                "hold (v): cầm; towel (n): khăn"
+                "hold (v): cầm",
+                "towel (n): khăn"
               ],
               "grammarAnalysis": "S::She | AUX::is | V::holding | O::a towel.",
               "grammarSegments": [
@@ -106111,7 +106183,8 @@
               "vietnamese": "Anh ấy đang cúi người qua một chiếc thùng chứa.",
               "image": "https://drive.google.com/thumbnail?id=1NDyLm72m4rvy4VEkwFlnvcTd899-mo3o&sz=w1000",
               "vocab": [
-                "lean over (phr.v): cúi người qua; container (n): thùng chứa"
+                "lean over (phr.v): cúi người qua",
+                "container (n): thùng chứa"
               ],
               "grammarAnalysis": "S::He | AUX::is | V::leaning | A::over a container.",
               "grammarSegments": [
@@ -106136,7 +106209,8 @@
               "vietnamese": "Anh ấy đang đào đất trong một khu vườn.",
               "image": "https://drive.google.com/thumbnail?id=1NDyLm72m4rvy4VEkwFlnvcTd899-mo3o&sz=w1000",
               "vocab": [
-                "dig (v): đào; garden (n): khu vườn"
+                "dig (v): đào",
+                "garden (n): khu vườn"
               ],
               "grammarAnalysis": "S::He | AUX::is | V::digging | A::in a garden.",
               "grammarSegments": [
@@ -106161,7 +106235,8 @@
               "vietnamese": "Anh ấy đang thay một số viên gạch lát sàn.",
               "image": "https://drive.google.com/thumbnail?id=1NDyLm72m4rvy4VEkwFlnvcTd899-mo3o&sz=w1000",
               "vocab": [
-                "replace (v): thay thế; floor tile (n): gạch lát sàn"
+                "replace (v): thay thế",
+                "floor tile (n): gạch lát sàn"
               ],
               "grammarAnalysis": "S::He | AUX::is | V::replacing | O::some floor tiles.",
               "grammarSegments": [
@@ -106186,7 +106261,8 @@
               "vietnamese": "Anh ấy đang cắt tỉa một số cây.",
               "image": "https://drive.google.com/thumbnail?id=1NDyLm72m4rvy4VEkwFlnvcTd899-mo3o&sz=w1000",
               "vocab": [
-                "trim (v): cắt tỉa; tree (n): cây"
+                "trim (v): cắt tỉa",
+                "tree (n): cây"
               ],
               "grammarAnalysis": "S::He | AUX::is | V::trimming | O::some trees.",
               "grammarSegments": [
@@ -106211,7 +106287,10 @@
               "vietnamese": "Một khách hàng đang đến lấy một số quần áo tại tiệm giặt khô.",
               "image": "https://drive.google.com/thumbnail?id=1W4Q6EiAb9ntwDfUuLfF3GarTltCNnmQp&sz=w1000",
               "vocab": [
-                "customer (n): khách hàng; pick up (phr.v): đến lấy; clothing (n): quần áo; dry cleaner's (n): tiệm giặt khô"
+                "customer (n): khách hàng",
+                "pick up (phr.v): đến lấy",
+                "clothing (n): quần áo",
+                "dry cleaner's (n): tiệm giặt khô"
               ],
               "grammarAnalysis": "S::A customer | AUX::is | V::picking up | O::some clothing | A::at a dry cleaner's.",
               "grammarSegments": [
@@ -106244,7 +106323,8 @@
               "vietnamese": "Một khách hàng đang mặc thử một chiếc áo khoác.",
               "image": "https://drive.google.com/thumbnail?id=1W4Q6EiAb9ntwDfUuLfF3GarTltCNnmQp&sz=w1000",
               "vocab": [
-                "try on (phr.v): mặc thử; jacket (n): áo khoác"
+                "try on (phr.v): mặc thử",
+                "jacket (n): áo khoác"
               ],
               "grammarAnalysis": "S::A customer | AUX::is | V::trying on | O::a jacket.",
               "grammarSegments": [
@@ -106273,7 +106353,9 @@
               "vietnamese": "Một khách hàng đang đưa cho nhân viên một ít tiền mặt.",
               "image": "https://drive.google.com/thumbnail?id=1W4Q6EiAb9ntwDfUuLfF3GarTltCNnmQp&sz=w1000",
               "vocab": [
-                "hand (v): đưa, trao; worker (n): nhân viên; cash (n): tiền mặt"
+                "hand (v): đưa, trao",
+                "worker (n): nhân viên",
+                "cash (n): tiền mặt"
               ],
               "grammarAnalysis": "S::A customer | AUX::is | V::handing | O::a worker | O::some cash.",
               "grammarSegments": [
@@ -106306,7 +106388,9 @@
               "vietnamese": "Một nhân viên đang gõ bàn phím máy tính.",
               "image": "https://drive.google.com/thumbnail?id=1W4Q6EiAb9ntwDfUuLfF3GarTltCNnmQp&sz=w1000",
               "vocab": [
-                "worker (n): nhân viên; type (v): đánh máy; computer (n): máy tính"
+                "worker (n): nhân viên",
+                "type (v): đánh máy",
+                "computer (n): máy tính"
               ],
               "grammarAnalysis": "S::A worker | AUX::is | V::typing | A::on a computer.",
               "grammarSegments": [
@@ -106335,7 +106419,8 @@
               "vietnamese": "Cô ấy đang thanh toán cho bữa ăn của mình.",
               "image": "https://drive.google.com/thumbnail?id=1rjvsBg9BpgEhrv8wwN0qO7UHBpYUZYMT&sz=w1000",
               "vocab": [
-                "pay for (phr.v): thanh toán cho; meal (n): bữa ăn"
+                "pay for (phr.v): thanh toán cho",
+                "meal (n): bữa ăn"
               ],
               "grammarAnalysis": "S::She | AUX::is | V::paying | A::for her meal.",
               "grammarSegments": [
@@ -106360,7 +106445,8 @@
               "vietnamese": "Cô ấy đang rót một loại đồ uống.",
               "image": "https://drive.google.com/thumbnail?id=1rjvsBg9BpgEhrv8wwN0qO7UHBpYUZYMT&sz=w1000",
               "vocab": [
-                "pour (v): rót; beverage (n): đồ uống"
+                "pour (v): rót",
+                "beverage (n): đồ uống"
               ],
               "grammarAnalysis": "S::She | AUX::is | V::pouring | O::a beverage.",
               "grammarSegments": [
@@ -106385,7 +106471,9 @@
               "vietnamese": "Cô ấy đang đứng đối diện một tủ trưng bày lạnh.",
               "image": "https://drive.google.com/thumbnail?id=1rjvsBg9BpgEhrv8wwN0qO7UHBpYUZYMT&sz=w1000",
               "vocab": [
-                "face (v): đối diện; refrigerator (n): tủ lạnh; display case (n): tủ trưng bày"
+                "face (v): đối diện",
+                "refrigerator (n): tủ lạnh",
+                "display case (n): tủ trưng bày"
               ],
               "grammarAnalysis": "S::She | AUX::is | V::facing | O::a refrigerator display case.",
               "grammarSegments": [
@@ -106410,7 +106498,9 @@
               "vietnamese": "Cô ấy đang gọi món ăn trưa với nhân viên phục vụ.",
               "image": "https://drive.google.com/thumbnail?id=1rjvsBg9BpgEhrv8wwN0qO7UHBpYUZYMT&sz=w1000",
               "vocab": [
-                "order (v): gọi món; lunch (n): bữa trưa; server (n): nhân viên phục vụ"
+                "order (v): gọi món",
+                "lunch (n): bữa trưa",
+                "server (n): nhân viên phục vụ"
               ],
               "grammarAnalysis": "S::She | AUX::is | V::ordering | O::her lunch | A::from a server.",
               "grammarSegments": [
@@ -106439,7 +106529,8 @@
               "vietnamese": "Một chiếc ghế bành đã được đặt dưới cửa sổ.",
               "image": "https://drive.google.com/thumbnail?id=1yqY1SNiyxIsnhQ1t-1dIUifjR6MRw8eF&sz=w1200",
               "vocab": [
-                "armchair (n): ghế bành; place (v): đặt"
+                "armchair (n): ghế bành",
+                "place (v): đặt"
               ],
               "grammarAnalysis": "S::An armchair | AUX::has been | V::placed | A::under a window.",
               "grammarSegments": [
@@ -106468,7 +106559,9 @@
               "vietnamese": "Một số tài liệu đọc đã rơi xuống sàn nhà.",
               "image": "https://drive.google.com/thumbnail?id=1yqY1SNiyxIsnhQ1t-1dIUifjR6MRw8eF&sz=w1200",
               "vocab": [
-                "reading materials (n): tài liệu đọc; fall (v): rơi; floor (n): sàn nhà"
+                "reading materials (n): tài liệu đọc",
+                "fall (v): rơi",
+                "floor (n): sàn nhà"
               ],
               "grammarAnalysis": "S::Some reading materials | AUX::have | V::fallen | A::on the floor.",
               "grammarSegments": [
@@ -106497,7 +106590,8 @@
               "vietnamese": "Một số bông hoa đang được tưới nước.",
               "image": "https://drive.google.com/thumbnail?id=1yqY1SNiyxIsnhQ1t-1dIUifjR6MRw8eF&sz=w1200",
               "vocab": [
-                "flower (n): hoa; water (v): tưới nước"
+                "flower (n): hoa",
+                "water (v): tưới nước"
               ],
               "grammarAnalysis": "S::Some flowers | AUX::are being | V::watered.",
               "grammarSegments": [
@@ -106522,7 +106616,9 @@
               "vietnamese": "Một số khung ảnh đang được treo trên tường.",
               "image": "https://drive.google.com/thumbnail?id=1yqY1SNiyxIsnhQ1t-1dIUifjR6MRw8eF&sz=w1200",
               "vocab": [
-                "picture frame (n): khung ảnh; hang (v): treo; wall (n): tường"
+                "picture frame (n): khung ảnh",
+                "hang (v): treo",
+                "wall (n): tường"
               ],
               "grammarAnalysis": "S::Some picture frames | AUX::are | V::hanging | A::on a wall.",
               "grammarSegments": [
@@ -106551,7 +106647,9 @@
               "vietnamese": "Cô ấy đang điều chỉnh độ cao của một chiếc ô.",
               "image": "https://drive.google.com/thumbnail?id=1k75nA0CS4ppdNil8idRCl7SjNksXyB6B&sz=w1200",
               "vocab": [
-                "adjust (v): điều chỉnh; height (n): độ cao; umbrella (n): ô"
+                "adjust (v): điều chỉnh",
+                "height (n): độ cao",
+                "umbrella (n): ô"
               ],
               "grammarAnalysis": "S::She | AUX::is | V::adjusting | O::the height of an umbrella.",
               "grammarSegments": [
@@ -106576,7 +106674,9 @@
               "vietnamese": "Cô ấy đang kiểm tra lốp xe của một xe bán hàng lưu động.",
               "image": "https://drive.google.com/thumbnail?id=1k75nA0CS4ppdNil8idRCl7SjNksXyB6B&sz=w1200",
               "vocab": [
-                "inspect (v): kiểm tra; tire (n): lốp xe; vending cart (n): xe bán hàng"
+                "inspect (v): kiểm tra",
+                "tire (n): lốp xe",
+                "vending cart (n): xe bán hàng"
               ],
               "grammarAnalysis": "S::She | AUX::is | V::inspecting | O::the tires | A::on a vending cart.",
               "grammarSegments": [
@@ -106605,7 +106705,9 @@
               "vietnamese": "Có một quầy bán đồ ăn lưu động trên lối đi.",
               "image": "https://drive.google.com/thumbnail?id=1k75nA0CS4ppdNil8idRCl7SjNksXyB6B&sz=w1200",
               "vocab": [
-                "mobile (adj): lưu động; food stand (n): quầy bán đồ ăn; walkway (n): lối đi"
+                "mobile (adj): lưu động",
+                "food stand (n): quầy bán đồ ăn",
+                "walkway (n): lối đi"
               ],
               "grammarAnalysis": "S::There | V::is | C::a mobile food stand | A::on a walkway.",
               "grammarSegments": [
@@ -106630,7 +106732,8 @@
               "vietnamese": "Có một số dụng cụ nấu ăn trên mặt đất.",
               "image": "https://drive.google.com/thumbnail?id=1k75nA0CS4ppdNil8idRCl7SjNksXyB6B&sz=w1200",
               "vocab": [
-                "cooking utensils (n): dụng cụ nấu ăn; ground (n): mặt đất"
+                "cooking utensils (n): dụng cụ nấu ăn",
+                "ground (n): mặt đất"
               ],
               "grammarAnalysis": "S::There | V::are | C::some cooking utensils | A::on the ground.",
               "grammarSegments": [
@@ -106666,7 +106769,10 @@
               "vietnamese": "Người thuyết trình đang đứng ở vị trí bên cạnh bục phát biểu.",
               "image": "https://drive.google.com/thumbnail?id=197_h9Wf3rVkzS7shQ1TqE9gQwtsAvDGJ&sz=w1000",
               "vocab": [
-                "speaker (n): người phát biểu; position (v): đặt ở vị trí; next to (prep): bên cạnh; podium (n): bục phát biểu"
+                "speaker (n): người phát biểu",
+                "position (v): đặt ở vị trí",
+                "next to (prep): bên cạnh",
+                "podium (n): bục phát biểu"
               ],
               "grammarAnalysis": "S::The speaker | V::is positioned | A::next to a podium.",
               "grammarSegments": [
@@ -106691,7 +106797,9 @@
               "vietnamese": "Người đàn ông đang vẽ biểu đồ trên bảng thuyết trình.",
               "image": "https://drive.google.com/thumbnail?id=197_h9Wf3rVkzS7shQ1TqE9gQwtsAvDGJ&sz=w1000",
               "vocab": [
-                "draw (v): vẽ; graph (n): biểu đồ; presentation board (n): bảng thuyết trình"
+                "draw (v): vẽ",
+                "graph (n): biểu đồ",
+                "presentation board (n): bảng thuyết trình"
               ],
               "grammarAnalysis": "S::The man | AUX::is | V::drawing | O::a graph | A::on a presentation board.",
               "grammarSegments": [
@@ -106724,7 +106832,9 @@
               "vietnamese": "Một trong những người phụ nữ đang xem video.",
               "image": "https://drive.google.com/thumbnail?id=197_h9Wf3rVkzS7shQ1TqE9gQwtsAvDGJ&sz=w1000",
               "vocab": [
-                "one of: một trong số; watch (v): xem; video (n): video"
+                "one of: một trong số",
+                "watch (v): xem",
+                "video (n): video"
               ],
               "grammarAnalysis": "S::One of the women | AUX::is | V::watching | O::a video.",
               "grammarSegments": [
@@ -106753,7 +106863,8 @@
               "vietnamese": "Một trong những người phụ nữ đang chỉnh kính của mình.",
               "image": "https://drive.google.com/thumbnail?id=197_h9Wf3rVkzS7shQ1TqE9gQwtsAvDGJ&sz=w1000",
               "vocab": [
-                "adjust (v): điều chỉnh; glasses (n): kính mắt"
+                "adjust (v): điều chỉnh",
+                "glasses (n): kính mắt"
               ],
               "grammarAnalysis": "S::One of the women | AUX::is | V::adjusting | O::her glasses.",
               "grammarSegments": [
@@ -106782,7 +106893,9 @@
               "vietnamese": "Cô ấy đang quỳ trước một chiếc bảng viết phấn.",
               "image": "https://drive.google.com/thumbnail?id=1PXlBEEwWV2qi6oEmcz6p6owUSL20hShe&sz=w1000",
               "vocab": [
-                "kneel (v): quỳ; in front of (prep): phía trước; chalkboard (n): bảng viết phấn"
+                "kneel (v): quỳ",
+                "in front of (prep): phía trước",
+                "chalkboard (n): bảng viết phấn"
               ],
               "grammarAnalysis": "S::She | AUX::is | V::kneeling | A::in front of a chalkboard.",
               "grammarSegments": [
@@ -106807,7 +106920,8 @@
               "vietnamese": "Cô ấy đang quét sàn lát gạch.",
               "image": "https://drive.google.com/thumbnail?id=1PXlBEEwWV2qi6oEmcz6p6owUSL20hShe&sz=w1000",
               "vocab": [
-                "sweep (v): quét; tile floor (n): sàn lát gạch"
+                "sweep (v): quét",
+                "tile floor (n): sàn lát gạch"
               ],
               "grammarAnalysis": "S::She | AUX::is | V::sweeping | O::a tile floor.",
               "grammarSegments": [
@@ -106832,7 +106946,8 @@
               "vietnamese": "Cô ấy đang ký vào một hóa đơn.",
               "image": "https://drive.google.com/thumbnail?id=1PXlBEEwWV2qi6oEmcz6p6owUSL20hShe&sz=w1000",
               "vocab": [
-                "sign (v): ký; receipt (n): hóa đơn, biên lai"
+                "sign (v): ký",
+                "receipt (n): hóa đơn, biên lai"
               ],
               "grammarAnalysis": "S::She | AUX::is | V::signing | O::a receipt.",
               "grammarSegments": [
@@ -106857,7 +106972,8 @@
               "vietnamese": "Cô ấy đang dọn sạch đồ đạc trên mặt bàn bếp.",
               "image": "https://drive.google.com/thumbnail?id=1PXlBEEwWV2qi6oEmcz6p6owUSL20hShe&sz=w1000",
               "vocab": [
-                "clear off (phr.v): dọn sạch khỏi; countertop (n): mặt bàn bếp"
+                "clear off (phr.v): dọn sạch khỏi",
+                "countertop (n): mặt bàn bếp"
               ],
               "grammarAnalysis": "S::She | AUX::is | V::clearing off | O::a countertop.",
               "grammarSegments": [
@@ -106882,7 +106998,8 @@
               "vietnamese": "Một người đàn ông đang đánh bóng sàn nhà.",
               "image": "https://drive.google.com/thumbnail?id=1pNdOCftznCvgbfD_0Wg9qYVRdJ_Ym-EW&sz=w1000",
               "vocab": [
-                "polish (v): đánh bóng; floor (n): sàn nhà"
+                "polish (v): đánh bóng",
+                "floor (n): sàn nhà"
               ],
               "grammarAnalysis": "S::A man | AUX::is | V::polishing | O::the floor.",
               "grammarSegments": [
@@ -106911,7 +107028,8 @@
               "vietnamese": "Một người đàn ông đang mở khóa kéo của một chiếc va-li.",
               "image": "https://drive.google.com/thumbnail?id=1pNdOCftznCvgbfD_0Wg9qYVRdJ_Ym-EW&sz=w1000",
               "vocab": [
-                "unzip (v): mở khóa kéo; suitcase (n): va-li"
+                "unzip (v): mở khóa kéo",
+                "suitcase (n): va-li"
               ],
               "grammarAnalysis": "S::A man | AUX::is | V::unzipping | O::a suitcase.",
               "grammarSegments": [
@@ -106940,7 +107058,8 @@
               "vietnamese": "Một người đàn ông đang nhấc một chiếc đệm lên.",
               "image": "https://drive.google.com/thumbnail?id=1pNdOCftznCvgbfD_0Wg9qYVRdJ_Ym-EW&sz=w1000",
               "vocab": [
-                "pick up (phr.v): nhấc lên; cushion (n): đệm"
+                "pick up (phr.v): nhấc lên",
+                "cushion (n): đệm"
               ],
               "grammarAnalysis": "S::A man | AUX::is | V::picking up | O::a cushion.",
               "grammarSegments": [
@@ -106969,7 +107088,8 @@
               "vietnamese": "Một người đàn ông đang uống nước từ một chiếc chai.",
               "image": "https://drive.google.com/thumbnail?id=1pNdOCftznCvgbfD_0Wg9qYVRdJ_Ym-EW&sz=w1000",
               "vocab": [
-                "drink (v): uống; bottle (n): chai"
+                "drink (v): uống",
+                "bottle (n): chai"
               ],
               "grammarAnalysis": "S::A man | AUX::is | V::drinking | A::from a bottle.",
               "grammarSegments": [
@@ -106998,7 +107118,9 @@
               "vietnamese": "Một chiếc áo khoác đã được đặt trên mặt đất.",
               "image": "https://drive.google.com/thumbnail?id=1N3INjt6zdLOjhmBJt7vDWrfasX-jnztW&sz=w1200",
               "vocab": [
-                "jacket (n): áo khoác; place (v): đặt; ground (n): mặt đất"
+                "jacket (n): áo khoác",
+                "place (v): đặt",
+                "ground (n): mặt đất"
               ],
               "grammarAnalysis": "S::A jacket | AUX::has been | V::placed | A::on the ground.",
               "grammarSegments": [
@@ -107027,7 +107149,8 @@
               "vietnamese": "Một người đàn ông đang tưới một vài bông hoa.",
               "image": "https://drive.google.com/thumbnail?id=1N3INjt6zdLOjhmBJt7vDWrfasX-jnztW&sz=w1200",
               "vocab": [
-                "water (v): tưới nước; flower (n): hoa"
+                "water (v): tưới nước",
+                "flower (n): hoa"
               ],
               "grammarAnalysis": "S::A man | AUX::is | V::watering | O::some flowers.",
               "grammarSegments": [
@@ -107056,7 +107179,9 @@
               "vietnamese": "Một khu vườn đã được trồng bên ngoài một tòa nhà.",
               "image": "https://drive.google.com/thumbnail?id=1N3INjt6zdLOjhmBJt7vDWrfasX-jnztW&sz=w1200",
               "vocab": [
-                "garden (n): khu vườn; plant (v): trồng; outside of (prep): bên ngoài"
+                "garden (n): khu vườn",
+                "plant (v): trồng",
+                "outside of (prep): bên ngoài"
               ],
               "grammarAnalysis": "S::A garden | AUX::has been | V::planted | A::outside of a building.",
               "grammarSegments": [
@@ -107085,7 +107210,9 @@
               "vietnamese": "Một người đàn ông đang đặt một số dụng cụ vào hộp đồ nghề.",
               "image": "https://drive.google.com/thumbnail?id=1N3INjt6zdLOjhmBJt7vDWrfasX-jnztW&sz=w1200",
               "vocab": [
-                "tool (n): dụng cụ; toolbox (n): hộp đồ nghề; put (v): đặt"
+                "tool (n): dụng cụ",
+                "toolbox (n): hộp đồ nghề",
+                "put (v): đặt"
               ],
               "grammarAnalysis": "S::A man | AUX::is | V::putting | O::some tools | A::in a toolbox.",
               "grammarSegments": [
@@ -107118,7 +107245,9 @@
               "vietnamese": "Một số chiếc ghế được xếp chồng ở góc phòng.",
               "image": "https://drive.google.com/thumbnail?id=1evADNZN-yxDqnG5i8CSVYVn17cx5hT9T&sz=w1200",
               "vocab": [
-                "chair (n): ghế; stack (v): xếp chồng; corner (n): góc"
+                "chair (n): ghế",
+                "stack (v): xếp chồng",
+                "corner (n): góc"
               ],
               "grammarAnalysis": "S::Some chairs | V::are stacked | A::in the corner.",
               "grammarSegments": [
@@ -107143,7 +107272,9 @@
               "vietnamese": "Một số thiết bị chiếu sáng được lắp trên tường.",
               "image": "https://drive.google.com/thumbnail?id=1evADNZN-yxDqnG5i8CSVYVn17cx5hT9T&sz=w1200",
               "vocab": [
-                "light fixture (n): thiết bị chiếu sáng; mount (v): lắp đặt; wall (n): tường"
+                "light fixture (n): thiết bị chiếu sáng",
+                "mount (v): lắp đặt",
+                "wall (n): tường"
               ],
               "grammarAnalysis": "S::Some light fixtures | V::are mounted | A::on the walls.",
               "grammarSegments": [
@@ -107168,7 +107299,9 @@
               "vietnamese": "Một số chiếc bàn được phủ khăn trải bàn.",
               "image": "https://drive.google.com/thumbnail?id=1evADNZN-yxDqnG5i8CSVYVn17cx5hT9T&sz=w1200",
               "vocab": [
-                "table (n): bàn; cover (v): phủ; tablecloth (n): khăn trải bàn"
+                "table (n): bàn",
+                "cover (v): phủ",
+                "tablecloth (n): khăn trải bàn"
               ],
               "grammarAnalysis": "S::Some tables | V::are covered | A::with tablecloths.",
               "grammarSegments": [
@@ -107193,7 +107326,9 @@
               "vietnamese": "Một số đồ nội thất đang được trưng bày trong cửa sổ.",
               "image": "https://drive.google.com/thumbnail?id=1evADNZN-yxDqnG5i8CSVYVn17cx5hT9T&sz=w1200",
               "vocab": [
-                "furniture (n): đồ nội thất; on display: được trưng bày; window (n): cửa sổ"
+                "furniture (n): đồ nội thất",
+                "on display: được trưng bày",
+                "window (n): cửa sổ"
               ],
               "grammarAnalysis": "S::Some furniture | V::is | C::on display | A::in a window.",
               "grammarSegments": [
@@ -107229,7 +107364,8 @@
               "vietnamese": "Người phụ nữ đang treo một số tấm áp phích.",
               "image": "https://drive.google.com/thumbnail?id=1RRwn2hctfmBeuz70wwpiCSZ7WJ7PKs8k&sz=w1000",
               "vocab": [
-                "hang up (phr.v): treo lên; poster (n): áp phích"
+                "hang up (phr.v): treo lên",
+                "poster (n): áp phích"
               ],
               "grammarAnalysis": "S::The woman | AUX::is | V::hanging up | O::some posters.",
               "grammarSegments": [
@@ -107258,7 +107394,8 @@
               "vietnamese": "Người phụ nữ đang viết lên một tài liệu.",
               "image": "https://drive.google.com/thumbnail?id=1RRwn2hctfmBeuz70wwpiCSZ7WJ7PKs8k&sz=w1000",
               "vocab": [
-                "write (v): viết; document (n): tài liệu"
+                "write (v): viết",
+                "document (n): tài liệu"
               ],
               "grammarAnalysis": "S::The woman | AUX::is | V::writing | A::on a document.",
               "grammarSegments": [
@@ -107287,7 +107424,8 @@
               "vietnamese": "Một chiếc máy tính xách tay đang được cất đi.",
               "image": "https://drive.google.com/thumbnail?id=1RRwn2hctfmBeuz70wwpiCSZ7WJ7PKs8k&sz=w1000",
               "vocab": [
-                "laptop (n): máy tính xách tay; put away (phr.v): cất đi"
+                "laptop (n): máy tính xách tay",
+                "put away (phr.v): cất đi"
               ],
               "grammarAnalysis": "S::A laptop | AUX::is being | V::put away.",
               "grammarSegments": [
@@ -107312,7 +107450,9 @@
               "vietnamese": "Một chậu hoa đang được cất trên kệ.",
               "image": "https://drive.google.com/thumbnail?id=1RRwn2hctfmBeuz70wwpiCSZ7WJ7PKs8k&sz=w1000",
               "vocab": [
-                "flower pot (n): chậu hoa; store (v): cất giữ; shelf (n): kệ"
+                "flower pot (n): chậu hoa",
+                "store (v): cất giữ",
+                "shelf (n): kệ"
               ],
               "grammarAnalysis": "S::A flower pot | AUX::is being | V::stored | A::on a shelf.",
               "grammarSegments": [
@@ -107341,7 +107481,9 @@
               "vietnamese": "Mọi người đang xem một bài thuyết trình.",
               "image": "https://drive.google.com/thumbnail?id=174NgRxtKfPi-CuSKZT4Ff_lVTBhbSpMr&sz=w1000",
               "vocab": [
-                "people (n): mọi người; watch (v): xem; presentation (n): bài thuyết trình"
+                "people (n): mọi người",
+                "watch (v): xem",
+                "presentation (n): bài thuyết trình"
               ],
               "grammarAnalysis": "S::The people | AUX::are | V::watching | O::a presentation.",
               "grammarSegments": [
@@ -107370,7 +107512,9 @@
               "vietnamese": "Một số quyển sách đang được đặt lên xe đẩy.",
               "image": "https://drive.google.com/thumbnail?id=174NgRxtKfPi-CuSKZT4Ff_lVTBhbSpMr&sz=w1000",
               "vocab": [
-                "book (n): sách; place (v): đặt; cart (n): xe đẩy"
+                "book (n): sách",
+                "place (v): đặt",
+                "cart (n): xe đẩy"
               ],
               "grammarAnalysis": "S::Some books | AUX::are being | V::placed | A::on a cart.",
               "grammarSegments": [
@@ -107399,7 +107543,9 @@
               "vietnamese": "Mọi người đang quỳ trước một chiếc kệ.",
               "image": "https://drive.google.com/thumbnail?id=174NgRxtKfPi-CuSKZT4Ff_lVTBhbSpMr&sz=w1000",
               "vocab": [
-                "kneel (v): quỳ; in front of (prep): phía trước; shelf (n): kệ"
+                "kneel (v): quỳ",
+                "in front of (prep): phía trước",
+                "shelf (n): kệ"
               ],
               "grammarAnalysis": "S::The people | AUX::are | V::kneeling | A::in front of a shelf.",
               "grammarSegments": [
@@ -107428,7 +107574,8 @@
               "vietnamese": "Mọi người đang tham quan một thư viện.",
               "image": "https://drive.google.com/thumbnail?id=174NgRxtKfPi-CuSKZT4Ff_lVTBhbSpMr&sz=w1000",
               "vocab": [
-                "visit (v): thăm, tham quan; library (n): thư viện"
+                "visit (v): thăm, tham quan",
+                "library (n): thư viện"
               ],
               "grammarAnalysis": "S::The people | AUX::are | V::visiting | O::a library.",
               "grammarSegments": [
@@ -107457,7 +107604,8 @@
               "vietnamese": "Những người phụ nữ đang đứng đối diện nhau.",
               "image": "https://drive.google.com/thumbnail?id=1u5fQUkt7sc00xuvKJb_laKJiGJPa4ymy&sz=w1000",
               "vocab": [
-                "face (v): đối diện; each other (pron): lẫn nhau"
+                "face (v): đối diện",
+                "each other (pron): lẫn nhau"
               ],
               "grammarAnalysis": "S::The women | AUX::are | V::facing | O::each other.",
               "grammarSegments": [
@@ -107486,7 +107634,8 @@
               "vietnamese": "Những người phụ nữ đang đi bộ cùng nhau.",
               "image": "https://drive.google.com/thumbnail?id=1u5fQUkt7sc00xuvKJb_laKJiGJPa4ymy&sz=w1000",
               "vocab": [
-                "walk (v): đi bộ; together (adv): cùng nhau"
+                "walk (v): đi bộ",
+                "together (adv): cùng nhau"
               ],
               "grammarAnalysis": "S::The women | AUX::are | V::walking | A::together.",
               "grammarSegments": [
@@ -107515,7 +107664,10 @@
               "vietnamese": "Một trong những người phụ nữ đang lấy một món đồ ra khỏi ví xách của mình.",
               "image": "https://drive.google.com/thumbnail?id=1u5fQUkt7sc00xuvKJb_laKJiGJPa4ymy&sz=w1000",
               "vocab": [
-                "one of: một trong số; remove (v): lấy ra; item (n): món đồ; purse (n): ví xách"
+                "one of: một trong số",
+                "remove (v): lấy ra",
+                "item (n): món đồ",
+                "purse (n): ví xách"
               ],
               "grammarAnalysis": "S::One of the women | AUX::is | V::removing | O::an item | A::from her purse.",
               "grammarSegments": [
@@ -107548,7 +107700,8 @@
               "vietnamese": "Một trong những người phụ nữ đang uống cà phê từ một chiếc cốc.",
               "image": "https://drive.google.com/thumbnail?id=1u5fQUkt7sc00xuvKJb_laKJiGJPa4ymy&sz=w1000",
               "vocab": [
-                "drink (v): uống; coffee cup (n): cốc cà phê"
+                "drink (v): uống",
+                "coffee cup (n): cốc cà phê"
               ],
               "grammarAnalysis": "S::One of the women | AUX::is | V::drinking | A::from a coffee cup.",
               "grammarSegments": [
@@ -107577,7 +107730,9 @@
               "vietnamese": "Các bộ dụng cụ ăn uống đã được sắp xếp trên khăn ăn.",
               "image": "https://drive.google.com/thumbnail?id=1iZdlunYAar2Wz0B9FO4SPZAC0vBmtx9I&sz=w1200",
               "vocab": [
-                "utensil (n): dụng cụ ăn uống; arrange (v): sắp xếp; napkin (n): khăn ăn"
+                "utensil (n): dụng cụ ăn uống",
+                "arrange (v): sắp xếp",
+                "napkin (n): khăn ăn"
               ],
               "grammarAnalysis": "S::Sets of utensils | AUX::have been | V::arranged | A::on napkins.",
               "grammarSegments": [
@@ -107606,7 +107761,9 @@
               "vietnamese": "Các vật chứa đã được đặt trên ghế.",
               "image": "https://drive.google.com/thumbnail?id=1iZdlunYAar2Wz0B9FO4SPZAC0vBmtx9I&sz=w1200",
               "vocab": [
-                "container (n): vật chứa; place (v): đặt; chair (n): ghế"
+                "container (n): vật chứa",
+                "place (v): đặt",
+                "chair (n): ghế"
               ],
               "grammarAnalysis": "S::Containers | AUX::have been | V::placed | A::on chairs.",
               "grammarSegments": [
@@ -107635,7 +107792,8 @@
               "vietnamese": "Một chiếc khăn trải bàn đang được lấy ra.",
               "image": "https://drive.google.com/thumbnail?id=1iZdlunYAar2Wz0B9FO4SPZAC0vBmtx9I&sz=w1200",
               "vocab": [
-                "tablecloth (n): khăn trải bàn; remove (v): lấy ra/gỡ bỏ"
+                "tablecloth (n): khăn trải bàn",
+                "remove (v): lấy ra/gỡ bỏ"
               ],
               "grammarAnalysis": "S::A tablecloth | AUX::is being | V::removed.",
               "grammarSegments": [
@@ -107660,7 +107818,9 @@
               "vietnamese": "Có một chồng sách bên cạnh một số chiếc đĩa.",
               "image": "https://drive.google.com/thumbnail?id=1iZdlunYAar2Wz0B9FO4SPZAC0vBmtx9I&sz=w1200",
               "vocab": [
-                "stack (n): chồng; next to (prep): bên cạnh; plate (n): đĩa"
+                "stack (n): chồng",
+                "next to (prep): bên cạnh",
+                "plate (n): đĩa"
               ],
               "grammarAnalysis": "S::There | V::is | C::a stack of books | A::next to some plates.",
               "grammarSegments": [
@@ -107685,7 +107845,8 @@
               "vietnamese": "Một số chiếc ghế đã được sắp xếp trên ban công.",
               "image": "https://drive.google.com/thumbnail?id=1avVr2CHLrPsrqv6nBJ2aZZ9utHExwirs&sz=w1200",
               "vocab": [
-                "arrange (v): sắp xếp; balcony (n): ban công"
+                "arrange (v): sắp xếp",
+                "balcony (n): ban công"
               ],
               "grammarAnalysis": "S::Some chairs | AUX::have been | V::arranged | A::on a balcony.",
               "grammarSegments": [
@@ -107714,7 +107875,9 @@
               "vietnamese": "Một chiếc đồng hồ đã được dựng tựa trên kệ.",
               "image": "https://drive.google.com/thumbnail?id=1avVr2CHLrPsrqv6nBJ2aZZ9utHExwirs&sz=w1200",
               "vocab": [
-                "clock (n): đồng hồ; prop up (phr.v): dựng tựa; shelf (n): kệ"
+                "clock (n): đồng hồ",
+                "prop up (phr.v): dựng tựa",
+                "shelf (n): kệ"
               ],
               "grammarAnalysis": "S::A clock | AUX::has been | V::propped up | A::on a shelf.",
               "grammarSegments": [
@@ -107743,7 +107906,9 @@
               "vietnamese": "Một số tấm lót bàn ăn được trải trên ghế băng.",
               "image": "https://drive.google.com/thumbnail?id=1avVr2CHLrPsrqv6nBJ2aZZ9utHExwirs&sz=w1200",
               "vocab": [
-                "placemat (n): tấm lót bàn ăn; lay out (phr.v): trải/bày ra; bench (n): ghế băng"
+                "placemat (n): tấm lót bàn ăn",
+                "lay out (phr.v): trải/bày ra",
+                "bench (n): ghế băng"
               ],
               "grammarAnalysis": "S::Some placemats | V::are laid out | A::on a bench.",
               "grammarSegments": [
@@ -107768,7 +107933,9 @@
               "vietnamese": "Một thiết bị chiếu sáng đang được treo phía trên khu vực ăn uống.",
               "image": "https://drive.google.com/thumbnail?id=1avVr2CHLrPsrqv6nBJ2aZZ9utHExwirs&sz=w1200",
               "vocab": [
-                "light fixture (n): thiết bị chiếu sáng; hang (v): treo; dining area (n): khu vực ăn uống"
+                "light fixture (n): thiết bị chiếu sáng",
+                "hang (v): treo",
+                "dining area (n): khu vực ăn uống"
               ],
               "grammarAnalysis": "S::A light fixture | AUX::is | V::hanging | A::above a dining area.",
               "grammarSegments": [
@@ -107804,7 +107971,9 @@
               "vietnamese": "Một trong những người đàn ông đang lấy hết đồ bên trong một chiếc túi nhựa.",
               "image": "https://drive.google.com/thumbnail?id=1KqlzZpX-nQvYZscq-Zevd2aBZj5wat6s&sz=w1000",
               "vocab": [
-                "one of: một trong số; empty out (phr.v): lấy hết ra; plastic bag (n): túi nhựa"
+                "one of: một trong số",
+                "empty out (phr.v): lấy hết ra",
+                "plastic bag (n): túi nhựa"
               ],
               "grammarAnalysis": "S::One of the men | AUX::is | V::emptying out | O::a plastic bag.",
               "grammarSegments": [
@@ -107833,7 +108002,8 @@
               "vietnamese": "Họ đang xếp hàng tại quầy thanh toán.",
               "image": "https://drive.google.com/thumbnail?id=1KqlzZpX-nQvYZscq-Zevd2aBZj5wat6s&sz=w1000",
               "vocab": [
-                "wait in line (phr.v): xếp hàng chờ; checkout counter (n): quầy thanh toán"
+                "wait in line (phr.v): xếp hàng chờ",
+                "checkout counter (n): quầy thanh toán"
               ],
               "grammarAnalysis": "S::They | AUX::are | V::waiting | A::in line | A::at a checkout counter.",
               "grammarSegments": [
@@ -107862,7 +108032,8 @@
               "vietnamese": "Một trong những người đàn ông đang chỉ vào một số bông hoa.",
               "image": "https://drive.google.com/thumbnail?id=1KqlzZpX-nQvYZscq-Zevd2aBZj5wat6s&sz=w1000",
               "vocab": [
-                "point at (phr.v): chỉ vào; flower (n): hoa"
+                "point at (phr.v): chỉ vào",
+                "flower (n): hoa"
               ],
               "grammarAnalysis": "S::One of the men | AUX::is | V::pointing | A::at some flowers.",
               "grammarSegments": [
@@ -107891,7 +108062,9 @@
               "vietnamese": "Họ đang lựa chọn một số loại trái cây và rau củ.",
               "image": "https://drive.google.com/thumbnail?id=1KqlzZpX-nQvYZscq-Zevd2aBZj5wat6s&sz=w1000",
               "vocab": [
-                "select (v): lựa chọn; fruit (n): trái cây; vegetable (n): rau củ"
+                "select (v): lựa chọn",
+                "fruit (n): trái cây",
+                "vegetable (n): rau củ"
               ],
               "grammarAnalysis": "S::They | AUX::are | V::selecting | O::some fruits and vegetables.",
               "grammarSegments": [
@@ -107916,7 +108089,9 @@
               "vietnamese": "Một số cây đã được sắp xếp thành một hàng.",
               "image": "https://drive.google.com/thumbnail?id=10oq1u_UPNygbzFLay9qPrtOHi-baPhdy&sz=w1000",
               "vocab": [
-                "plant (n): cây; arrange (v): sắp xếp; in a row: thành một hàng"
+                "plant (n): cây",
+                "arrange (v): sắp xếp",
+                "in a row: thành một hàng"
               ],
               "grammarAnalysis": "S::Some plants | AUX::have been | V::arranged | A::in a row.",
               "grammarSegments": [
@@ -107945,7 +108120,8 @@
               "vietnamese": "Người phụ nữ đang tựa vào bệ cửa sổ.",
               "image": "https://drive.google.com/thumbnail?id=10oq1u_UPNygbzFLay9qPrtOHi-baPhdy&sz=w1000",
               "vocab": [
-                "lean against (phr.v): tựa vào; windowsill (n): bệ cửa sổ"
+                "lean against (phr.v): tựa vào",
+                "windowsill (n): bệ cửa sổ"
               ],
               "grammarAnalysis": "S::The woman | AUX::is | V::leaning | A::against a windowsill.",
               "grammarSegments": [
@@ -107974,7 +108150,9 @@
               "vietnamese": "Một số tủ đã được mở tại khu vực làm việc.",
               "image": "https://drive.google.com/thumbnail?id=10oq1u_UPNygbzFLay9qPrtOHi-baPhdy&sz=w1000",
               "vocab": [
-                "cabinet (n): tủ; open (v): mở; workstation (n): khu vực làm việc"
+                "cabinet (n): tủ",
+                "open (v): mở",
+                "workstation (n): khu vực làm việc"
               ],
               "grammarAnalysis": "S::Some cabinets | AUX::have been | V::opened | A::at a workstation.",
               "grammarSegments": [
@@ -108003,7 +108181,8 @@
               "vietnamese": "Người phụ nữ đang đọc nội dung trên một bảng quảng cáo lớn.",
               "image": "https://drive.google.com/thumbnail?id=10oq1u_UPNygbzFLay9qPrtOHi-baPhdy&sz=w1000",
               "vocab": [
-                "read (v): đọc; billboard (n): bảng quảng cáo lớn"
+                "read (v): đọc",
+                "billboard (n): bảng quảng cáo lớn"
               ],
               "grammarAnalysis": "S::The woman | AUX::is | V::reading | O::a billboard.",
               "grammarSegments": [
@@ -108032,7 +108211,9 @@
               "vietnamese": "Một trong những người phụ nữ đang nhấc một chiếc va-li lên.",
               "image": "https://drive.google.com/thumbnail?id=1m-jGLQ4G_j9xUCUZSZHgs7rgxINXxZjQ&sz=w1000",
               "vocab": [
-                "one of: một trong số; pick up (phr.v): nhấc lên; suitcase (n): va-li"
+                "one of: một trong số",
+                "pick up (phr.v): nhấc lên",
+                "suitcase (n): va-li"
               ],
               "grammarAnalysis": "S::One of the women | AUX::is | V::picking up | O::a suitcase.",
               "grammarSegments": [
@@ -108061,7 +108242,9 @@
               "vietnamese": "Một trong những người phụ nữ đang kẹp một cuốn sổ dưới cánh tay.",
               "image": "https://drive.google.com/thumbnail?id=1m-jGLQ4G_j9xUCUZSZHgs7rgxINXxZjQ&sz=w1000",
               "vocab": [
-                "hold (v): cầm, giữ; notebook (n): sổ tay; under one's arm: dưới cánh tay"
+                "hold (v): cầm, giữ",
+                "notebook (n): sổ tay",
+                "under one's arm: dưới cánh tay"
               ],
               "grammarAnalysis": "S::One of the women | AUX::is | V::holding | O::a notebook | A::under her arm.",
               "grammarSegments": [
@@ -108094,7 +108277,8 @@
               "vietnamese": "Một trong những người phụ nữ đang đứng ở lối cửa ra vào.",
               "image": "https://drive.google.com/thumbnail?id=1m-jGLQ4G_j9xUCUZSZHgs7rgxINXxZjQ&sz=w1000",
               "vocab": [
-                "stand (v): đứng; doorway (n): lối cửa ra vào"
+                "stand (v): đứng",
+                "doorway (n): lối cửa ra vào"
               ],
               "grammarAnalysis": "S::One of the women | AUX::is | V::standing | A::in the doorway.",
               "grammarSegments": [
@@ -108123,7 +108307,9 @@
               "vietnamese": "Một trong những người phụ nữ đang dán một tấm biển lên tường.",
               "image": "https://drive.google.com/thumbnail?id=1m-jGLQ4G_j9xUCUZSZHgs7rgxINXxZjQ&sz=w1000",
               "vocab": [
-                "post (v): dán, treo; sign (n): biển thông báo; wall (n): tường"
+                "post (v): dán, treo",
+                "sign (n): biển thông báo",
+                "wall (n): tường"
               ],
               "grammarAnalysis": "S::One of the women | AUX::is | V::posting | O::a sign | A::on the wall.",
               "grammarSegments": [
@@ -108156,7 +108342,9 @@
               "vietnamese": "Một phát thanh viên đang đặt micro xuống.",
               "image": "https://drive.google.com/thumbnail?id=1oQLG9wpH-66PQf9cOffgG1uDG-K946xD&sz=w1200",
               "vocab": [
-                "announcer (n): phát thanh viên; set down (phr.v): đặt xuống; microphone (n): micro"
+                "announcer (n): phát thanh viên",
+                "set down (phr.v): đặt xuống",
+                "microphone (n): micro"
               ],
               "grammarAnalysis": "S::An announcer | AUX::is | V::setting down | O::a microphone.",
               "grammarSegments": [
@@ -108185,7 +108373,9 @@
               "vietnamese": "Một số công nhân đang xây dựng một bục.",
               "image": "https://drive.google.com/thumbnail?id=1oQLG9wpH-66PQf9cOffgG1uDG-K946xD&sz=w1200",
               "vocab": [
-                "worker (n): công nhân; construct (v): xây dựng; platform (n): bục/sàn"
+                "worker (n): công nhân",
+                "construct (v): xây dựng",
+                "platform (n): bục/sàn"
               ],
               "grammarAnalysis": "S::Some workers | AUX::are | V::constructing | O::a platform.",
               "grammarSegments": [
@@ -108214,7 +108404,8 @@
               "vietnamese": "Có một số nghệ sĩ biểu diễn trên sân khấu.",
               "image": "https://drive.google.com/thumbnail?id=1oQLG9wpH-66PQf9cOffgG1uDG-K946xD&sz=w1200",
               "vocab": [
-                "performer (n): nghệ sĩ biểu diễn; stage (n): sân khấu"
+                "performer (n): nghệ sĩ biểu diễn",
+                "stage (n): sân khấu"
               ],
               "grammarAnalysis": "S::There | V::are | C::some performers | A::on a stage.",
               "grammarSegments": [
@@ -108243,7 +108434,9 @@
               "vietnamese": "Một số nhạc công đang lấy thiết bị của họ ra khỏi hộp.",
               "image": "https://drive.google.com/thumbnail?id=1oQLG9wpH-66PQf9cOffgG1uDG-K946xD&sz=w1200",
               "vocab": [
-                "musician (n): nhạc công; unpack (v): lấy đồ ra khỏi bao bì; equipment (n): thiết bị"
+                "musician (n): nhạc công",
+                "unpack (v): lấy đồ ra khỏi bao bì",
+                "equipment (n): thiết bị"
               ],
               "grammarAnalysis": "S::Some musicians | AUX::are | V::unpacking | O::their equipment.",
               "grammarSegments": [
@@ -108272,7 +108465,9 @@
               "vietnamese": "Một số hành khách đang chờ trên lối đi.",
               "image": "https://drive.google.com/thumbnail?id=1lxdwIX8WtadVDjeH3JS6O5TKN8x1nwg-&sz=w1200",
               "vocab": [
-                "passenger (n): hành khách; wait (v): chờ; walkway (n): lối đi"
+                "passenger (n): hành khách",
+                "wait (v): chờ",
+                "walkway (n): lối đi"
               ],
               "grammarAnalysis": "S::Some passengers | AUX::are | V::waiting | A::on the walkway.",
               "grammarSegments": [
@@ -108301,7 +108496,9 @@
               "vietnamese": "Một số chiếc xe đạp được gắn trên xe buýt.",
               "image": "https://drive.google.com/thumbnail?id=1lxdwIX8WtadVDjeH3JS6O5TKN8x1nwg-&sz=w1200",
               "vocab": [
-                "bicycle (n): xe đạp; mount (v): gắn/lắp; bus (n): xe buýt"
+                "bicycle (n): xe đạp",
+                "mount (v): gắn/lắp",
+                "bus (n): xe buýt"
               ],
               "grammarAnalysis": "S::Some bicycles | V::are mounted | A::on a bus.",
               "grammarSegments": [
@@ -108326,7 +108523,9 @@
               "vietnamese": "Một chiếc xe buýt đang được lái dọc theo con đường.",
               "image": "https://drive.google.com/thumbnail?id=1lxdwIX8WtadVDjeH3JS6O5TKN8x1nwg-&sz=w1200",
               "vocab": [
-                "bus (n): xe buýt; drive (v): lái; road (n): con đường"
+                "bus (n): xe buýt",
+                "drive (v): lái",
+                "road (n): con đường"
               ],
               "grammarAnalysis": "S::A bus | AUX::is being | V::driven | A::down a road.",
               "grammarSegments": [
@@ -108355,7 +108554,8 @@
               "vietnamese": "Cửa nhà để xe đã được mở.",
               "image": "https://drive.google.com/thumbnail?id=1lxdwIX8WtadVDjeH3JS6O5TKN8x1nwg-&sz=w1200",
               "vocab": [
-                "garage door (n): cửa nhà để xe; open (v): mở"
+                "garage door (n): cửa nhà để xe",
+                "open (v): mở"
               ],
               "grammarAnalysis": "S::A garage door | AUX::has been | V::opened.",
               "grammarSegments": [
@@ -108387,7 +108587,8 @@
               "vietnamese": "Cô ấy đang nhìn ra ngoài cửa sổ.",
               "image": "https://drive.google.com/thumbnail?id=1IElCfwiNEIaQ0VEf5yipaA9Ns19zrBs1&sz=w1000",
               "vocab": [
-                "look out (phr.v): nhìn ra ngoài; window (n): cửa sổ"
+                "look out (phr.v): nhìn ra ngoài",
+                "window (n): cửa sổ"
               ],
               "grammarAnalysis": "S::She | AUX::is | V::looking | A::out a window.",
               "grammarSegments": [
@@ -108412,7 +108613,9 @@
               "vietnamese": "Cô ấy đang lấy một món đồ ra khỏi tủ lạnh.",
               "image": "https://drive.google.com/thumbnail?id=1IElCfwiNEIaQ0VEf5yipaA9Ns19zrBs1&sz=w1000",
               "vocab": [
-                "take out (phr.v): lấy ra; item (n): món đồ; refrigerator (n): tủ lạnh"
+                "take out (phr.v): lấy ra",
+                "item (n): món đồ",
+                "refrigerator (n): tủ lạnh"
               ],
               "grammarAnalysis": "S::She | AUX::is | V::taking out | O::an item | A::of a refrigerator.",
               "grammarSegments": [
@@ -108441,7 +108644,9 @@
               "vietnamese": "Cô ấy đang nắm lấy một nắm cà rốt.",
               "image": "https://drive.google.com/thumbnail?id=1IElCfwiNEIaQ0VEf5yipaA9Ns19zrBs1&sz=w1000",
               "vocab": [
-                "grab (v): chộp, nắm lấy; handful (n): một nắm; carrot (n): cà rốt"
+                "grab (v): chộp, nắm lấy",
+                "handful (n): một nắm",
+                "carrot (n): cà rốt"
               ],
               "grammarAnalysis": "S::She | AUX::is | V::grabbing | O::a handful of carrots.",
               "grammarSegments": [
@@ -108466,7 +108671,9 @@
               "vietnamese": "Cô ấy đang cho một số món đồ vào túi.",
               "image": "https://drive.google.com/thumbnail?id=1IElCfwiNEIaQ0VEf5yipaA9Ns19zrBs1&sz=w1000",
               "vocab": [
-                "put (v): đặt, cho vào; item (n): món đồ; bag (n): túi"
+                "put (v): đặt, cho vào",
+                "item (n): món đồ",
+                "bag (n): túi"
               ],
               "grammarAnalysis": "S::She | AUX::is | V::putting | O::some items | A::in a bag.",
               "grammarSegments": [
@@ -108495,7 +108702,9 @@
               "vietnamese": "Một trong những người phụ nữ đang buộc dây giày.",
               "image": "https://drive.google.com/thumbnail?id=1oGIFzAUUAJ95M4rUxrUinrRW3FW7mU5A&sz=w1000",
               "vocab": [
-                "one of: một trong số; tie (v): buộc; shoe (n): giày"
+                "one of: một trong số",
+                "tie (v): buộc",
+                "shoe (n): giày"
               ],
               "grammarAnalysis": "S::One of the women | AUX::is | V::tying | O::her shoe.",
               "grammarSegments": [
@@ -108524,7 +108733,8 @@
               "vietnamese": "Một trong những người phụ nữ đang đội mũ.",
               "image": "https://drive.google.com/thumbnail?id=1oGIFzAUUAJ95M4rUxrUinrRW3FW7mU5A&sz=w1000",
               "vocab": [
-                "wear (v): mặc, đội; hat (n): mũ"
+                "wear (v): mặc, đội",
+                "hat (n): mũ"
               ],
               "grammarAnalysis": "S::One of the women | AUX::is | V::wearing | O::a hat.",
               "grammarSegments": [
@@ -108553,7 +108763,9 @@
               "vietnamese": "Một trong những người phụ nữ đang đứng gần ghế băng trong công viên.",
               "image": "https://drive.google.com/thumbnail?id=1oGIFzAUUAJ95M4rUxrUinrRW3FW7mU5A&sz=w1000",
               "vocab": [
-                "stand (v): đứng; near (prep): gần; park bench (n): ghế băng công viên"
+                "stand (v): đứng",
+                "near (prep): gần",
+                "park bench (n): ghế băng công viên"
               ],
               "grammarAnalysis": "S::One of the women | AUX::is | V::standing | A::near a park bench.",
               "grammarSegments": [
@@ -108582,7 +108794,9 @@
               "vietnamese": "Một trong những người phụ nữ đang mang va-li lên một số bậc cầu thang.",
               "image": "https://drive.google.com/thumbnail?id=1oGIFzAUUAJ95M4rUxrUinrRW3FW7mU5A&sz=w1000",
               "vocab": [
-                "carry (v): mang, xách; suitcase (n): va-li; stair (n): bậc cầu thang"
+                "carry (v): mang, xách",
+                "suitcase (n): va-li",
+                "stair (n): bậc cầu thang"
               ],
               "grammarAnalysis": "S::One of the women | AUX::is | V::carrying | O::a suitcase | A::up some stairs.",
               "grammarSegments": [
@@ -108615,7 +108829,8 @@
               "vietnamese": "Người đàn ông đang chỉnh giờ cho một chiếc đồng hồ.",
               "image": "https://drive.google.com/thumbnail?id=1gKaJOodv9RzRsfCZjuwrqA_u8Av8sJ0a&sz=w1000",
               "vocab": [
-                "set (v): cài đặt, chỉnh; clock (n): đồng hồ"
+                "set (v): cài đặt, chỉnh",
+                "clock (n): đồng hồ"
               ],
               "grammarAnalysis": "S::The man | AUX::is | V::setting | O::a clock.",
               "grammarSegments": [
@@ -108644,7 +108859,8 @@
               "vietnamese": "Người đàn ông đang với tay lấy một chiếc hộp.",
               "image": "https://drive.google.com/thumbnail?id=1gKaJOodv9RzRsfCZjuwrqA_u8Av8sJ0a&sz=w1000",
               "vocab": [
-                "reach for (phr.v): với lấy; box (n): hộp"
+                "reach for (phr.v): với lấy",
+                "box (n): hộp"
               ],
               "grammarAnalysis": "S::The man | AUX::is | V::reaching | A::for a box.",
               "grammarSegments": [
@@ -108673,7 +108889,8 @@
               "vietnamese": "Người đàn ông đang đăng một số thông tin.",
               "image": "https://drive.google.com/thumbnail?id=1gKaJOodv9RzRsfCZjuwrqA_u8Av8sJ0a&sz=w1000",
               "vocab": [
-                "post (v): đăng, niêm yết; information (n): thông tin"
+                "post (v): đăng, niêm yết",
+                "information (n): thông tin"
               ],
               "grammarAnalysis": "S::The man | AUX::is | V::posting | O::some information.",
               "grammarSegments": [
@@ -108702,7 +108919,8 @@
               "vietnamese": "Người phụ nữ đang đưa một ít thức ăn cho người đàn ông.",
               "image": "https://drive.google.com/thumbnail?id=1gKaJOodv9RzRsfCZjuwrqA_u8Av8sJ0a&sz=w1000",
               "vocab": [
-                "hand (v): đưa, trao; food (n): thức ăn"
+                "hand (v): đưa, trao",
+                "food (n): thức ăn"
               ],
               "grammarAnalysis": "S::The woman | AUX::is | V::handing | O::some food | A::to the man.",
               "grammarSegments": [
@@ -108735,7 +108953,9 @@
               "vietnamese": "Một ngôi nhà nhìn ra cầu tàu câu cá.",
               "image": "https://drive.google.com/thumbnail?id=1TYKCJ1YDFFWaLHU0Z1bVnxoq1v_88hfl&sz=w1200",
               "vocab": [
-                "house (n): ngôi nhà; overlook (v): nhìn ra; fishing pier (n): cầu tàu câu cá"
+                "house (n): ngôi nhà",
+                "overlook (v): nhìn ra",
+                "fishing pier (n): cầu tàu câu cá"
               ],
               "grammarAnalysis": "S::A house | V::overlooks | O::a fishing pier.",
               "grammarSegments": [
@@ -108760,7 +108980,9 @@
               "vietnamese": "Những con vịt đang bơi trong hồ.",
               "image": "https://drive.google.com/thumbnail?id=1TYKCJ1YDFFWaLHU0Z1bVnxoq1v_88hfl&sz=w1200",
               "vocab": [
-                "duck (n): vịt; swim (v): bơi; lake (n): hồ"
+                "duck (n): vịt",
+                "swim (v): bơi",
+                "lake (n): hồ"
               ],
               "grammarAnalysis": "S::Ducks | AUX::are | V::swimming | A::in a lake.",
               "grammarSegments": [
@@ -108789,7 +109011,9 @@
               "vietnamese": "Một cây cầu bắc qua một con sông.",
               "image": "https://drive.google.com/thumbnail?id=1TYKCJ1YDFFWaLHU0Z1bVnxoq1v_88hfl&sz=w1200",
               "vocab": [
-                "bridge (n): cây cầu; cross over (phr.v): bắc qua; river (n): sông"
+                "bridge (n): cây cầu",
+                "cross over (phr.v): bắc qua",
+                "river (n): sông"
               ],
               "grammarAnalysis": "S::A bridge | V::crosses | A::over a river.",
               "grammarSegments": [
@@ -108814,7 +109038,9 @@
               "vietnamese": "Một số cây nằm dọc theo bờ ao.",
               "image": "https://drive.google.com/thumbnail?id=1TYKCJ1YDFFWaLHU0Z1bVnxoq1v_88hfl&sz=w1200",
               "vocab": [
-                "tree (n): cây; border (v): giáp/dọc theo; pond (n): ao"
+                "tree (n): cây",
+                "border (v): giáp/dọc theo",
+                "pond (n): ao"
               ],
               "grammarAnalysis": "S::Some trees | V::border | O::a pond.",
               "grammarSegments": [
@@ -108839,7 +109065,9 @@
               "vietnamese": "Một số chiếc cốc đã được xếp thành hàng trên các kệ.",
               "image": "https://drive.google.com/thumbnail?id=142ySMs2zbyxUFN6sXcPTNnivLREVkm1P&sz=w1200",
               "vocab": [
-                "cup (n): cốc; line up (phr.v): xếp thành hàng; shelf (n): kệ"
+                "cup (n): cốc",
+                "line up (phr.v): xếp thành hàng",
+                "shelf (n): kệ"
               ],
               "grammarAnalysis": "S::Some cups | AUX::have been | V::lined up | A::on shelves.",
               "grammarSegments": [
@@ -108868,7 +109096,8 @@
               "vietnamese": "Một giỏ trái cây đã được lấy hết đồ bên trong.",
               "image": "https://drive.google.com/thumbnail?id=142ySMs2zbyxUFN6sXcPTNnivLREVkm1P&sz=w1200",
               "vocab": [
-                "fruit basket (n): giỏ trái cây; empty (v): làm trống"
+                "fruit basket (n): giỏ trái cây",
+                "empty (v): làm trống"
               ],
               "grammarAnalysis": "S::A fruit basket | AUX::has been | V::emptied.",
               "grammarSegments": [
@@ -108893,7 +109122,9 @@
               "vietnamese": "Một số chiếc nồi đang được đổ đầy nước.",
               "image": "https://drive.google.com/thumbnail?id=142ySMs2zbyxUFN6sXcPTNnivLREVkm1P&sz=w1200",
               "vocab": [
-                "pot (n): nồi/chậu; fill (v): làm đầy; water (n): nước"
+                "pot (n): nồi/chậu",
+                "fill (v): làm đầy",
+                "water (n): nước"
               ],
               "grammarAnalysis": "S::Some pots | AUX::are being | V::filled | A::with water.",
               "grammarSegments": [
@@ -108922,7 +109153,9 @@
               "vietnamese": "Một ít cà phê đã bị đổ trên quầy.",
               "image": "https://drive.google.com/thumbnail?id=142ySMs2zbyxUFN6sXcPTNnivLREVkm1P&sz=w1200",
               "vocab": [
-                "coffee (n): cà phê; spill (v): làm đổ; counter (n): quầy"
+                "coffee (n): cà phê",
+                "spill (v): làm đổ",
+                "counter (n): quầy"
               ],
               "grammarAnalysis": "S::Some coffee | AUX::has been | V::spilled | A::on the counter.",
               "grammarSegments": [
@@ -108958,7 +109191,9 @@
               "vietnamese": "Một số chiếc gối đã được đặt trên giường.",
               "image": "https://drive.google.com/thumbnail?id=10wuN_RTqBtfTZ5tQfhSWsOyWCiP6ybFW&sz=w1200",
               "vocab": [
-                "pillow (n): gối; place (v): đặt; bed (n): giường"
+                "pillow (n): gối",
+                "place (v): đặt",
+                "bed (n): giường"
               ],
               "grammarAnalysis": "S::Some pillows | AUX::have been | V::placed | A::on a bed.",
               "grammarSegments": [
@@ -108987,7 +109222,9 @@
               "vietnamese": "Một số chiếc đèn đang được treo từ trần nhà.",
               "image": "https://drive.google.com/thumbnail?id=10wuN_RTqBtfTZ5tQfhSWsOyWCiP6ybFW&sz=w1200",
               "vocab": [
-                "lamp (n): đèn; hang (v): treo; ceiling (n): trần nhà"
+                "lamp (n): đèn",
+                "hang (v): treo",
+                "ceiling (n): trần nhà"
               ],
               "grammarAnalysis": "S::Some lamps | AUX::are | V::hanging | A::from the ceiling.",
               "grammarSegments": [
@@ -109016,7 +109253,9 @@
               "vietnamese": "Một số bộ đồ giường được chất thành đống trên sàn.",
               "image": "https://drive.google.com/thumbnail?id=10wuN_RTqBtfTZ5tQfhSWsOyWCiP6ybFW&sz=w1200",
               "vocab": [
-                "bed linen (n): đồ vải giường; pile (v): chất thành đống; floor (n): sàn"
+                "bed linen (n): đồ vải giường",
+                "pile (v): chất thành đống",
+                "floor (n): sàn"
               ],
               "grammarAnalysis": "S::Some bed linens | V::are piled | A::on the floor.",
               "grammarSegments": [
@@ -109041,7 +109280,9 @@
               "vietnamese": "Một số chiếc ghế ở cạnh bàn đầu giường.",
               "image": "https://drive.google.com/thumbnail?id=10wuN_RTqBtfTZ5tQfhSWsOyWCiP6ybFW&sz=w1200",
               "vocab": [
-                "chair (n): ghế; next to (prep): bên cạnh; nightstand (n): bàn đầu giường"
+                "chair (n): ghế",
+                "next to (prep): bên cạnh",
+                "nightstand (n): bàn đầu giường"
               ],
               "grammarAnalysis": "S::Some chairs | V::are | C::next to a nightstand.",
               "grammarSegments": [
@@ -109066,7 +109307,9 @@
               "vietnamese": "Một số chiếc lá đã được quét gom thành đống.",
               "image": "https://drive.google.com/thumbnail?id=1smoNo47Nrqn-960zUBZTm_w15SrJ1Uyf&sz=w1200",
               "vocab": [
-                "leaf (n): lá cây; sweep (v): quét; pile (n): đống"
+                "leaf (n): lá cây",
+                "sweep (v): quét",
+                "pile (n): đống"
               ],
               "grammarAnalysis": "S::Some leaves | AUX::have been | V::swept | A::into a pile.",
               "grammarSegments": [
@@ -109095,7 +109338,9 @@
               "vietnamese": "Một số đồ nội thất đã được xếp chồng gần hàng rào.",
               "image": "https://drive.google.com/thumbnail?id=1smoNo47Nrqn-960zUBZTm_w15SrJ1Uyf&sz=w1200",
               "vocab": [
-                "furniture (n): đồ nội thất; stack (v): xếp chồng; fence (n): hàng rào"
+                "furniture (n): đồ nội thất",
+                "stack (v): xếp chồng",
+                "fence (n): hàng rào"
               ],
               "grammarAnalysis": "S::Some furniture | AUX::has been | V::stacked | A::near a fence.",
               "grammarSegments": [
@@ -109124,7 +109369,9 @@
               "vietnamese": "Một chiếc ô đã rơi xuống mặt đất.",
               "image": "https://drive.google.com/thumbnail?id=1smoNo47Nrqn-960zUBZTm_w15SrJ1Uyf&sz=w1200",
               "vocab": [
-                "umbrella (n): ô; fall (v): rơi; ground (n): mặt đất"
+                "umbrella (n): ô",
+                "fall (v): rơi",
+                "ground (n): mặt đất"
               ],
               "grammarAnalysis": "S::An umbrella | AUX::has | V::fallen | A::on the ground.",
               "grammarSegments": [
@@ -109153,7 +109400,9 @@
               "vietnamese": "Một chiếc xe đạp đã được khóa bằng xích vào cột.",
               "image": "https://drive.google.com/thumbnail?id=1smoNo47Nrqn-960zUBZTm_w15SrJ1Uyf&sz=w1200",
               "vocab": [
-                "bicycle (n): xe đạp; chain (v): khóa bằng xích; pole (n): cột"
+                "bicycle (n): xe đạp",
+                "chain (v): khóa bằng xích",
+                "pole (n): cột"
               ],
               "grammarAnalysis": "S::A bicycle | AUX::has been | V::chained | A::to a pole.",
               "grammarSegments": [
@@ -109182,7 +109431,9 @@
               "vietnamese": "Một chiếc ô tô đã được đỗ bên cạnh tòa nhà.",
               "image": "https://drive.google.com/thumbnail?id=1ga6Rih5xHfdVY8e8a9UaarFXKyXt7RFt&sz=w1200",
               "vocab": [
-                "park (v): đỗ xe; beside (prep): bên cạnh; building (n): tòa nhà"
+                "park (v): đỗ xe",
+                "beside (prep): bên cạnh",
+                "building (n): tòa nhà"
               ],
               "grammarAnalysis": "S::A car | AUX::has been | V::parked | A::beside the building.",
               "grammarSegments": [
@@ -109211,7 +109462,8 @@
               "vietnamese": "Một cánh cửa đã được chèn để giữ mở.",
               "image": "https://drive.google.com/thumbnail?id=1ga6Rih5xHfdVY8e8a9UaarFXKyXt7RFt&sz=w1200",
               "vocab": [
-                "prop (v): chèn/giữ cố định; prop open: chèn cho mở"
+                "prop (v): chèn/giữ cố định",
+                "prop open: chèn cho mở"
               ],
               "grammarAnalysis": "S::A door | AUX::has been | V::propped | C::open.",
               "grammarSegments": [
@@ -109240,7 +109492,8 @@
               "vietnamese": "Có một biển chỉ dẫn trên hàng rào.",
               "image": "https://drive.google.com/thumbnail?id=1ga6Rih5xHfdVY8e8a9UaarFXKyXt7RFt&sz=w1200",
               "vocab": [
-                "signpost (n): biển chỉ dẫn; fence (n): hàng rào"
+                "signpost (n): biển chỉ dẫn",
+                "fence (n): hàng rào"
               ],
               "grammarAnalysis": "S::There | V::is | C::a signpost | A::on the fence.",
               "grammarSegments": [
@@ -109265,7 +109518,9 @@
               "vietnamese": "Một số cây đã được sắp xếp trên đường.",
               "image": "https://drive.google.com/thumbnail?id=1ga6Rih5xHfdVY8e8a9UaarFXKyXt7RFt&sz=w1200",
               "vocab": [
-                "plant (n): cây; arrange (v): sắp xếp; road (n): đường"
+                "plant (n): cây",
+                "arrange (v): sắp xếp",
+                "road (n): đường"
               ],
               "grammarAnalysis": "S::Some plants | AUX::have been | V::arranged | A::on the road.",
               "grammarSegments": [
@@ -109294,7 +109549,9 @@
               "vietnamese": "Một phương tiện đang bị tuyết bao phủ.",
               "image": "https://drive.google.com/thumbnail?id=1Jr12MwOcC3fuoEVxnsDYhx_xdo1pPEdb&sz=w1200",
               "vocab": [
-                "vehicle (n): phương tiện; be covered in: được bao phủ bởi; snow (n): tuyết"
+                "vehicle (n): phương tiện",
+                "be covered in: được bao phủ bởi",
+                "snow (n): tuyết"
               ],
               "grammarAnalysis": "S::A vehicle | V::is covered | A::in snow.",
               "grammarSegments": [
@@ -109319,7 +109576,9 @@
               "vietnamese": "Một số thiết bị đang tựa vào chiếc xe tải.",
               "image": "https://drive.google.com/thumbnail?id=1Jr12MwOcC3fuoEVxnsDYhx_xdo1pPEdb&sz=w1200",
               "vocab": [
-                "equipment (n): thiết bị; lean against: tựa vào; truck (n): xe tải"
+                "equipment (n): thiết bị",
+                "lean against: tựa vào",
+                "truck (n): xe tải"
               ],
               "grammarAnalysis": "S::Some equipment | AUX::is | V::leaning | A::against the truck.",
               "grammarSegments": [
@@ -109348,7 +109607,9 @@
               "vietnamese": "Anh ấy đang lái một phương tiện đi qua vùng tuyết.",
               "image": "https://drive.google.com/thumbnail?id=1Jr12MwOcC3fuoEVxnsDYhx_xdo1pPEdb&sz=w1200",
               "vocab": [
-                "drive (v): lái; vehicle (n): phương tiện; through (prep): xuyên qua"
+                "drive (v): lái",
+                "vehicle (n): phương tiện",
+                "through (prep): xuyên qua"
               ],
               "grammarAnalysis": "S::He | AUX::is | V::driving | O::a vehicle | A::through the snow.",
               "grammarSegments": [
@@ -109377,7 +109638,9 @@
               "vietnamese": "Anh ấy đang đóng phần cửa phía sau của một chiếc xe tải.",
               "image": "https://drive.google.com/thumbnail?id=1Jr12MwOcC3fuoEVxnsDYhx_xdo1pPEdb&sz=w1200",
               "vocab": [
-                "close (v): đóng; back (n): phần phía sau; truck (n): xe tải"
+                "close (v): đóng",
+                "back (n): phần phía sau",
+                "truck (n): xe tải"
               ],
               "grammarAnalysis": "S::He | AUX::is | V::closing | O::the back of a truck.",
               "grammarSegments": [
@@ -109402,7 +109665,9 @@
               "vietnamese": "Một chiếc hộp đang được chất lên xe tải.",
               "image": "https://drive.google.com/thumbnail?id=1cqt-87LSQTVogbYHmeYGjIuOGcnDz5Ls&sz=w1200",
               "vocab": [
-                "load (v): chất hàng; onto (prep): lên trên; truck (n): xe tải"
+                "load (v): chất hàng",
+                "onto (prep): lên trên",
+                "truck (n): xe tải"
               ],
               "grammarAnalysis": "S::A box | AUX::is being | V::loaded | A::onto a truck.",
               "grammarSegments": [
@@ -109431,7 +109696,8 @@
               "vietnamese": "Một số người đang kiểm tra những thứ bên trong một chiếc hộp.",
               "image": "https://drive.google.com/thumbnail?id=1cqt-87LSQTVogbYHmeYGjIuOGcnDz5Ls&sz=w1200",
               "vocab": [
-                "inspect (v): kiểm tra; contents (n): những thứ bên trong"
+                "inspect (v): kiểm tra",
+                "contents (n): những thứ bên trong"
               ],
               "grammarAnalysis": "S::Some people | AUX::are | V::inspecting | O::the contents of a box.",
               "grammarSegments": [
@@ -109460,7 +109726,9 @@
               "vietnamese": "Một số chiếc hộp được chất thành đống trên bàn.",
               "image": "https://drive.google.com/thumbnail?id=1cqt-87LSQTVogbYHmeYGjIuOGcnDz5Ls&sz=w1200",
               "vocab": [
-                "box (n): hộp; pile (v): chất thành đống; desk (n): bàn làm việc"
+                "box (n): hộp",
+                "pile (v): chất thành đống",
+                "desk (n): bàn làm việc"
               ],
               "grammarAnalysis": "S::Some boxes | V::are piled | A::on the desk.",
               "grammarSegments": [
@@ -109485,7 +109753,8 @@
               "vietnamese": "Một trong những người đó đang nâng một chiếc hộp lên.",
               "image": "https://drive.google.com/thumbnail?id=1cqt-87LSQTVogbYHmeYGjIuOGcnDz5Ls&sz=w1200",
               "vocab": [
-                "lift (v): nâng lên; box (n): hộp"
+                "lift (v): nâng lên",
+                "box (n): hộp"
               ],
               "grammarAnalysis": "S::One of the people | AUX::is | V::lifting | O::a box.",
               "grammarSegments": [
