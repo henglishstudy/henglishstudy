@@ -8028,42 +8028,134 @@ html.dark body.exam-immersive .qe-mobile-switch button[aria-pressed="true"]{colo
 }
 .ex-hero-kpi span{font-size:11.5px;color:rgba(235,246,240,.8);font-weight:650}
 
-/* 4 Pastel Category Showcase Cards (Matches Home .study-modules!) */
-.ex-section-title{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:4px 0 -8px}
-.ex-section-title h2{font-family:var(--font-display);font-size:21px;font-weight:800;color:var(--ink);margin:0}
-.ex-section-title span{font-size:12.5px;color:var(--muted);font-weight:650}
+/* 4 Pastel Category Showcase Cards — Stationery Layered Backplate + Washi Tape + Marker Swipe + Watermark */
+.ex-section-title{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:6px 0 -8px}
+.ex-section-title h2{
+  font-family:var(--font-display);
+  font-size:22px;
+  font-weight:800;
+  color:var(--ink);
+  margin:0;
+  letter-spacing:-.02em;
+}
+.ex-section-title h2 .ex-dot{color:var(--p)}
+.ex-section-title span{font-size:12.5px;color:var(--muted);font-weight:650;font-variant-numeric:tabular-nums}
 
-.ex-hub-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.ex-hub-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;padding-top:10px}
+.ex-hub-card-wrap{position:relative;display:flex;flex-direction:column}
+.ex-hub-card-wrap::before{
+  content:'';
+  position:absolute;
+  inset:8px -4px -7px 4px;
+  border-radius:22px;
+  z-index:0;
+  transform:rotate(-1.6deg);
+  transition:transform .22s cubic-bezier(.16,1,.3,1),opacity .22s ease;
+  pointer-events:none;
+}
+.ex-hub-card-wrap[data-tone=blue]::before{background:#cfe4f9;box-shadow:0 6px 18px rgba(31,93,139,.12)}
+.ex-hub-card-wrap[data-tone=mint]::before{background:#cae9d6;box-shadow:0 6px 18px rgba(32,97,75,.12)}
+.ex-hub-card-wrap[data-tone=plum]::before{background:#e2d2f6;box-shadow:0 6px 18px rgba(93,60,133,.12)}
+.ex-hub-card-wrap[data-tone=gold]::before{background:#f4dfad;box-shadow:0 6px 18px rgba(138,98,19,.12)}
+html.dark .ex-hub-card-wrap[data-tone=blue]::before{background:#1b3246;box-shadow:none}
+html.dark .ex-hub-card-wrap[data-tone=mint]::before{background:#18362c;box-shadow:none}
+html.dark .ex-hub-card-wrap[data-tone=plum]::before{background:#2c2040;box-shadow:none}
+html.dark .ex-hub-card-wrap[data-tone=gold]::before{background:#3a2e14;box-shadow:none}
+.ex-hub-card-wrap:hover::before{transform:rotate(-2.4deg) translate(-2px,2px)}
+
+/* Washi masking tape pinned at top center */
+.ex-tape{
+  position:absolute;
+  top:-9px;
+  left:50%;
+  transform:translateX(-50%) rotate(-1.2deg);
+  width:66px;
+  height:18px;
+  border-radius:3px;
+  z-index:3;
+  pointer-events:none;
+  background-image:repeating-linear-gradient(
+    -45deg,
+    rgba(255,255,255,.32) 0 4px,
+    rgba(255,255,255,0) 4px 8px
+  );
+  box-shadow:0 1px 3px rgba(0,0,0,.08);
+  opacity:.86;
+}
+.ex-tape.is-blue{background-color:rgba(154,200,242,.72)}
+.ex-tape.is-mint{background-color:rgba(152,216,177,.72)}
+.ex-tape.is-plum{background-color:rgba(202,175,240,.72)}
+.ex-tape.is-gold{background-color:rgba(235,204,132,.78)}
+.ex-tape.is-peach{background-color:rgba(244,187,156,.78)}
+.ex-tape.is-sand{background-color:rgba(219,205,168,.78)}
+html.dark .ex-tape{opacity:.42}
+
 .ex-hub-card{
   position:relative;
+  z-index:1;
+  flex:1;
   display:flex;
   flex-direction:column;
   text-align:left;
   padding:0;
   border-radius:20px;
-  border:1px solid var(--line);
+  border:1px solid color-mix(in srgb,var(--line) 85%,transparent);
   background:var(--surface);
-  box-shadow:0 7px 20px rgba(25,59,53,.05);
+  box-shadow:0 8px 22px rgba(25,59,53,.06);
   overflow:hidden;
   cursor:pointer;
-  transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;
+  transition:transform .2s cubic-bezier(.16,1,.3,1),box-shadow .2s ease,border-color .18s ease;
 }
-.ex-hub-card[data-tone=blue]{background:linear-gradient(155deg,#ecf4fc,var(--surface) 72%)}
-.ex-hub-card[data-tone=mint]{background:linear-gradient(155deg,#f1f7ee,var(--surface) 72%)}
-.ex-hub-card[data-tone=plum]{background:linear-gradient(155deg,#f4eefb,var(--surface) 72%)}
-.ex-hub-card[data-tone=gold]{background:linear-gradient(155deg,#fcf5e5,var(--surface) 72%)}
+.ex-hub-card[data-tone=blue]{background:linear-gradient(160deg,#f5faff,var(--surface) 64%)}
+.ex-hub-card[data-tone=mint]{background:linear-gradient(160deg,#f4fbf6,var(--surface) 64%)}
+.ex-hub-card[data-tone=plum]{background:linear-gradient(160deg,#f8f4fd,var(--surface) 64%)}
+.ex-hub-card[data-tone=gold]{background:linear-gradient(160deg,#fdf9ed,var(--surface) 64%)}
 html.dark .ex-hub-card{background:var(--surface)}
-.ex-hub-card:hover{transform:translateY(-3px);box-shadow:0 14px 28px rgba(25,59,53,.11);border-color:color-mix(in srgb,var(--p) 45%,var(--line))}
-.ex-hub-card.is-empty{opacity:.78}
+.ex-hub-card-wrap:hover .ex-hub-card{
+  transform:translateY(-4px);
+  box-shadow:0 16px 32px rgba(25,59,53,.12);
+}
+.ex-hub-card-wrap[data-tone=blue]:hover .ex-hub-card{border-color:#88bce8}
+.ex-hub-card-wrap[data-tone=mint]:hover .ex-hub-card{border-color:#7cc79f}
+.ex-hub-card-wrap[data-tone=plum]:hover .ex-hub-card{border-color:#b694e4}
+.ex-hub-card-wrap[data-tone=gold]:hover .ex-hub-card{border-color:#dfb75d}
+.ex-hub-card.is-empty{opacity:.84}
+
+/* Bottom-right giant faint colored watermark text (explicit user-requested effect!) */
+.ex-wm{
+  position:absolute;
+  right:12px;
+  bottom:10px;
+  font-family:var(--font-display);
+  font-size:clamp(42px,4vw,58px);
+  font-weight:900;
+  line-height:.84;
+  letter-spacing:-.05em;
+  pointer-events:none;
+  user-select:none;
+  z-index:0;
+  opacity:.24;
+  transition:transform .24s cubic-bezier(.16,1,.3,1),opacity .22s ease;
+}
+.ex-hub-card-wrap:hover .ex-wm{transform:translate(-3px,-2px) scale(1.03);opacity:.34}
+[data-tone=blue] .ex-wm,.ex-wm.is-blue{color:#7bb4e3}
+[data-tone=mint] .ex-wm,.ex-wm.is-mint{color:#6cc294}
+[data-tone=plum] .ex-wm,.ex-wm.is-plum{color:#ad88de}
+[data-tone=gold] .ex-wm,.ex-wm.is-gold{color:#dfb456}
+[data-tone=peach] .ex-wm,.ex-wm.is-peach{color:#e79e78}
+html.dark .ex-wm{opacity:.14}
+html.dark .ex-hub-card-wrap:hover .ex-wm{opacity:.2}
+
 .ex-hub-art{
   position:relative;
-  width:calc(100% - 18px);
-  height:132px;
-  margin:9px 9px 0;
-  border-radius:15px;
+  width:calc(100% - 20px);
+  height:118px;
+  margin:14px 10px 0;
+  border-radius:14px;
   display:grid;
   place-items:center;
   overflow:hidden;
+  z-index:1;
 }
 .ex-hub-card[data-tone=blue] .ex-hub-art{background:linear-gradient(135deg,#dcebf9,#eef5fc);color:#1f5d8b}
 .ex-hub-card[data-tone=mint] .ex-hub-art{background:linear-gradient(135deg,#dcf0e3,#eef7f0);color:#20614b}
@@ -8076,17 +8168,17 @@ html.dark .ex-hub-card[data-tone=gold] .ex-hub-art{background:linear-gradient(13
 .ex-hub-art::before{
   content:'';
   position:absolute;
-  width:118px;height:90px;
+  width:116px;height:86px;
   border-radius:26px;
-  border:12px solid rgba(255,255,255,.5);
-  transform:rotate(-16deg);
+  border:11px solid rgba(255,255,255,.52);
+  transform:rotate(-15deg);
 }
 html.dark .ex-hub-art::before{border-color:rgba(255,255,255,.07)}
 .ex-hub-art-main{
   position:relative;
-  width:68px;height:68px;
-  border-radius:20px;
-  background:rgba(255,255,255,.88);
+  width:64px;height:64px;
+  border-radius:19px;
+  background:rgba(255,255,255,.92);
   display:grid;
   place-items:center;
   box-shadow:0 10px 22px rgba(20,45,38,.12);
@@ -8094,49 +8186,127 @@ html.dark .ex-hub-art::before{border-color:rgba(255,255,255,.07)}
 html.dark .ex-hub-art-main{background:rgba(255,255,255,.1)}
 .ex-hub-art-mini{
   position:absolute;
-  right:calc(50% - 54px);
-  top:calc(50% - 40px);
-  width:30px;height:30px;
-  border-radius:10px;
+  right:calc(50% - 52px);
+  top:calc(50% - 38px);
+  width:28px;height:28px;
+  border-radius:9px;
   background:var(--surface);
   display:grid;
   place-items:center;
   box-shadow:0 6px 14px rgba(20,45,38,.14);
 }
 .ex-hub-body{
+  position:relative;
+  z-index:1;
   flex:1;
   display:flex;
   flex-direction:column;
-  gap:7px;
-  padding:16px 17px 14px;
+  gap:8px;
+  padding:15px 18px 12px;
 }
 .ex-hub-body-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.ex-hub-body h3{font-family:var(--font-display);font-size:19px;font-weight:800;color:var(--ink);margin:0}
-.ex-hub-badge{
-  font-size:11px;
-  font-weight:800;
-  padding:3px 9px;
-  border-radius:999px;
-  background:var(--surface-subtle);
+.ex-hub-body h3{font-family:var(--font-display);font-size:20px;font-weight:800;color:var(--ink);margin:0;letter-spacing:-.02em}
+
+/* Highlighter marker swipe behind card title */
+.ex-hl-swipe{
+  display:inline;
+  padding:0 5px 1px 2px;
+  border-radius:4px;
+  box-decoration-break:clone;
+  -webkit-box-decoration-break:clone;
+}
+[data-tone=blue] .ex-hl-swipe,.ex-hl-swipe.is-blue{background:linear-gradient(180deg,transparent 54%,rgba(148,200,245,.52) 54%,rgba(148,200,245,.52) 94%,transparent 94%)}
+[data-tone=mint] .ex-hl-swipe,.ex-hl-swipe.is-mint{background:linear-gradient(180deg,transparent 54%,rgba(137,214,169,.52) 54%,rgba(137,214,169,.52) 94%,transparent 94%)}
+[data-tone=plum] .ex-hl-swipe,.ex-hl-swipe.is-plum{background:linear-gradient(180deg,transparent 54%,rgba(198,167,242,.52) 54%,rgba(198,167,242,.52) 94%,transparent 94%)}
+[data-tone=gold] .ex-hl-swipe,.ex-hl-swipe.is-gold{background:linear-gradient(180deg,transparent 54%,rgba(242,208,118,.58) 54%,rgba(242,208,118,.58) 94%,transparent 94%)}
+html.dark [data-tone=blue] .ex-hl-swipe{background:linear-gradient(180deg,transparent 56%,rgba(84,158,218,.34) 56%,rgba(84,158,218,.34) 94%,transparent 94%)}
+html.dark [data-tone=mint] .ex-hl-swipe{background:linear-gradient(180deg,transparent 56%,rgba(74,178,124,.34) 56%,rgba(74,178,124,.34) 94%,transparent 94%)}
+html.dark [data-tone=plum] .ex-hl-swipe{background:linear-gradient(180deg,transparent 56%,rgba(164,124,224,.34) 56%,rgba(164,124,224,.34) 94%,transparent 94%)}
+html.dark [data-tone=gold] .ex-hl-swipe{background:linear-gradient(180deg,transparent 56%,rgba(220,176,72,.34) 56%,rgba(220,176,72,.34) 94%,transparent 94%)}
+
+.ex-hero-hl{
+  background:linear-gradient(180deg,transparent 62%,rgba(229,233,187,.36) 62%,rgba(229,233,187,.36) 94%,transparent 94%);
+  padding:0 4px;
+  border-radius:3px;
+}
+
+.ex-hub-meta-txt{
+  font-size:11.5px;
+  font-weight:750;
   color:var(--muted);
   white-space:nowrap;
+  font-variant-numeric:tabular-nums;
 }
-.ex-hub-badge.is-ready{background:var(--soft);color:var(--p)}
+.ex-hub-meta-txt.is-ready{color:var(--p)}
 .ex-hub-body p{font-size:13px;color:var(--muted);line-height:1.5;margin:0;flex:1}
-.ex-hub-prog{display:flex;align-items:center;gap:10px;font-size:11.5px;color:var(--muted);font-weight:700;margin-top:4px}
-.ex-hub-prog .bar{flex:1;height:6px;background:var(--surface-subtle);border-radius:99px;overflow:hidden}
-.ex-hub-prog .bar i{display:block;height:100%;background:var(--p);border-radius:99px}
+
+/* Segmented dash progress bar (like roadmap cards) */
+.ex-seg-bar{display:flex;align-items:center;gap:4px;margin-top:4px}
+.ex-seg-bar i{flex:1;height:5px;border-radius:99px;background:color-mix(in srgb,var(--line) 85%,transparent);transition:background .2s ease}
+[data-tone=blue] .ex-seg-bar i.is-done{background:#2d7cb8}
+[data-tone=mint] .ex-seg-bar i.is-done{background:#28785f}
+[data-tone=plum] .ex-seg-bar i.is-done{background:#6e49a3}
+[data-tone=gold] .ex-seg-bar i.is-done{background:#b5811b}
+[data-tone=blue] .ex-seg-bar i.is-doing{background:#8fc2ea}
+[data-tone=mint] .ex-seg-bar i.is-doing{background:#87cfb0}
+[data-tone=plum] .ex-seg-bar i.is-doing{background:#bfa0eb}
+[data-tone=gold] .ex-seg-bar i.is-doing{background:#e7c572}
+.ex-hub-prog-txt{font-size:11.5px;color:var(--muted);font-weight:700;font-variant-numeric:tabular-nums}
+
 .ex-hub-foot{
+  position:relative;
+  z-index:1;
   display:flex;
   align-items:center;
   justify-content:space-between;
-  padding:11px 17px 14px;
-  border-top:1px solid color-mix(in srgb,var(--line) 75%,transparent);
+  padding:11px 18px 14px;
   font-size:12.5px;
   font-weight:800;
-  color:var(--p);
+  color:var(--ink);
 }
-.ex-hub-card.is-empty .ex-hub-foot{color:var(--muted)}
+.ex-hub-foot-link{
+  display:inline-flex;align-items:center;gap:5px;
+  padding:4px 10px;border-radius:99px;
+  background:color-mix(in srgb,var(--surface) 88%,transparent);
+  backdrop-filter:blur(4px);
+  color:var(--ink);
+  box-shadow:0 2px 6px rgba(0,0,0,.04);
+}
+html.dark .ex-hub-foot-link{background:rgba(255,255,255,.08);color:#edf4f0}
+.ex-hub-card.is-empty .ex-hub-foot-link{color:var(--muted)}
+
+/* Recent Attempts Paper Strip on Hub */
+.ex-recent-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.ex-recent-card{
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:15px 17px;
+  border-radius:16px;
+  border:1px solid var(--line);
+  background:var(--surface);
+  box-shadow:0 4px 14px rgba(25,59,53,.04);
+  overflow:hidden;
+  text-align:left;
+  cursor:pointer;
+  transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease;
+}
+.ex-recent-card:hover{transform:translateY(-2px);border-color:var(--p);box-shadow:0 10px 20px rgba(25,59,53,.08)}
+.ex-recent-info{min-width:0;position:relative;z-index:1}
+.ex-recent-info strong{display:block;font-family:var(--font-display);font-size:14.5px;font-weight:800;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ex-recent-info small{display:block;font-size:12px;color:var(--muted);font-weight:600;margin-top:2px}
+.ex-recent-score{
+  position:relative;z-index:1;
+  min-width:52px;height:40px;border-radius:11px;
+  display:grid;place-items:center;
+  font-family:var(--font-display);font-size:15px;font-weight:800;
+  font-variant-numeric:tabular-nums;
+  background:var(--soft);color:var(--p);
+}
+.ex-recent-score.is-low{background:#fdf0ed;color:#b24334}
+html.dark .ex-recent-score.is-low{background:#3f221e;color:#f3a195}
 
 /* Elevated Toolbar & Filter Bar (Category Library) */
 .ex-toolbar{
@@ -8169,27 +8339,43 @@ html.dark .ex-skill-tab.is-active{color:#151e1a}
 .ex-search-wrap input{border:0;background:transparent;outline:none;width:100%;font-size:13.5px;color:var(--ink)}
 .ex-filter-bar select{min-height:42px;border-radius:11px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 12px;font-size:13px;font-weight:650}
 
-/* Series Cards & Test Rows */
-.ex-series-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+/* Series Cards (Washi Tape + Marker Underline + Bottom-Right Watermark) */
+.ex-series-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:16px;padding-top:8px}
 .ex-series-card{
-  padding:16px 18px;
-  border-radius:16px;
+  position:relative;
+  padding:20px 18px 16px;
+  border-radius:18px;
   border:1px solid var(--line);
   background:var(--surface);
-  box-shadow:0 4px 14px rgba(25,59,53,.04);
+  box-shadow:0 5px 16px rgba(25,59,53,.05);
   display:flex;
   flex-direction:column;
-  gap:9px;
+  gap:10px;
   text-align:left;
   cursor:pointer;
-  transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease;
+  overflow:visible;
+  transition:transform .18s cubic-bezier(.16,1,.3,1),border-color .16s ease,box-shadow .16s ease;
 }
-.ex-series-card:hover{transform:translateY(-2px);border-color:var(--p);box-shadow:0 10px 22px rgba(25,59,53,.08)}
-.ex-series-card.is-active{border-color:var(--p);background:var(--soft)}
-.ex-series-card-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.ex-series-card-top strong{font-family:var(--font-display);font-size:16px;font-weight:800;color:var(--ink)}
-.ex-series-card small{font-size:12px;color:var(--muted);font-weight:650}
-.ex-series-card .bar{height:7px;background:var(--surface-subtle);border-radius:99px;overflow:hidden}
+.ex-series-card-inner{position:relative;z-index:1;display:flex;flex-direction:column;gap:9px;overflow:hidden;border-radius:12px}
+.ex-series-card .ex-wm{font-size:38px;right:6px;bottom:4px;opacity:.16}
+.ex-series-card:hover .ex-wm{opacity:.25;transform:translate(-2px,-1px)}
+.ex-series-card:hover{transform:translateY(-3px);border-color:var(--p);box-shadow:0 12px 24px rgba(25,59,53,.09)}
+.ex-series-card.is-active{border-color:var(--p);background:color-mix(in srgb,var(--soft) 55%,var(--surface));box-shadow:0 0 0 2px color-mix(in srgb,var(--p) 22%,transparent)}
+.ex-series-card-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;position:relative;z-index:1}
+.ex-series-title{
+  font-family:var(--font-display);
+  font-size:17px;
+  font-weight:800;
+  color:var(--ink);
+  padding-bottom:2px;
+  border-bottom:3px solid var(--p);
+  display:inline-block;
+}
+.ex-series-card[data-idx="1"] .ex-series-title{border-bottom-color:#2d7cb8}
+.ex-series-card[data-idx="2"] .ex-series-title{border-bottom-color:#d07b32}
+.ex-series-card[data-idx="3"] .ex-series-title{border-bottom-color:#6e49a3}
+.ex-series-card small{font-size:12px;color:var(--muted);font-weight:650;position:relative;z-index:1;font-variant-numeric:tabular-nums}
+.ex-series-card .bar{height:7px;background:var(--surface-subtle);border-radius:99px;overflow:hidden;position:relative;z-index:1}
 .ex-series-card .bar i{display:block;height:100%;background:var(--p);border-radius:99px}
 
 .ex-test-list{display:flex;flex-direction:column;gap:12px}
@@ -8236,19 +8422,27 @@ html.dark .ex-tag.is-series{background:#1b3640;color:#8ad0e2}
 html.dark .ex-tag.is-doing{background:#382c16;color:#f0c66c}
 .ex-test-actions{display:flex;align-items:center;gap:8px}
 
-/* Detail & Result Section Cards */
+/* Detail & Result Section Cards (Subtle Dot-Paper Surface + Tactile Mode Picker) */
 .ex-section-box{
+  position:relative;
   background:var(--surface);
   border:1px solid var(--line);
-  border-radius:20px;
-  padding:22px 24px;
-  box-shadow:0 5px 18px rgba(25,59,53,.04);
+  border-radius:22px;
+  padding:24px 26px;
+  box-shadow:0 6px 20px rgba(25,59,53,.045);
   display:flex;
   flex-direction:column;
-  gap:14px;
+  gap:15px;
 }
-.ex-section-box h2{font-family:var(--font-display);font-size:19px;font-weight:800;color:var(--ink);margin:0}
-.ex-scope-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.ex-section-box.is-paper{
+  background-image:radial-gradient(color-mix(in srgb,var(--muted) 16%,transparent) 1px,transparent 1px);
+  background-size:18px 18px;
+}
+html.dark .ex-section-box.is-paper{
+  background-image:radial-gradient(rgba(255,255,255,.06) 1px,transparent 1px);
+}
+.ex-section-box h2{font-family:var(--font-display);font-size:19px;font-weight:800;color:var(--ink);margin:0;letter-spacing:-.02em}
+.ex-scope-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:12px}
 .ex-scope-btn{
   padding:15px 17px;
   border-radius:14px;
@@ -8259,36 +8453,73 @@ html.dark .ex-tag.is-doing{background:#382c16;color:#f0c66c}
   display:flex;
   flex-direction:column;
   gap:4px;
-  transition:all .14s ease;
+  transition:transform .14s ease,border-color .14s ease,background .14s ease,box-shadow .14s ease;
 }
 .ex-scope-btn strong{font-size:14.5px;font-weight:800;color:var(--ink)}
-.ex-scope-btn small{font-size:12px;color:var(--muted);font-weight:600}
-.ex-scope-btn:hover{border-color:var(--p)}
+.ex-scope-btn small{font-size:12px;color:var(--muted);font-weight:600;font-variant-numeric:tabular-nums}
+.ex-scope-btn:hover{border-color:var(--p);transform:translateY(-1px)}
 .ex-scope-btn.is-selected{border-color:var(--p);background:var(--soft);box-shadow:0 0 0 3px color-mix(in srgb,var(--p) 15%,transparent)}
-.ex-mode-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+
+/* Tactile Two-Card Mode Picker (inspired by Screenshot 3!) */
+.ex-mode-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;padding-top:8px}
 .ex-mode-card{
-  padding:18px 20px;
-  border-radius:16px;
-  border:1.5px solid var(--line);
-  background:var(--bg);
+  position:relative;
+  padding:22px 22px 18px;
+  border-radius:20px;
+  border:2px solid var(--line);
+  background:var(--surface);
   text-align:left;
   cursor:pointer;
   display:flex;
   flex-direction:column;
-  gap:6px;
-  transition:all .14s ease;
+  gap:11px;
+  overflow:visible;
+  transition:transform .18s cubic-bezier(.16,1,.3,1),border-color .16s ease,box-shadow .16s ease;
 }
-.ex-mode-card:hover{border-color:var(--p)}
-.ex-mode-card.is-selected{border-color:var(--p);background:var(--soft);box-shadow:0 0 0 3px color-mix(in srgb,var(--p) 15%,transparent)}
-.ex-mode-card-top{display:flex;align-items:center;gap:9px;color:var(--p)}
-.ex-mode-card-top strong{font-family:var(--font-display);font-size:17px;font-weight:800;color:var(--ink)}
-.ex-mode-card p{font-size:13px;color:var(--muted);margin:0;line-height:1.55}
+.ex-mode-card[data-mode=exam]{background:linear-gradient(160deg,#fff3eb,var(--surface) 78%)}
+.ex-mode-card[data-mode=practice]{background:linear-gradient(160deg,#edf6fd,var(--surface) 78%)}
+html.dark .ex-mode-card[data-mode=exam]{background:linear-gradient(160deg,#3a281f,var(--surface) 78%)}
+html.dark .ex-mode-card[data-mode=practice]{background:linear-gradient(160deg,#1c3144,var(--surface) 78%)}
+.ex-mode-card:hover{transform:translateY(-2px)}
+.ex-mode-card[data-mode=exam].is-selected{border-color:#d16d3b;box-shadow:0 8px 22px rgba(209,109,59,.16)}
+.ex-mode-card[data-mode=practice].is-selected{border-color:#2678b8;box-shadow:0 8px 22px rgba(38,120,184,.16)}
+.ex-mode-card .ex-wm{font-size:44px;right:14px;bottom:8px;opacity:.14}
+.ex-mode-card-top{display:flex;align-items:center;justify-content:space-between;gap:10px;position:relative;z-index:1}
+.ex-mode-card-title{display:inline-flex;align-items:center;gap:9px}
+.ex-mode-card[data-mode=exam] .ex-mode-card-title strong{color:#8c3c16}
+.ex-mode-card[data-mode=practice] .ex-mode-card-title strong{color:#155385}
+html.dark .ex-mode-card[data-mode=exam] .ex-mode-card-title strong{color:#f6b492}
+html.dark .ex-mode-card[data-mode=practice] .ex-mode-card-title strong{color:#8bc9f8}
+.ex-mode-card-title strong{font-family:var(--font-display);font-size:19px;font-weight:800}
+.ex-mode-radio{
+  width:24px;height:24px;border-radius:50%;
+  border:2px solid var(--line);background:var(--surface);
+  display:grid;place-items:center;color:transparent;
+  transition:all .15s ease;
+}
+.ex-mode-card[data-mode=exam].is-selected .ex-mode-radio{background:#d16d3b;border-color:#d16d3b;color:#fff}
+.ex-mode-card[data-mode=practice].is-selected .ex-mode-radio{background:#2678b8;border-color:#2678b8;color:#fff}
+.ex-mode-card p{font-size:13.5px;color:var(--muted);margin:0;line-height:1.5;position:relative;z-index:1}
+.ex-mode-chips{display:flex;flex-direction:column;gap:6px;position:relative;z-index:1}
+.ex-mode-chip{
+  padding:8px 12px;
+  border-radius:10px;
+  background:color-mix(in srgb,var(--surface) 88%,transparent);
+  border:1px solid color-mix(in srgb,var(--line) 75%,transparent);
+  font-size:12.5px;
+  font-weight:700;
+  color:var(--ink);
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+
 .ex-launch-bar{
   background:var(--surface);
   border:1px solid var(--line);
-  border-radius:18px;
+  border-radius:20px;
   padding:18px 22px;
-  box-shadow:0 8px 24px rgba(25,59,53,.07);
+  box-shadow:0 10px 26px rgba(25,59,53,.08);
   display:flex;
   align-items:center;
   justify-content:space-between;
@@ -8298,6 +8529,31 @@ html.dark .ex-tag.is-doing{background:#382c16;color:#f0c66c}
 .ex-launch-summary{font-size:14px;color:var(--muted)}
 .ex-launch-summary strong{color:var(--ink)}
 .ex-launch-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+
+/* Pace / Slowest Questions Insight Strip on Result */
+.ex-pace-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:12px}
+.ex-pace-card{
+  padding:13px 15px;
+  border-radius:14px;
+  border:1px solid var(--line);
+  background:var(--bg);
+  text-align:left;
+  cursor:pointer;
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+  transition:transform .14s ease,border-color .14s ease;
+}
+.ex-pace-card:hover{transform:translateY(-2px);border-color:var(--p)}
+.ex-pace-card strong{font-family:var(--font-display);font-size:15px;font-weight:800;color:var(--ink)}
+.ex-pace-card small{font-size:12px;color:var(--muted);font-weight:650;font-variant-numeric:tabular-nums}
+.ex-pace-card .ex-pace-state{font-size:11.5px;font-weight:800}
+.ex-pace-card .ex-pace-state.wrong{color:#b03238}
+.ex-pace-card .ex-pace-state.correct{color:#1d6f49}
+.ex-pace-card .ex-pace-state.blank{color:#9a6714}
+html.dark .ex-pace-card .ex-pace-state.wrong{color:#ff9ea3}
+html.dark .ex-pace-card .ex-pace-state.correct{color:#88e0b2}
+html.dark .ex-pace-card .ex-pace-state.blank{color:#f2ce80}
 
 /* Clickable Red / Green / Amber Question Map on Result Dashboard */
 .ex-qmap-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(42px,1fr));gap:8px}
@@ -8420,20 +8676,321 @@ html.dark body.exam-immersive .qe-number.partial{background:#3c2e16!important;bo
 }
 .ex-rev-explain strong{display:block;color:var(--p);font-size:12px;text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
 
+/* ========== ENHANCEMENTS: SCORE ESTIMATE, TREND, SRS, AUDIO & SPIRAL ROADMAP ========== */
+
+/* 1. Estimated Score Badge inside Result Hero */
+.ex-est-score{
+  display:inline-flex;
+  align-items:baseline;
+  gap:8px;
+  margin-top:12px;
+  padding:8px 14px;
+  border-radius:12px;
+  background:rgba(255,255,255,.12);
+  border:1px solid rgba(255,255,255,.22);
+  color:#fff;
+  font-size:13px;
+  font-weight:700;
+}
+.ex-est-score strong{
+  font-family:var(--font-display);
+  font-size:21px;
+  font-weight:800;
+  color:#e5e9bb;
+  font-variant-numeric:tabular-nums;
+}
+.ex-est-score small{font-size:11.5px;color:rgba(235,246,240,.78);font-weight:600}
+
+/* Mini SVG Progress Trend Chart */
+.ex-trend-wrap{width:100%;overflow-x:auto;padding:6px 2px 2px}
+.ex-trend-svg{display:block;width:100%;min-width:340px;height:170px}
+.ex-trend-grid{stroke:color-mix(in srgb,var(--line) 85%,transparent);stroke-dasharray:4 4;stroke-width:1}
+.ex-trend-axis{fill:var(--muted);font-size:11px;font-weight:650;font-family:var(--font-sans)}
+.ex-trend-area{fill:color-mix(in srgb,var(--p) 14%,transparent)}
+.ex-trend-line{fill:none;stroke:var(--p);stroke-width:2.75;stroke-linecap:round;stroke-linejoin:round}
+.ex-trend-dot{fill:var(--surface);stroke:var(--p);stroke-width:2.5}
+.ex-trend-val{fill:var(--ink);font-size:11.5px;font-weight:800;font-family:var(--font-display)}
+
+/* 2. Spaced Repetition (SRS) Wrong-Question Panel on Hub */
+.ex-srs-card{
+  position:relative;
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  align-items:center;
+  gap:18px;
+  padding:20px 24px;
+  border-radius:20px;
+  border:1.5px solid #e6d1a4;
+  background:linear-gradient(155deg,#fff8e6,var(--surface) 72%);
+  box-shadow:0 7px 20px rgba(164,119,32,.07);
+}
+html.dark .ex-srs-card{
+  border-color:#5a4722;
+  background:linear-gradient(155deg,#332917,var(--surface) 75%);
+  box-shadow:none;
+}
+.ex-srs-info h3{font-family:var(--font-display);font-size:18px;font-weight:800;color:var(--ink);margin:0 0 6px}
+.ex-srs-stats{display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--muted);font-weight:650;font-variant-numeric:tabular-nums}
+.ex-srs-stats b{color:var(--ink);font-weight:800}
+.ex-srs-stats .is-due b{color:#a84e14}
+html.dark .ex-srs-stats .is-due b{color:#f5b787}
+.ex-srs-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+
+/* 3. Enhanced Listening Audio Bar (seek ±5s, speed, question markers) */
+.ex-audio-tools{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  flex-wrap:wrap;
+  width:100%;
+  margin-top:6px;
+  padding-top:9px;
+  border-top:1px dashed var(--line);
+}
+.ex-audio-btn{
+  padding:5px 10px;
+  border-radius:8px;
+  border:1px solid var(--line);
+  background:var(--bg);
+  color:var(--ink);
+  font-size:12px;
+  font-weight:700;
+  cursor:pointer;
+  transition:border-color .14s ease,background .14s ease;
+}
+.ex-audio-btn:hover{border-color:var(--p);color:var(--p)}
+.ex-audio-btn.is-active{background:var(--p);border-color:var(--p);color:#fff}
+html.dark .ex-audio-btn.is-active{color:#151e1a}
+.ex-audio-sep{width:1px;height:18px;background:var(--line);margin:0 2px}
+.ex-audio-markers{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:4px;width:100%}
+.ex-marker-chip{
+  display:inline-flex;align-items:center;gap:5px;
+  padding:3px 9px;border-radius:99px;
+  background:var(--soft);color:var(--p);
+  border:1px solid color-mix(in srgb,var(--p) 25%,transparent);
+  font-size:11.5px;font-weight:750;
+  font-variant-numeric:tabular-nums;
+  cursor:pointer;
+}
+.ex-marker-chip:hover{background:var(--p);color:#fff}
+html.dark .ex-marker-chip:hover{color:#151e1a}
+
+/* 4. View Switcher (Danh sách | Lộ trình) */
+.ex-view-switch{
+  display:inline-flex;
+  align-items:center;
+  gap:3px;
+  padding:3px;
+  border-radius:11px;
+  background:var(--surface-subtle);
+  border:1px solid var(--line);
+}
+.ex-view-switch button{
+  padding:6px 13px;
+  border-radius:8px;
+  border:0;
+  background:transparent;
+  color:var(--muted);
+  font-size:12.5px;
+  font-weight:750;
+  cursor:pointer;
+  white-space:nowrap;
+  transition:all .14s ease;
+}
+.ex-view-switch button.is-active{
+  background:var(--surface);
+  color:var(--ink);
+  box-shadow:0 2px 6px rgba(20,45,38,.08);
+}
+
+/* Spiral-Notebook Serpentine Roadmap (inspired by Screenshot 1!) */
+.ex-notebook-wrap{position:relative;padding-top:10px}
+.ex-notebook-wrap::before{
+  content:'';
+  position:absolute;
+  inset:16px -4px -7px 4px;
+  border-radius:26px;
+  background:#cfe4f9;
+  z-index:0;
+  pointer-events:none;
+}
+html.dark .ex-notebook-wrap::before{background:#1b3246}
+.ex-notebook{
+  position:relative;
+  z-index:1;
+  display:grid;
+  grid-template-columns:minmax(0,1.65fr) 34px minmax(280px,1fr);
+  border-radius:24px;
+  border:1.5px solid var(--line);
+  background:var(--surface);
+  box-shadow:0 12px 30px rgba(25,59,53,.08);
+  overflow:hidden;
+}
+.ex-nb-left{
+  padding:26px 28px 28px;
+  background:var(--surface);
+  background-image:radial-gradient(color-mix(in srgb,var(--muted) 12%,transparent) 1px,transparent 1px);
+  background-size:20px 20px;
+}
+html.dark .ex-nb-left{background-image:radial-gradient(rgba(255,255,255,.05) 1px,transparent 1px)}
+.ex-nb-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:24px;flex-wrap:wrap}
+.ex-nb-head h3{font-family:var(--font-display);font-size:22px;font-weight:800;color:var(--ink);margin:0}
+.ex-nb-head span{font-size:12.5px;color:var(--muted);font-weight:700;font-variant-numeric:tabular-nums}
+
+/* Spiral Ring Spine */
+.ex-nb-spine{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:space-evenly;
+  padding:18px 0;
+  background:linear-gradient(90deg,color-mix(in srgb,var(--surface-subtle) 55%,var(--surface)),var(--surface-subtle) 50%,color-mix(in srgb,var(--surface-subtle) 55%,var(--surface)));
+  border-left:1px solid var(--line);
+  border-right:1px solid var(--line);
+}
+.ex-nb-ring{
+  width:24px;height:10px;
+  border-radius:99px;
+  border:2.5px solid #a8b2ba;
+  background:linear-gradient(180deg,rgba(255,255,255,.8),rgba(190,200,208,.45));
+  box-shadow:0 2px 3px rgba(0,0,0,.1);
+}
+html.dark .ex-nb-ring{border-color:#4d5a63;background:linear-gradient(180deg,#2d3840,#1c2429)}
+
+/* Serpentine Path Grid */
+.ex-nb-rows{display:flex;flex-direction:column;gap:28px}
+.ex-nb-row{
+  position:relative;
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:12px;
+  align-items:start;
+}
+.ex-nb-row::before{
+  content:'';
+  position:absolute;
+  left:12.5%;right:12.5%;top:31px;
+  height:14px;
+  border-radius:99px;
+  background:color-mix(in srgb,#c9dcef 55%,var(--surface-subtle));
+  background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.9) 0 10px,transparent 10px 19px);
+  z-index:0;
+}
+html.dark .ex-nb-row::before{
+  background:#1f3344;
+  background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.12) 0 10px,transparent 10px 19px);
+}
+.ex-nb-row.is-rev{direction:rtl}
+.ex-nb-row.is-rev>*{direction:ltr}
+.ex-nb-node{
+  position:relative;
+  z-index:1;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  text-align:center;
+  gap:8px;
+  background:transparent;
+  border:0;
+  padding:0 4px;
+  cursor:pointer;
+}
+.ex-nb-node-pill{
+  position:absolute;
+  top:-28px;
+  left:50%;
+  transform:translateX(-50%);
+  padding:3px 10px;
+  border-radius:99px;
+  background:#1f2933;
+  color:#fff;
+  font-size:10.5px;
+  font-weight:800;
+  white-space:nowrap;
+  box-shadow:0 4px 10px rgba(0,0,0,.18);
+}
+html.dark .ex-nb-node-pill{background:#e5e9bb;color:#173e35}
+.ex-nb-circle{
+  width:64px;height:64px;
+  border-radius:50%;
+  background:var(--surface);
+  border:3px solid var(--line);
+  box-shadow:0 0 0 5px color-mix(in srgb,var(--surface-subtle) 70%,transparent),0 6px 14px rgba(25,59,53,.08);
+  display:grid;place-items:center;
+  font-family:var(--font-display);
+  font-size:21px;font-weight:800;
+  color:var(--muted);
+  transition:transform .16s cubic-bezier(.16,1,.3,1),border-color .16s ease,box-shadow .16s ease;
+}
+.ex-nb-node:hover .ex-nb-circle{transform:translateY(-3px) scale(1.04);border-color:var(--p)}
+.ex-nb-node.is-selected .ex-nb-circle{
+  border-color:#2678b8;
+  color:#2678b8;
+  box-shadow:0 0 0 6px rgba(38,120,184,.18),0 8px 18px rgba(38,120,184,.18);
+}
+.ex-nb-node.is-in-progress .ex-nb-circle{background:#2d7cb8;border-color:#2d7cb8;color:#fff}
+.ex-nb-node.is-completed .ex-nb-circle{background:#28785f;border-color:#28785f;color:#fff}
+.ex-nb-node.is-goal .ex-nb-circle{background:linear-gradient(135deg,#f8e4a8,#f3d078);border-color:#d49e26;color:#78520b}
+html.dark .ex-nb-node.is-goal .ex-nb-circle{background:#473818;border-color:#cfa238;color:#f7db92}
+.ex-nb-label{font-size:12.5px;font-weight:750;color:var(--ink);line-height:1.35;max-width:130px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ex-nb-sub{font-size:11px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums;margin-top:-4px}
+.ex-nb-node.is-completed .ex-nb-sub{color:var(--p)}
+
+/* Right Page Preview Panel */
+.ex-nb-right{
+  padding:26px 24px;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--bg) 55%,var(--surface)),var(--surface));
+  display:flex;
+  flex-direction:column;
+  gap:16px;
+}
+.ex-nb-preview-top{display:flex;align-items:center;gap:14px}
+.ex-nb-badge{
+  width:56px;height:64px;flex-shrink:0;
+  border-radius:14px;
+  background:linear-gradient(160deg,#dcebf9,#eef5fc);
+  color:#1f5d8b;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  font-family:var(--font-display);
+}
+html.dark .ex-nb-badge{background:#1d3345;color:#8cc8f5}
+.ex-nb-badge small{font-size:10px;font-weight:800;letter-spacing:.04em}
+.ex-nb-badge strong{font-size:24px;font-weight:900;line-height:1}
+.ex-nb-preview-top h4{font-family:var(--font-display);font-size:18px;font-weight:800;color:var(--ink);margin:0 0 3px;line-height:1.25}
+.ex-nb-preview-top p{font-size:12.5px;color:var(--muted);font-weight:650;margin:0}
+.ex-nb-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.ex-nb-stat{padding:11px 13px;border-radius:12px;border:1px solid var(--line);background:var(--surface)}
+.ex-nb-stat strong{display:block;font-family:var(--font-display);font-size:18px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}
+.ex-nb-stat small{font-size:11.5px;color:var(--muted);font-weight:650}
+.ex-nb-milestones{display:flex;flex-direction:column;gap:8px;padding-top:8px;border-top:1px dashed var(--line)}
+.ex-nb-milestones h5{font-size:12px;font-weight:800;color:var(--muted);margin:0}
+.ex-nb-ms-row{display:flex;align-items:center;justify-content:space-between;font-size:12.5px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
+.ex-nb-ms-row.is-hit{color:var(--p)}
+
 @media(max-width:1100px){
   .ex-hub-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ex-recent-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .ex-filter-bar{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ex-notebook{grid-template-columns:1fr}
+  .ex-nb-spine{display:none}
+  .ex-nb-right{border-top:1px dashed var(--line)}
 }
 @media(max-width:720px){
   .ex-hero-main{grid-template-columns:1fr;gap:18px;padding:22px}
   .ex-hero-ring-wrap{justify-items:start}
   .ex-hero-kpis{grid-template-columns:repeat(3,minmax(0,1fr));width:100%}
-  .ex-hub-grid{grid-template-columns:1fr}
+  .ex-hub-grid,.ex-recent-grid{grid-template-columns:1fr}
   .ex-filter-bar{grid-template-columns:1fr}
   .ex-mode-grid{grid-template-columns:1fr}
+  .ex-srs-card{grid-template-columns:1fr}
+  .ex-nb-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 10px}
+  .ex-nb-row::before{display:none}
   .ex-test-row{grid-template-columns:46px minmax(0,1fr)}
   .ex-test-num{width:46px;height:46px;font-size:17px}
   .ex-test-actions{grid-column:1/-1;justify-content:flex-start}
+}
+@media(prefers-reduced-motion:reduce){
+  .ex-hub-card,.ex-hub-card-wrap::before,.ex-wm,.ex-series-card,.ex-mode-card,.ex-test-row,.ex-pace-card,.ex-recent-card,.ex-nb-circle{transition:none!important}
 }
 </style>
 </head>
@@ -18105,6 +18662,31 @@ function parseGrammarSegments(raw, english, fallback) {
           if(cat==='TOEIC'&&skill==='listening')return {key:'toeic-listening',name:'TOEIC Listening',grouped:part!==1&&part!==2,part};
           if(cat==='TNTHPT')return {key:'tnthpt',name:'TN THPT',grouped:true,part};
           return {key:'general',name:'General Practice',grouped:false,part};
+        },
+        estimateScore(test,r,scopeKey='all'){
+          if(!test||!r||!r.possible)return null;
+          const m=this.meta(test),pct=Math.max(0,Math.min(100,Number(r.pct)||0));
+          const isPartial=scopeKey&&scopeKey!=='all';
+          const round5=n=>Math.max(5,Math.min(495,Math.round(n/5)*5));
+          if(m.category==='TOEIC'){
+            if(m.skill.toLowerCase()==='listening'){
+              const est=pct<=5?5:pct>=96?495:round5(pct*4.9+15);
+              return {label:'Listening ước tính',value:est+' / 495',note:isPartial?'Quy đổi tham khảo từ phần lẻ':'Thang điểm chuẩn TOEIC'};
+            }
+            const est=pct<=5?5:pct>=97?495:round5(pct*4.95);
+            return {label:'Reading ước tính',value:est+' / 495',note:isPartial?'Quy đổi tham khảo từ phần lẻ':'Thang điểm chuẩn TOEIC'};
+          }
+          if(m.category==='IELTS'){
+            const table=[[97,9.0],[92,8.5],[87,8.0],[80,7.5],[74,7.0],[66,6.5],[57,6.0],[47,5.5],[38,5.0],[30,4.5],[22,4.0],[15,3.5],[8,3.0]];
+            let band=2.5;
+            for(const [minPct,b] of table){if(pct>=minPct){band=b;break;}}
+            return {label:'Band ước tính',value:band.toFixed(1)+' / 9.0',note:isPartial?'Tham khảo từ phần luyện':'IELTS '+m.skill};
+          }
+          if(m.category==='TNTHPT'){
+            const s10=(Math.round((pct/10)*4)/4).toFixed(2).replace(/\.00$/,'');
+            return {label:'Điểm ước tính',value:s10+' / 10',note:isPartial?'Quy đổi từ phần lẻ':'Thang điểm THPT'};
+          }
+          return null;
         }
       };
 
@@ -18120,7 +18702,8 @@ function parseGrammarSegments(raw, english, fallback) {
           {key:'GENERAL',title:'Chuyên đề',sub:'Grammar & Vocabulary',pageTitle:'Chuyên đề luyện tập',icon:'layers',skills:['ALL','Grammar','Vocabulary']}
         ],
         selectedId:null, session:null, resultFilter:'all', attemptTimer:null, resultReason:'',
-        libraryView:'hub', activeCat:'TOEIC', activeSkill:'ALL', activeSeries:'ALL', activeType:'all', activeStatus:'all', searchQuery:'',
+        libraryView:'hub', categoryViewMode:'list', roadmapSelectedId:null,
+        activeCat:'TOEIC', activeSkill:'ALL', activeSeries:'ALL', activeType:'all', activeStatus:'all', searchQuery:'',
         detailScope:'all', detailMode:'exam',
         docFilter:'all', navOpen:false, mobilePane:'passage',
         _lastQStart:0, _scrollMemo:new Map(), _selectionCtx:null, _lastResultRecord:null,
@@ -18260,7 +18843,8 @@ function parseGrammarSegments(raw, english, fallback) {
         },
         prefs(){
           const p=StorageService.read(this.STORE_PREFS,{})||{};
-          return {autoNext:!!p.autoNext,splitRatio:Number.isFinite(Number(p.splitRatio))?Math.min(72,Math.max(28,Number(p.splitRatio))):50};
+          const rate=[0.8,1,1.25].includes(Number(p.audioRate))?Number(p.audioRate):1;
+          return {autoNext:!!p.autoNext,splitRatio:Number.isFinite(Number(p.splitRatio))?Math.min(72,Math.max(28,Number(p.splitRatio))):50,audioRate:rate};
         },
         savePrefs(patch){
           const next=Object.assign({},this.prefs(),patch);
@@ -18332,17 +18916,47 @@ function parseGrammarSegments(raw, english, fallback) {
         },
         reviewQueue(){
           const q=StorageService.read(this.STORE_QUEUE,[]);
-          return Array.isArray(q)?q:[];
+          if(!Array.isArray(q))return [];
+          return q.filter(x=>x&&x.testId&&x.qId).map(x=>({...x,box:Math.min(4,Math.max(1,Number(x.box)||1)),nextDueAt:Number(x.nextDueAt)||0,wrongCount:Math.max(1,Number(x.wrongCount)||1)}));
+        },
+        dueReviewQueue(){
+          const now=Date.now();
+          return this.reviewQueue().filter(x=>(AppState.data.tests||[]).some(t=>t.id===x.testId&&this.hasAccess(t))&&(x.nextDueAt||0)<=now);
         },
         saveReviewQueue(list){StorageService.write(this.STORE_QUEUE,list.slice(0,300));},
         pushWrongToQueue(test,wrongResults){
           if(!wrongResults.length)return;
+          const now=Date.now();
           const map=new Map(this.reviewQueue().map(item=>[item.testId+'::'+item.qId,item]));
           wrongResults.forEach(r=>{
             const k=test.id+'::'+r.q.id;
-            map.set(k,{testId:test.id,testName:test.name,qId:r.q.id,number:r.number,partLabel:r.partLabel,topic:r.q.topic||'',wrongCount:((map.get(k)?.wrongCount)||0)+1,lastWrongAt:Date.now()});
+            const prev=map.get(k);
+            map.set(k,{
+              testId:test.id,testName:test.name,qId:r.q.id,number:r.number,partLabel:r.partLabel,
+              topic:r.q.topic||'',wrongCount:(prev?.wrongCount||0)+1,streak:0,box:1,
+              lastWrongAt:now,nextDueAt:now
+            });
           });
-          this.saveReviewQueue([...map.values()].sort((a,b)=>b.lastWrongAt-a.lastWrongAt));
+          this.saveReviewQueue([...map.values()].sort((a,b)=>(a.nextDueAt||0)-(b.nextDueAt||0)||b.wrongCount-a.wrongCount));
+        },
+        updateQueueAfterReview(results){
+          const now=Date.now(),DAY=86400000;
+          const intervals={1:0,2:1,3:3,4:7};
+          const byQ=new Map(results.map(x=>[String(x.q.id),x.state]));
+          const next=[];
+          this.reviewQueue().forEach(item=>{
+            const st=byQ.get(String(item.qId));
+            if(!st){next.push(item);return;}
+            if(st==='correct'){
+              const nb=(item.box||1)+1;
+              if(nb>=3&&item.wrongCount<=1)return;
+              if(nb>=4)return;
+              next.push({...item,box:nb,streak:(item.streak||0)+1,nextDueAt:now+(intervals[nb]||3)*DAY});
+            }else{
+              next.push({...item,box:1,streak:0,wrongCount:(item.wrongCount||1)+1,lastWrongAt:now,nextDueAt:now});
+            }
+          });
+          this.saveReviewQueue(next);
         },
         testStatus(t){
           const d=this.anyDraftForTest(t.id);
@@ -18429,47 +19043,88 @@ function parseGrammarSegments(raw, english, fallback) {
           const doneTests=allTests.filter(t=>this.testStatus(t).state==='completed').length;
           const overallPct=totalTests?Math.round(doneTests/totalTests*100):0;
 
-          const tones={TOEIC:['blue','headphones','check'],IELTS:['mint','book-open','sparkles'],TNTHPT:['plum','clipboard-list','target'],GENERAL:['gold','layers','zap']};
+          const tones={
+            TOEIC:['blue','headphones','check','TOEIC'],
+            IELTS:['mint','book-open','sparkles','IELTS'],
+            TNTHPT:['plum','clipboard-list','target','THPT'],
+            GENERAL:['gold','layers','zap','TOPIC']
+          };
           const cards=this.CATEGORIES.map(cat=>{
             const tests=allTests.filter(t=>QuestionEngine.meta(t).category===cat.key);
             const done=tests.filter(t=>this.testStatus(t).state==='completed').length;
             const doing=tests.filter(t=>this.testStatus(t).state==='in_progress').length;
-            const pct=tests.length?Math.round(done/tests.length*100):0;
             const empty=!tests.length;
-            const [tone,mainIcon,miniIcon]=tones[cat.key]||['blue','clipboard-list','check'];
-            return '<button type="button" class="ex-hub-card '+(empty?'is-empty':'')+'" data-tone="'+tone+'" data-cat="'+cat.key+'" data-ex-cat="'+cat.key+'">'+
-              '<div class="ex-hub-art"><div class="ex-hub-art-main">'+this.icon(mainIcon,32)+'</div><div class="ex-hub-art-mini">'+this.icon(miniIcon,15)+'</div></div>'+
-              '<div class="ex-hub-body">'+
-                '<div class="ex-hub-body-top"><h3>'+this.esc(cat.title)+'</h3><span class="ex-hub-badge '+(empty?'':'is-ready')+'">'+(empty?'Chưa có đề':tests.length+' đề luyện')+'</span></div>'+
-                '<p>'+this.esc(cat.sub)+'</p>'+
-                (empty?'':'<div class="ex-hub-prog"><div class="bar"><i style="width:'+pct+'%"></i></div><span>'+done+'/'+tests.length+' xong'+(doing?' · '+doing+' đang làm':'')+'</span></div>')+
-              '</div>'+
-              '<div class="ex-hub-foot"><span>'+(empty?'Chưa có dữ liệu':'Mở thư viện '+this.esc(cat.title))+'</span>'+this.icon('arrow-right',15)+'</div>'+
-            '</button>';
+            const [tone,mainIcon,miniIcon,wmText]=tones[cat.key]||['blue','clipboard-list','check','TEST'];
+            const segCount=Math.min(10,Math.max(tests.length,4));
+            const doneSegs=tests.length?Math.round((done/tests.length)*segCount):0;
+            const doingSegs=(!doneSegs&&doing)?1:(doing?Math.min(segCount-doneSegs,Math.max(1,Math.round((doing/tests.length)*segCount))):0);
+            const segHtml=!empty?'<div class="ex-seg-bar" aria-hidden="true">'+Array.from({length:segCount},(_,i)=>'<i class="'+(i<doneSegs?'is-done':(i<doneSegs+doingSegs?'is-doing':''))+'"></i>').join('')+'</div><span class="ex-hub-prog-txt">'+done+'/'+tests.length+' đề đã xong'+(doing?' · '+doing+' đang làm':'')+'</span>':'';
+            return '<div class="ex-hub-card-wrap" data-tone="'+tone+'">'+
+              '<i class="ex-tape is-'+tone+'" aria-hidden="true"></i>'+
+              '<button type="button" class="ex-hub-card '+(empty?'is-empty':'')+'" data-tone="'+tone+'" data-cat="'+cat.key+'" data-ex-cat="'+cat.key+'">'+
+                '<span class="ex-wm" aria-hidden="true">'+wmText+'</span>'+
+                '<div class="ex-hub-art"><div class="ex-hub-art-main">'+this.icon(mainIcon,30)+'</div><div class="ex-hub-art-mini">'+this.icon(miniIcon,14)+'</div></div>'+
+                '<div class="ex-hub-body">'+
+                  '<div class="ex-hub-body-top"><h3><span class="ex-hl-swipe">'+this.esc(cat.title)+'</span></h3><span class="ex-hub-meta-txt '+(empty?'':'is-ready')+'">'+(empty?'Chưa có đề':tests.length+' đề')+'</span></div>'+
+                  '<p>'+this.esc(cat.sub)+'</p>'+
+                  segHtml+
+                '</div>'+
+                '<div class="ex-hub-foot"><span class="ex-hub-foot-link">'+(empty?'Chưa mở':'Mở thư viện')+' '+this.icon('arrow-right',14)+'</span></div>'+
+              '</button>'+
+            '</div>';
           }).join('');
+
+          const recentHist=this.history().filter(h=>h&&(AppState.data.tests||[]).some(t=>t.id===h.testId&&this.hasAccess(t))).slice(0,3);
+          const recentHtml=recentHist.length?
+            '<div class="ex-section-title"><h2>Hoạt động gần đây<span class="ex-dot">.</span></h2><span>'+recentHist.length+' lượt mới nhất</span></div>'+
+            '<div class="ex-recent-grid">'+recentHist.map(h=>{
+              const low=(h.pct||0)<60;
+              return '<button type="button" class="ex-recent-card" data-qe-open="'+this.esc(h.testId)+'">'+
+                '<div class="ex-recent-info"><strong>'+this.esc(h.testName||'Đề thi')+'</strong><small>'+this.esc(h.scopeLabel||'Full')+' · '+(h.mode==='exam'?'Thi thử':'Luyện tập')+' · '+new Date(h.finishedAt).toLocaleDateString('vi-VN')+'</small></div>'+
+                '<div class="ex-recent-score '+(low?'is-low':'')+'">'+Math.round(h.pct||0)+'%</div>'+
+              '</button>';
+            }).join('')+'</div>':'';
 
           const heroBtn=latest
             ?'<button type="button" class="ex-hero-btn" data-ex-resume="'+this.esc(latest.key)+'">'+this.icon('play',16)+' Tiếp tục: '+this.esc(latest.testName)+' '+this.icon('arrow-right',16)+'</button><button type="button" class="ex-hero-ghost" data-ex-discard="'+this.esc(latest.key)+'">Hủy bản nháp</button>'
             :'<button type="button" class="ex-hero-btn" data-ex-cat="TOEIC">'+this.icon('play',16)+' Bắt đầu luyện TOEIC '+this.icon('arrow-right',16)+'</button>';
-          const stripHtml=qQueue.length
-            ?'<button type="button" class="ex-hero-strip" data-ex-review-wrong><span>'+this.icon('rotate-ccw',17)+' Hàng đợi ôn tập: '+qQueue.length+' câu sai đang chờ ôn lại</span>'+this.icon('arrow-right',17)+'</button>'
-            :'';
+
+          const now=Date.now();
+          const dueCount=qQueue.filter(x=>(x.nextDueAt||0)<=now).length;
+          const repeatCount=qQueue.filter(x=>(x.wrongCount||1)>=2).length;
+          const srsPanel=qQueue.length?'<section class="ex-srs-card" aria-label="Ôn tập ngắt quãng câu sai">'+
+            '<i class="ex-tape is-gold" aria-hidden="true"></i>'+
+            '<div class="ex-srs-info">'+
+              '<h3>Ôn câu sai thông minh (Spaced Repetition)</h3>'+
+              '<div class="ex-srs-stats">'+
+                '<span class="is-due">Cần ôn ngay: <b>'+dueCount+' câu</b></span>'+
+                '<span>·</span><span>Tổng trong kho: <b>'+qQueue.length+' câu</b></span>'+
+                (repeatCount?'<span>·</span><span>Sai lặp lại (≥2 lần): <b>'+repeatCount+'</b></span>':'')+
+              '</div>'+
+            '</div>'+
+            '<div class="ex-srs-actions">'+
+              (dueCount?'<button type="button" class="btn btn-primary btn-sm" data-ex-review-due>'+this.icon('rotate-ccw',14)+' Ôn '+dueCount+' câu đến hạn</button>':'')+
+              '<button type="button" class="btn btn-outline btn-sm" data-ex-review-wrong>Ôn tất cả ('+qQueue.length+')</button>'+
+              '<button type="button" class="btn btn-outline btn-sm" data-ex-clear-queue title="Xóa hàng đợi">Xóa kho</button>'+
+            '</div>'+
+          '</section>':'';
 
           return '<div class="ex-shell">'+notice+
             '<section class="ex-hero tone-mint">'+
               '<div class="ex-hero-main">'+
                 '<div>'+
                   '<span class="ex-hero-eyebrow">LUYỆN ĐỀ HENGLISH</span>'+
-                  '<h1>Thư viện đề thi</h1>'+
+                  '<h1>Thư viện <span class="ex-hero-hl">đề thi</span></h1>'+
                   '<p>Luyện tập theo mục tiêu TOEIC, IELTS, THPT Quốc gia và chuyên đề. Làm bài tập trung, chấm điểm tự động và xem lại từng câu ngay trên giao diện đề thi.</p>'+
                   '<div class="ex-hero-actions">'+heroBtn+'</div>'+
                 '</div>'+
                 '<div class="ex-hero-ring-wrap"><div class="ex-hero-ring" style="--goal:'+overallPct+'%"><div><strong>'+overallPct+'%</strong><small>tiến độ chung</small></div></div><span>'+doneTests+' / '+totalTests+' đề hoàn thành</span></div>'+
               '</div>'+
-              stripHtml+
             '</section>'+
-            '<div class="ex-section-title"><h2>Chọn mục tiêu luyện đề</h2><span>'+totalTests+' đề khả dụng</span></div>'+
+            srsPanel+
+            '<div class="ex-section-title"><h2>Chọn mục tiêu luyện đề<span class="ex-dot">.</span></h2><span>'+totalTests+' đề khả dụng</span></div>'+
             '<section class="ex-hub-grid" aria-label="Danh mục đề thi">'+cards+'</section>'+
+            recentHtml+
           '</div>';
         },
         categoryLibrary(allTests,notice){
@@ -18503,13 +19158,22 @@ function parseGrammarSegments(raw, english, fallback) {
 
           const seriesOpts='<option value="ALL">Tất cả bộ đề</option>'+allSeries.map(s=>'<option value="'+this.esc(s.series)+'" '+(this.activeSeries===s.series?'selected':'')+'>'+this.esc(s.series)+' ('+s.total+')</option>').join('');
 
-          const seriesCardsHtml=allSeries.length>0?'<div class="ex-series-grid">'+allSeries.map(s=>
-            '<button type="button" class="ex-series-card '+(this.activeSeries===s.series?'is-active':'')+'" data-ex-series="'+this.esc(this.activeSeries===s.series?'ALL':s.series)+'">'+
-              '<div class="ex-series-card-top"><strong>'+this.esc(s.series)+'</strong><small>'+s.done+'/'+s.total+' đề xong</small></div>'+
-              '<div class="bar"><i style="width:'+s.progressPct+'%"></i></div>'+
-              '<small>'+(s.avgPct!=null?'Độ chính xác TB: '+s.avgPct+'%':(s.doing?s.doing+' đề đang làm':'Chưa bắt đầu'))+'</small>'+
-            '</button>'
-          ).join('')+'</div>':'';
+          const seriesTapes=['mint','blue','peach','plum'];
+          const seriesWmTone=['is-mint','is-blue','is-peach','is-plum'];
+          const seriesCardsHtml=allSeries.length>0?'<div class="ex-series-grid">'+allSeries.map((s,idx)=>{
+            const code=String(s.series||'').replace(/[^A-Za-z0-9]/g,'').slice(0,5).toUpperCase()||('B'+String(idx+1).padStart(2,'0'));
+            const tCls=seriesTapes[idx%seriesTapes.length];
+            const wCls=seriesWmTone[idx%seriesWmTone.length];
+            return '<button type="button" class="ex-series-card '+(this.activeSeries===s.series?'is-active':'')+'" data-idx="'+(idx%4)+'" data-ex-series="'+this.esc(this.activeSeries===s.series?'ALL':s.series)+'">'+
+              '<i class="ex-tape is-'+tCls+'" aria-hidden="true"></i>'+
+              '<div class="ex-series-card-inner">'+
+                '<span class="ex-wm '+wCls+'" aria-hidden="true">'+this.esc(code)+'</span>'+
+                '<div class="ex-series-card-top"><span class="ex-series-title">'+this.esc(s.series)+'</span><small>'+s.done+'/'+s.total+' xong</small></div>'+
+                '<div class="bar"><i style="width:'+s.progressPct+'%"></i></div>'+
+                '<small>'+(s.avgPct!=null?'Độ chính xác TB: '+s.avgPct+'%':(s.doing?s.doing+' đề đang làm':'Chưa bắt đầu'))+'</small>'+
+              '</div>'+
+            '</button>';
+          }).join('')+'</div>':'';
 
           const rowsHtml=filtered.map((t,idx)=>{
             const m=QuestionEngine.meta(t),p=QuestionEngine.plan(t),st=this.testStatus(t);
@@ -18536,6 +19200,12 @@ function parseGrammarSegments(raw, english, fallback) {
             ?'<div class="ex-section-box" style="align-items:center;text-align:center;padding:38px 20px"><div>'+this.icon(cat.icon,32)+'</div><h3>Chưa có đề thi trong mục '+this.esc(cat.title)+'</h3><p style="color:var(--muted);max-width:460px;margin:0">Các đề mới khi được nhập vào hệ thống sẽ tự động hiển thị tại đây. Các mục khác vẫn hoạt động bình thường.</p><button type="button" class="btn btn-outline btn-sm" data-ex-hub>Quay lại Thư viện đề thi</button></div>'
             :'<div class="ex-section-box" style="align-items:center;text-align:center;padding:38px 20px"><div>'+this.icon('search',28)+'</div><h3>Không tìm thấy đề phù hợp</h3><p style="color:var(--muted);margin:0">Hãy thử đổi từ khóa tìm kiếm hoặc bỏ bớt bộ lọc hiện tại.</p><button type="button" class="btn btn-outline btn-sm" data-ex-reset-filters>Xóa bộ lọc</button></div>';
 
+          const viewSwitch='<div class="ex-view-switch" role="tablist" aria-label="Kiểu hiển thị">'+
+            '<button type="button" class="'+(this.categoryViewMode!=='roadmap'?'is-active':'')+'" data-ex-view-mode="list">Danh sách</button>'+
+            '<button type="button" class="'+(this.categoryViewMode==='roadmap'?'is-active':'')+'" data-ex-view-mode="roadmap">Lộ trình sổ tay</button>'+
+          '</div>';
+          const mainContent=!filtered.length?emptyState:(this.categoryViewMode==='roadmap'?this.roadmapPanel(filtered,cat):'<div class="ex-test-list">'+rowsHtml+'</div>');
+
           return '<div class="ex-shell">'+notice+
             '<section class="ex-hero tone-'+tone+'">'+
               '<div class="ex-hero-main">'+
@@ -18560,10 +19230,80 @@ function parseGrammarSegments(raw, english, fallback) {
                 '<select id="ex-status-select" aria-label="Trạng thái"><option value="all" '+(this.activeStatus==='all'?'selected':'')+'>Mọi trạng thái</option><option value="not_started" '+(this.activeStatus==='not_started'?'selected':'')+'>Chưa làm</option><option value="in_progress" '+(this.activeStatus==='in_progress'?'selected':'')+'>Đang làm</option><option value="completed" '+(this.activeStatus==='completed'?'selected':'')+'>Đã hoàn thành</option></select>'+
               '</div>'+
             '</section>'+
-            (seriesCardsHtml?'<div class="ex-section-title"><h2>Tiến độ theo bộ đề</h2><span>'+allSeries.length+' nhóm</span></div>'+seriesCardsHtml:'')+
-            '<div class="ex-section-title"><h2>Danh sách đề luyện</h2><span>'+filtered.length+' đề</span></div>'+
-            (filtered.length?'<div class="ex-test-list">'+rowsHtml+'</div>':emptyState)+
+            (seriesCardsHtml?'<div class="ex-section-title"><h2>Tiến độ theo bộ đề<span class="ex-dot">.</span></h2><span>'+allSeries.length+' nhóm</span></div>'+seriesCardsHtml:'')+
+            '<div class="ex-section-title" style="align-items:center"><h2>'+(this.categoryViewMode==='roadmap'?'Lộ trình luyện đề':'Danh sách đề luyện')+'<span class="ex-dot">.</span></h2><div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><span>'+filtered.length+' đề</span>'+viewSwitch+'</div></div>'+
+            mainContent+
           '</div>';
+        },
+        roadmapPanel(tests,cat){
+          const firstActive=tests.find(t=>this.testStatus(t).state==='in_progress')||tests.find(t=>this.testStatus(t).state==='not_started')||tests[0];
+          const selTest=tests.find(t=>t.id===this.roadmapSelectedId)||firstActive;
+          const selIdx=Math.max(0,tests.findIndex(t=>t.id===selTest.id));
+          const selMeta=QuestionEngine.meta(selTest),selPlan=QuestionEngine.plan(selTest),selSt=this.testStatus(selTest);
+          const doneTotal=tests.filter(t=>this.testStatus(t).state==='completed').length;
+
+          // Group nodes into serpentine rows of 4 (even rows LTR, odd rows RTL)
+          const items=tests.map((t,i)=>({t,i,st:this.testStatus(t)}));
+          const rows=[];
+          for(let k=0;k<items.length;k+=4)rows.push(items.slice(k,k+4));
+          const lastRow=rows[rows.length-1]||[];
+          const addGoalInline=lastRow.length<4;
+
+          const nodeBtn=({t,i,st})=>{
+            const isSel=t.id===selTest.id;
+            const isNext=t.id===firstActive.id&&st.state!=='completed';
+            const cls=st.state==='completed'?'is-completed':(st.state==='in_progress'?'is-in-progress':'');
+            const sub=st.state==='completed'?(st.bestPct+'%'):(st.state==='in_progress'?(st.answered+'/'+st.total):QuestionEngine.plan(t).available+' câu');
+            return '<button type="button" class="ex-nb-node '+cls+(isSel?' is-selected':'')+'" data-ex-nb-node="'+this.esc(t.id)+'">'+
+              (isNext?'<span class="ex-nb-node-pill">'+(st.state==='in_progress'?'Đang làm →':'Bắt đầu →')+'</span>':'')+
+              '<span class="ex-nb-circle">'+(st.state==='completed'?this.icon('check',24):(i+1))+'</span>'+
+              '<span class="ex-nb-label">'+this.esc(t.name)+'</span>'+
+              '<span class="ex-nb-sub">'+this.esc(sub)+'</span>'+
+            '</button>';
+          };
+          const goalNode='<div class="ex-nb-node is-goal" style="cursor:default">'+
+            '<span class="ex-nb-circle">'+this.icon('award',24)+'</span>'+
+            '<span class="ex-nb-label">'+(cat.key==='TOEIC'?'Mốc TOEIC 900+':'Hoàn thành chặng')+'</span>'+
+            '<span class="ex-nb-sub">'+doneTotal+'/'+tests.length+' đề</span>'+
+          '</div>';
+
+          const rowsHtml=rows.map((rItems,rIdx)=>{
+            const isLast=rIdx===rows.length-1;
+            const rev=rIdx%2===1;
+            return '<div class="ex-nb-row '+(rev?'is-rev':'')+'">'+rItems.map(nodeBtn).join('')+(isLast&&addGoalInline?goalNode:'')+'</div>';
+          }).join('')+(!addGoalInline?'<div class="ex-nb-row '+(rows.length%2===1?'is-rev':'')+'">'+goalNode+'</div>':'');
+
+          const pctNow=tests.length?Math.round(doneTotal/tests.length*100):0;
+          const milestones=cat.key==='TOEIC'
+            ?[['Nền tảng (500+)',25],['Tự tin (700+)',60],['Thành thạo (900+)',100]]
+            :[['Khởi động chặng',25],['Tăng tốc',60],['Chinh phục toàn bộ',100]];
+          const msHtml=milestones.map(([lbl,target])=>'<div class="ex-nb-ms-row '+(pctNow>=target?'is-hit':'')+'"><span>'+(pctNow>=target?'✓ ':'○ ')+this.esc(lbl)+'</span><span>'+target+'%</span></div>').join('');
+
+          const ringsHtml=Array.from({length:12},()=>'<i class="ex-nb-ring" aria-hidden="true"></i>').join('');
+
+          return '<div class="ex-notebook-wrap"><div class="ex-notebook">'+
+            '<div class="ex-nb-left">'+
+              '<div class="ex-nb-head"><h3>Chặng '+this.esc(cat.title)+'<span style="color:var(--p)">.</span></h3><span>'+doneTotal+'/'+tests.length+' đề hoàn thành · '+(tests.length-doneTotal)+' đề còn lại</span></div>'+
+              '<div class="ex-nb-rows">'+rowsHtml+'</div>'+
+            '</div>'+
+            '<div class="ex-nb-spine" aria-hidden="true">'+ringsHtml+'</div>'+
+            '<aside class="ex-nb-right">'+
+              '<div class="ex-nb-preview-top">'+
+                '<div class="ex-nb-badge"><small>ĐỀ</small><strong>'+(selIdx+1)+'</strong></div>'+
+                '<div><h4>'+this.esc(selTest.name)+'</h4><p>'+this.esc(selMeta.series)+' · '+this.esc(selSt.label)+'</p></div>'+
+              '</div>'+
+              '<div class="ex-nb-stats">'+
+                '<div class="ex-nb-stat"><strong>'+selPlan.available+'</strong><small>Câu hỏi</small></div>'+
+                '<div class="ex-nb-stat"><strong>'+this.timeMinutes(selTest)+'′</strong><small>Thời gian</small></div>'+
+                '<div class="ex-nb-stat"><strong>'+(selSt.bestPct!=null?selSt.bestPct+'%':'—')+'</strong><small>Điểm cao nhất</small></div>'+
+                '<div class="ex-nb-stat"><strong>'+(selSt.state==='in_progress'?(selSt.answered+'/'+selSt.total):(selSt.attempts||0))+'</strong><small>'+(selSt.state==='in_progress'?'Tiến độ nháp':'Số lần làm')+'</small></div>'+
+              '</div>'+
+              (selSt.draft
+                ?'<button type="button" class="btn btn-primary" data-ex-resume="'+this.esc(selSt.draft.key)+'">Tiếp tục làm bài '+this.icon('arrow-right',15)+'</button>'
+                :'<button type="button" class="btn btn-primary" data-qe-open="'+this.esc(selTest.id)+'">'+(selSt.state==='completed'?'Xem & Làm lại đề':'Mở đề ngay')+' '+this.icon('arrow-right',15)+'</button>')+
+              '<div class="ex-nb-milestones"><h5>Mốc mục tiêu chặng</h5>'+msHtml+'</div>'+
+            '</aside>'+
+          '</div></div>';
         },
 
         /* ==================== TEST DETAIL (AUTO PART SPLITTING) ==================== */
@@ -18617,10 +19357,22 @@ function parseGrammarSegments(raw, english, fallback) {
               '</div>'+
             '</section>'+
             valHtml+
-            '<section class="ex-section-box"><h2>Phạm vi luyện tập</h2><div class="ex-scope-grid">'+scopeButtons+'</div></section>'+
+            '<section class="ex-section-box is-paper"><i class="ex-tape is-sand" aria-hidden="true"></i><h2>Phạm vi luyện tập</h2><div class="ex-scope-grid">'+scopeButtons+'</div></section>'+
             '<section class="ex-section-box"><h2>Chế độ làm bài</h2><div class="ex-mode-grid">'+
-              '<button type="button" class="ex-mode-card '+(this.detailMode==='exam'?'is-selected':'')+'" data-ex-mode="exam"><div class="ex-mode-card-top">'+this.icon('clock',20)+'<strong>Thi thử</strong></div><p>Giới hạn thời gian ('+scopedMins+' phút), khóa toàn màn hình và chống sao chép; xem lại đúng/sai sau khi nộp.</p></button>'+
-              '<button type="button" class="ex-mode-card '+(this.detailMode==='practice'?'is-selected':'')+'" data-ex-mode="practice"><div class="ex-mode-card-top">'+this.icon('book-open',20)+'<strong>Luyện tập</strong></div><p>Tự chọn tốc độ, kiểm tra đáp án ngay, bôi đen để highlight và tra/lưu từ vựng nhanh.</p></button>'+
+              '<button type="button" class="ex-mode-card '+(this.detailMode==='exam'?'is-selected':'')+'" data-mode="exam" data-ex-mode="exam">'+
+                '<i class="ex-tape is-peach" aria-hidden="true"></i>'+
+                '<span class="ex-wm is-peach" aria-hidden="true">EXAM</span>'+
+                '<div class="ex-mode-card-top"><span class="ex-mode-card-title">'+this.icon('clock',20)+'<strong>Thi thử</strong></span><span class="ex-mode-radio" aria-hidden="true">'+this.icon('check',14)+'</span></div>'+
+                '<p>Mô phỏng áp lực phòng thi thật, tự động chấm và khóa sao chép trong lúc làm.</p>'+
+                '<div class="ex-mode-chips"><span class="ex-mode-chip">'+this.icon('clock',13)+' Giới hạn '+scopedMins+' phút</span><span class="ex-mode-chip">'+this.icon('maximize-2',13)+' Khóa toàn màn hình (Esc sẽ tạm khóa)</span><span class="ex-mode-chip">'+this.icon('lock',13)+' Xem đúng / sai chi tiết sau khi nộp</span></div>'+
+              '</button>'+
+              '<button type="button" class="ex-mode-card '+(this.detailMode==='practice'?'is-selected':'')+'" data-mode="practice" data-ex-mode="practice">'+
+                '<i class="ex-tape is-blue" aria-hidden="true"></i>'+
+                '<span class="ex-wm is-blue" aria-hidden="true">STUDY</span>'+
+                '<div class="ex-mode-card-top"><span class="ex-mode-card-title">'+this.icon('book-open',20)+'<strong>Luyện tập</strong></span><span class="ex-mode-radio" aria-hidden="true">'+this.icon('check',14)+'</span></div>'+
+                '<p>Học chủ động theo tốc độ riêng, hỗ trợ highlight và sổ tay từ vựng.</p>'+
+                '<div class="ex-mode-chips"><span class="ex-mode-chip">'+this.icon('check-circle-2',13)+' Kiểm tra đáp án ngay từng câu</span><span class="ex-mode-chip">'+this.icon('edit-3',13)+' Bôi đen đoạn văn để highlight</span><span class="ex-mode-chip">'+this.icon('bookmark',13)+' Tra nghĩa & lưu từ vào Flashcards</span></div>'+
+              '</button>'+
             '</div></section>'+
             '<section class="ex-launch-bar">'+
               '<div class="ex-launch-summary">Phạm vi đang chọn: <strong>'+this.esc(scopeLabel)+' ('+scopedPlan.available+' câu · '+scopedMins+' phút)</strong> · <strong>'+(this.detailMode==='exam'?'Thi thử':'Luyện tập')+'</strong></div>'+
@@ -18831,8 +19583,7 @@ function parseGrammarSegments(raw, english, fallback) {
             const wrongs=r.results.filter(x=>x.state==='wrong'||(reason==='timeout'&&x.state==='blank'));
             this.pushWrongToQueue(s.test,wrongs);
           }else{
-            const rightIds=new Set(s.score.results.filter(x=>x.state==='correct').map(x=>x.q.id));
-            this.saveReviewQueue(this.reviewQueue().filter(item=>!rightIds.has(item.qId)));
+            this.updateQueueAfterReview(s.score.results);
           }
           const confirm=document.getElementById('confirm-modal');if(confirm)confirm.classList.add('hidden');
           Router.navigate('exercise-result');
@@ -18852,20 +19603,55 @@ function parseGrammarSegments(raw, english, fallback) {
           const wrongCount=r.wrong;
           const testVocab=this.collectSessionVocab(s);
 
-          const partBarsHtml=(r.partStats&&r.partStats.length)?'<section class="ex-section-box"><h2>Kết quả theo từng Part</h2><div class="ex-part-bars">'+
+          const weakestPart=(!s.isReviewSession&&r.partStats&&r.partStats.length>1)?[...r.partStats].sort((a,b)=>a.pct-b.pct||b.wrong-a.wrong)[0]:null;
+          const partBarsHtml=(r.partStats&&r.partStats.length)?'<section class="ex-section-box"><i class="ex-tape is-mint" aria-hidden="true"></i><div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap"><h2>Kết quả theo từng Part</h2>'+(weakestPart&&weakestPart.pct<100?'<button type="button" class="btn btn-outline btn-sm" data-ex-practice-part="'+this.esc(weakestPart.key)+'">Luyện riêng '+this.esc(weakestPart.label)+' →</button>':'')+'</div><div class="ex-part-bars">'+
             r.partStats.map(p=>'<div class="ex-part-bar-row"><div class="ex-part-bar-head"><strong>'+this.esc(p.label)+'</strong><span>'+p.correct+'/'+p.total+' ('+p.pct+'%)</span></div><div class="bar"><i style="width:'+p.pct+'%"></i></div></div>').join('')+
           '</div></section>':'';
 
-          const topicHtml=(r.topicStats&&r.topicStats.length)?'<section class="ex-section-box"><h2>Chủ điểm cần chú ý</h2><div class="ex-topic-list">'+
+          const topicHtml=(r.topicStats&&r.topicStats.length)?'<section class="ex-section-box"><i class="ex-tape is-gold" aria-hidden="true"></i><h2>Chủ điểm cần chú ý</h2><div class="ex-topic-list">'+
             r.topicStats.slice(0,6).map(t=>'<div class="ex-topic-row"><strong>'+this.esc(t.topic)+'</strong><span class="'+(t.pct<70?'is-weak':'is-ok')+'">'+t.correct+'/'+t.total+' ('+t.pct+'%)</span></div>').join('')+
           '</div></section>':'';
 
-          const qMapHtml='<section class="ex-section-box">'+
+          const slowest=r.results
+            .map(x=>({x,sec:Math.round((s.perQuestionTime&&s.perQuestionTime[x.q.id])||0)}))
+            .filter(item=>item.sec>=3)
+            .sort((a,b)=>b.sec-a.sec)
+            .slice(0,4);
+          const paceStateLabel={correct:'✓ Đúng',wrong:'✕ Sai',blank:'— Bỏ trống',partial:'~ Một phần'};
+          const paceHtml=slowest.length?'<section class="ex-section-box"><i class="ex-tape is-blue" aria-hidden="true"></i><div style="display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap"><h2>Câu tốn nhiều thời gian nhất</h2><span style="font-size:12.5px;color:var(--muted);font-weight:650">TB '+avgSec+' giây/câu</span></div><div class="ex-pace-grid">'+
+            slowest.map(({x,sec})=>'<button type="button" class="ex-pace-card" data-ex-open-review="'+x.index+'"><strong>Câu '+x.number+'</strong><small>'+sec+' giây suy nghĩ</small><span class="ex-pace-state '+x.state+'">'+(paceStateLabel[x.state]||x.state)+'</span></button>').join('')+
+          '</div></section>':'';
+
+          const qMapHtml='<section class="ex-section-box is-paper"><i class="ex-tape is-sand" aria-hidden="true"></i>'+
             '<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap"><div><h2>Bản đồ đúng / sai từng câu</h2><p style="font-size:13px;color:var(--muted);margin:3px 0 0">Bấm vào bất kỳ số câu nào để mở lại đúng giao diện làm bài và xem đáp án trong ngữ cảnh.</p></div><div class="ex-qmap-legend"><span><i class="correct"></i>Đúng ('+r.correct+')</span><span><i class="wrong"></i>Sai ('+r.wrong+')</span><span><i class="blank"></i>Bỏ trống ('+r.blank+')</span></div></div>'+
             '<div class="ex-qmap-grid">'+r.results.map(x=>'<button type="button" class="ex-qmap-btn '+x.state+'" data-ex-open-review="'+x.index+'" title="Xem lại câu '+x.number+'">'+x.number+'</button>').join('')+'</div>'+
           '</section>';
 
-          const compareHtml=(prevAttempts.length>1)?'<section class="ex-section-box"><h2>So sánh với các lần làm trước</h2><div style="overflow-x:auto"><table class="ex-history-table"><thead><tr><th>Lần làm</th><th>Phạm vi</th><th>Đúng/Tổng</th><th>Độ chính xác</th><th>Thời gian</th></tr></thead><tbody>'+
+          const estScore=s.isReviewSession?null:QuestionEngine.estimateScore(s.test,r,s.scopeKey);
+          const trendSvg=(()=>{
+            if(prevAttempts.length<2)return '';
+            const pts=[...prevAttempts].slice(0,8).reverse();
+            const W=520,H=165,pL=38,pR=20,pT=22,pB=30;
+            const cW=W-pL-pR,cH=H-pT-pB;
+            const xAt=i=>pts.length===1?pL+cW/2:pL+(i/(pts.length-1))*cW;
+            const yAt=v=>pT+cH-(Math.max(0,Math.min(100,v))/100)*cH;
+            const line=pts.map((h,i)=>(i===0?'M':'L')+xAt(i).toFixed(1)+','+yAt(h.pct||0).toFixed(1)).join(' ');
+            const area=line+' L'+xAt(pts.length-1).toFixed(1)+','+(pT+cH)+' L'+xAt(0).toFixed(1)+','+(pT+cH)+' Z';
+            return '<div class="ex-trend-wrap"><svg class="ex-trend-svg" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Biểu đồ tiến bộ qua các lần làm">'+
+              [0,50,100].map(v=>'<line class="ex-trend-grid" x1="'+pL+'" y1="'+yAt(v)+'" x2="'+(W-pR)+'" y2="'+yAt(v)+'"></line><text class="ex-trend-axis" x="'+(pL-8)+'" y="'+(yAt(v)+4)+'" text-anchor="end">'+v+'%</text>').join('')+
+              '<path class="ex-trend-area" d="'+area+'"></path>'+
+              '<path class="ex-trend-line" d="'+line+'"></path>'+
+              pts.map((h,i)=>{
+                const cx=xAt(i).toFixed(1),cy=yAt(h.pct||0).toFixed(1);
+                const dLbl=i===pts.length-1?'Mới nhất':new Date(h.finishedAt).toLocaleDateString('vi-VN',{day:'2-digit',month:'2-digit'});
+                return '<circle class="ex-trend-dot" cx="'+cx+'" cy="'+cy+'" r="4.5"><title>'+dLbl+': '+h.pct+'%</title></circle>'+
+                  '<text class="ex-trend-val" x="'+cx+'" y="'+(Math.max(12,Number(cy)-9))+'" text-anchor="middle">'+h.pct+'%</text>'+
+                  '<text class="ex-trend-axis" x="'+cx+'" y="'+(H-8)+'" text-anchor="middle">'+dLbl+'</text>';
+              }).join('')+
+            '</svg></div>';
+          })();
+
+          const compareHtml=(prevAttempts.length>1)?'<section class="ex-section-box"><i class="ex-tape is-blue" aria-hidden="true"></i><h2>Biểu đồ & lịch sử các lần làm trước</h2>'+trendSvg+'<div style="overflow-x:auto"><table class="ex-history-table"><thead><tr><th>Lần làm</th><th>Phạm vi</th><th>Đúng/Tổng</th><th>Độ chính xác</th><th>Thời gian</th></tr></thead><tbody>'+
             prevAttempts.slice(0,5).map((h,i)=>'<tr><td>'+(i===0?'<strong>Vừa xong</strong>':'Lần trước')+' · '+new Date(h.finishedAt).toLocaleDateString('vi-VN')+'</td><td>'+this.esc(h.scopeLabel)+'</td><td class="tabular-nums">'+h.correct+'/'+h.total+'</td><td class="tabular-nums"><strong>'+h.pct+'%</strong></td><td class="tabular-nums">'+formatDuration(h.elapsedSec||0)+'</td></tr>').join('')+
           '</tbody></table></div></section>':'';
 
@@ -18876,7 +19662,8 @@ function parseGrammarSegments(raw, english, fallback) {
                   '<span class="ex-hero-eyebrow">'+(s.mode==='exam'?'Thi thử':'Luyện tập')+' · '+this.esc(s.scopeLabel)+' · '+(this.resultReason==='timeout'?'Hết giờ – đã tự nộp':'Đã nộp bài')+'</span>'+
                   '<h1>'+this.esc(s.test.name)+'</h1>'+
                   '<p>Hoàn thành '+s.entries.length+' câu trong '+formatDuration(s.elapsed)+' · Trung bình '+avgSec+' giây/câu · '+this.niceNumber(r.earned)+'/'+this.niceNumber(r.possible)+' điểm</p>'+
-                  '<div class="ex-hero-actions">'+
+                  (estScore?'<div class="ex-est-score"><span>'+this.esc(estScore.label)+':</span><strong>'+this.esc(estScore.value)+'</strong><small>· '+this.esc(estScore.note)+'</small></div>':'')+
+                  '<div class="ex-hero-actions" style="margin-top:16px">'+
                     '<button type="button" class="ex-hero-btn" data-ex-open-review="">'+this.icon('eye',16)+' Xem lại trên giao diện đề thi '+this.icon('arrow-right',16)+'</button>'+
                     (wrongCount?'<button type="button" class="ex-hero-ghost" data-ex-retry-wrong>'+this.icon('rotate-ccw',15)+' Ôn '+wrongCount+' câu sai</button>':'')+
                     (testVocab.length?'<button type="button" class="ex-hero-ghost" data-ex-open-flashcards>'+this.icon('layers',15)+' Flashcards ('+testVocab.length+' từ)</button>':'')+
@@ -18888,6 +19675,7 @@ function parseGrammarSegments(raw, english, fallback) {
               '</div>'+
             '</section>'+
             qMapHtml+
+            paceHtml+
             (partBarsHtml||topicHtml?'<div class="ex-analytics-grid">'+partBarsHtml+topicHtml+'</div>':'')+
             compareHtml+
             '<section class="ex-section-box"><div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap"><h2>Review nhanh đáp án</h2><div class="study-test-tabs">'+[['all','Tất cả ('+r.results.length+')'],['correct','Đúng ('+r.correct+')'],['wrong','Sai ('+r.wrong+')'],['blank','Bỏ trống ('+r.blank+')']].map(([key,label])=>'<button class="btn btn-outline btn-sm '+(this.resultFilter===key?'active':'')+'" data-qe-filter="'+key+'">'+label+'</button>').join('')+'</div></div>'+
@@ -19335,10 +20123,27 @@ function parseGrammarSegments(raw, english, fallback) {
           const a=QuestionEngine.audioInfo(e.q,e.g);
           if(!a.url&&!a.transcript)return '';
           if(review)return a.transcript&&a.scope==='group'?'<details class="qe-transcript"><summary>Transcript</summary><div class="qe-passage">'+this.esc(a.transcript)+'</div></details>':'';
+          const s=this.session,allowTools=!s||s.mode!=='exam'||s.reviewMode;
+          const rate=this.prefs().audioRate||1;
+          const markers=Object.entries((s&&s.audioMarkers)||{})
+            .filter(([qId])=>s.entries.some(x=>x.q.id===qId&&x.g.id===e.g.id))
+            .map(([qId,sec])=>{const ent=s.entries.find(x=>x.q.id===qId);return ent?{num:ent.number,sec:Number(sec)||0}:null;})
+            .filter(Boolean).sort((x,y)=>x.sec-y.sec);
+          const fmtT=sec=>String(Math.floor(sec/60)).padStart(2,'0')+':'+String(Math.floor(sec%60)).padStart(2,'0');
+          const toolsHtml=(a.url&&allowTools)?'<div class="ex-audio-tools">'+
+            '<button type="button" class="ex-audio-btn" data-ex-audio-seek="-5" title="Tua lùi 5 giây">−5s</button>'+
+            '<button type="button" class="ex-audio-btn" data-ex-audio-seek="5" title="Tua tới 5 giây">+5s</button>'+
+            '<span class="ex-audio-sep" aria-hidden="true"></span>'+
+            [0.8,1,1.25].map(r=>'<button type="button" class="ex-audio-btn '+(rate===r?'is-active':'')+'" data-ex-audio-rate="'+r+'">'+r+'×</button>').join('')+
+            '<span class="ex-audio-sep" aria-hidden="true"></span>'+
+            '<button type="button" class="ex-audio-btn" data-ex-audio-mark="'+this.esc(e.q.id)+'" title="Đánh dấu mốc thời gian cho câu hiện tại">Lưu mốc câu '+e.number+'</button>'+
+            (markers.length?'<div class="ex-audio-markers">'+markers.map(mk=>'<button type="button" class="ex-marker-chip" data-ex-audio-jump="'+mk.sec.toFixed(1)+'">Câu '+mk.num+' · '+fmtT(mk.sec)+'</button>').join('')+'</div>':'')+
+          '</div>':'';
           return '<section class="qe4-audio-bar card"><div class="qe4-audio-label"><span class="qe4-audio-icon">'+this.icon('headphones',24)+'</span><div><strong>'+this.esc(e.g.section||'Listening')+'</strong><small>'+(a.scope==='question'?'Audio câu hiện tại':'Audio chung của cả phần')+'</small></div></div><div class="qe4-audio-controls">'+
-            (a.url?'<audio id="qe-audio" controls preload="none" src="'+this.esc(a.url)+'"></audio><small id="qe-audio-error" hidden>Chưa thể phát bản thu. Hãy thử lại hoặc dùng giọng đọc thay thế (nếu có).</small>':'')+
+            (a.url?'<audio id="qe-audio" controls preload="metadata" src="'+this.esc(a.url)+'"></audio><small id="qe-audio-error" hidden>Chưa thể phát bản thu. Hãy thử lại hoặc dùng giọng đọc thay thế (nếu có).</small>':'')+
             (a.transcript?'<button class="btn btn-outline btn-sm" data-qe-action="listen">'+this.icon('volume-2',17)+' '+(a.url?'Giọng đọc thay thế':'Nghe bài')+'</button>':'')+
-            '<button class="btn btn-outline btn-sm" data-qe-action="stop">'+this.icon('square',15)+' Dừng</button></div>'+
+            '<button class="btn btn-outline btn-sm" data-qe-action="stop">'+this.icon('square',15)+' Dừng</button>'+
+            toolsHtml+'</div>'+
             (a.transcript&&!a.url?'<small class="qe4-audio-note">Giọng đọc mô phỏng</small>':'')+'</section>';
         },
         context(e,review=false){
@@ -19639,6 +20444,49 @@ function parseGrammarSegments(raw, english, fallback) {
               return;
             }
             if(t.closest('[data-ex-next-wrong]')){this.nextWrongQuestion();return;}
+            const vmBtn=t.closest('[data-ex-view-mode]');
+            if(vmBtn){this.categoryViewMode=vmBtn.getAttribute('data-ex-view-mode')||'list';UIEngine.render();return;}
+            const nbBtn=t.closest('[data-ex-nb-node]');
+            if(nbBtn){this.roadmapSelectedId=nbBtn.getAttribute('data-ex-nb-node');UIEngine.render();return;}
+            const aSeek=t.closest('[data-ex-audio-seek]');
+            if(aSeek){const aud=document.getElementById('qe-audio');if(aud){aud.currentTime=Math.max(0,Math.min(isFinite(aud.duration)?aud.duration:Infinity,(aud.currentTime||0)+Number(aSeek.getAttribute('data-ex-audio-seek'))));}return;}
+            const aRate=t.closest('[data-ex-audio-rate]');
+            if(aRate){const r=Number(aRate.getAttribute('data-ex-audio-rate'))||1;this.savePrefs({audioRate:r});const aud=document.getElementById('qe-audio');if(aud)aud.playbackRate=r;document.querySelectorAll('[data-ex-audio-rate]').forEach(b=>b.classList.toggle('is-active',Number(b.getAttribute('data-ex-audio-rate'))===r));return;}
+            const aMark=t.closest('[data-ex-audio-mark]');
+            if(aMark&&this.session){
+              const aud=document.getElementById('qe-audio');
+              const s=this.session,qId=aMark.getAttribute('data-ex-audio-mark');
+              if(aud&&qId){
+                if(!s.audioMarkers)s.audioMarkers={};
+                s.audioMarkers[qId]=Math.round((aud.currentTime||0)*10)/10;
+                const tools=aMark.closest('.ex-audio-tools');
+                const cur=this.current?this.current():s.entries[s.index];
+                if(tools&&cur){
+                  const fmtT=sec=>String(Math.floor(sec/60)).padStart(2,'0')+':'+String(Math.floor(sec%60)).padStart(2,'0');
+                  const markers=Object.entries(s.audioMarkers)
+                    .filter(([id])=>s.entries.some(x=>x.q.id===id&&x.g.id===cur.g.id))
+                    .map(([id,sec])=>{const ent=s.entries.find(x=>x.q.id===id);return ent?{num:ent.number,sec:Number(sec)||0}:null;})
+                    .filter(Boolean).sort((x,y)=>x.sec-y.sec);
+                  let box=tools.querySelector('.ex-audio-markers');
+                  if(!box){box=document.createElement('div');box.className='ex-audio-markers';tools.appendChild(box);}
+                  box.innerHTML=markers.map(mk=>'<button type="button" class="ex-marker-chip" data-ex-audio-jump="'+mk.sec.toFixed(1)+'">Câu '+mk.num+' · '+fmtT(mk.sec)+'</button>').join('');
+                }
+                showToast('Đã lưu mốc nghe','Có thể bấm vào chip mốc để tua lại nhanh.');
+              }
+              return;
+            }
+            const aJump=t.closest('[data-ex-audio-jump]');
+            if(aJump){const aud=document.getElementById('qe-audio');if(aud){aud.currentTime=Math.max(0,Number(aJump.getAttribute('data-ex-audio-jump'))||0);aud.play().catch(()=>{});}return;}
+            if(t.closest('[data-ex-review-due]')){this.startWrongReview(this.dueReviewQueue());return;}
+            const partBtn=t.closest('[data-ex-practice-part]');
+            if(partBtn&&this.session?.test){
+              this.selectedId=this.session.test.id;
+              this.detailScope=partBtn.getAttribute('data-ex-practice-part')||'all';
+              this.detailMode='practice';
+              this.clear();
+              Router.navigate('exercise-detail');
+              return;
+            }
 
             const el=t.closest('[data-ex-hub],[data-ex-cat],[data-ex-skill],[data-ex-series],[data-ex-reset-filters],[data-ex-scope],[data-ex-mode],[data-ex-resume],[data-ex-discard],[data-ex-review-wrong],[data-ex-clear-queue],[data-ex-retry-wrong],[data-ex-open-flashcards],[data-ex-save-word],[data-ex-speak],[data-ex-lookup-close],[data-ex-toggle-autonext],[data-ex-doc],[data-ex-hl-clear],[data-qe-open],[data-qe-start],[data-qe-action],[data-qe-jump],[data-qe-group-jump],[data-qe-filter],button[data-qe-choice-id],[data-qe-check-id],[data-qe-flag-id],[data-qe-order-id],[data-qe-map-choice],[data-qe-slot-jump],[data-qe-focus-slot],[data-qe-mobile-pane]');
             if(!el||el.disabled)return;
@@ -19787,7 +20635,7 @@ function parseGrammarSegments(raw, english, fallback) {
             }
           });
 
-          document.addEventListener('play',ev=>{if(ev.target.id==='qe-audio'&&AudioEngine.supported)AudioEngine.stop();},true);
+          document.addEventListener('play',ev=>{if(ev.target.id==='qe-audio'){if(AudioEngine.supported)AudioEngine.stop();const allowTools=!this.session||this.session.mode!=='exam'||this.session.reviewMode;ev.target.playbackRate=allowTools?(this.prefs().audioRate||1):1;}},true);
           document.addEventListener('error',ev=>{const t=ev.target;if(t.id==='qe-audio'){const msg=document.getElementById('qe-audio-error');if(msg)msg.hidden=false;}else if(t.tagName==='IMG'&&t.closest('.qe-media-img')){t.hidden=true;const msg=t.parentElement.querySelector('.qe-media-error');if(msg)msg.hidden=false;}else if(t.tagName==='IMG'&&t.classList.contains('qe4-map-image')){t.hidden=true;t.parentElement.classList.add('schematic');}},true);
           document.addEventListener('visibilitychange',()=>{if(document.hidden&&this.session&&!this.session.finished&&!this.session.isReviewSession){this.recordTimeSpent();this.persistSession(AppState.currentView==='exercise-run');}});
           window.addEventListener('beforeunload',ev=>{
