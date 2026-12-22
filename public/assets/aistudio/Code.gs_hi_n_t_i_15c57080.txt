@@ -1,0 +1,301 @@
+/** HENGLISH STUDY — Phase 4 · Exam profiles (Google Apps Script)
+ * Keep Spreadsheet private; deploy Web App as owner. Only authorized class
+ * courses are returned to the GAS UI. The default GET export is public-only.
+ */
+const CONFIG = {
+  SPREADSHEET_ID: '1o8VhwjWGJ7xYZIpS5aNxtH_WMdtsWe_-b2dKdOEhPb4',
+  SHEET_NAME: 'DATA',
+  APP_NAME: 'HENGLISH STUDY',
+  CLASSES_SHEET: 'CLASSES',
+  TESTS_SHEET: 'TESTS',
+  GROUPS_SHEET: 'QUESTION_GROUPS',
+  QUESTIONS_SHEET: 'QUESTIONS',
+  ACCESS_HOURS: 12
+};
+const CLASS_HEADERS = ['Class ID','Class Name','Enrollment Key','Status','Expires At','Dictation Courses','Test IDs','Description'];
+
+function doGet(e) {
+  if (e && e.parameter && e.parameter.view === 'app') {
+    return HtmlService.createHtmlOutputFromFile('index').setTitle(CONFIG.APP_NAME)
+      .addMetaTag('viewport', 'width=device-width, initial-scale=1.0');
+  }
+  // Deliberately ignore any URL token. Static exports never contain private courses or class keys.
+  return ContentService.createTextOutput(JSON.stringify(buildLearningData_([]), null, 2))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+/** Called from the GAS UI. Old callers without tokens get only public content. */
+function getLearningData(tokens) {
+  return buildLearningData_(Array.isArray(tokens) ? tokens.slice(0, 20) : []);
+}
+
+/** Editor-only helper. Run once if CLASSES is not present. Does not overwrite existing data. */
+function setupClassesSheet_() {
+  const ss = SpreadsheetApp.openById(CONFIG.SPREADSHEET_ID);
+  if (ss.getSheetByName(CONFIG.CLASSES_SHEET)) return;
+  const sh = ss.insertSheet(CONFIG.CLASSES_SHEET);
+  sh.getRange(1,1,1,CLASS_HEADERS.length).setValues([CLASS_HEADERS]);
+  sh.setFrozenRows(1);
+  sh.getRange(1,1,1,CLASS_HEADERS.length).setBackground('#285C49').setFontColor('#ffffff').setFontWeight('bold');
+  sh.getRange(2,1,sh.getMaxRows()-1,3).setNumberFormat('@');
+  sh.getRange(2,5,sh.getMaxRows()-1,1).setNumberFormat('@');
+  sh.getRange(2,4,sh.getMaxRows()-1,1).setDataValidation(SpreadsheetApp.newDataValidation().requireValueInList(['DRAFT','ACTIVE','CLOSED'],true).setAllowInvalid(false).build());
+  [150,260,210,105,140,420,220,360].forEach((width,i)=>sh.setColumnWidth(i+1,width));
+  sh.getRange(2,1,1,8).setValues([['CLASS-DEMO','Lớp mẫu HENGLISH','','DRAFT','','','','Thay tên, nhập mã riêng và gán khóa học trước khi bật ACTIVE.']]);
+}
+
+function normalizeKey_(value) { return String(value == null ? '' : value).normalize('NFKC').trim().replace(/[–—−]/g,'-').replace(/\s+/g,'').toUpperCase(); }
+function text_(value) { return String(value == null ? '' : value).trim(); }
+function splitPipe_(value) { return text_(value).split('|').map(text_).filter(Boolean); }
+function sheetRows_(ss,name,required,optional) {
+  const sh=ss.getSheetByName(name);
+  if (!sh) { if(optional) return null; throw new Error('Không tìm thấy sheet '+name+'.'); }
+  const v=sh.getDataRange().getDisplayValues();
+  const headers=(v[0]||[]).map(x=>text_(x).toLowerCase());
+  const map={};headers.forEach((h,i)=>{if(h)map[h]=i;});
+  required.forEach(h=>{if(map[h.toLowerCase()]===undefined)throw new Error('Sheet '+name+' thiếu cột: '+h);});
+  return { rows:v.slice(1), get:(row,header)=>map[header.toLowerCase()]===undefined?'':text_(row[map[header.toLowerCase()]]) };
+}
+
+// Expires At must be blank or yyyy-MM-dd (inclusive, spreadsheet timezone).
+function expiryMillis_(value,tz) {
+  if(!value) return Infinity;
+  const local=String(value).match(/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{4})$/);
+  if(local)value=local[3]+'-'+local[2].padStart(2,'0')+'-'+local[1].padStart(2,'0');
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(value)) return 0;
+  try {
+    const end=Utilities.parseDate(value+' 23:59:59',tz,'yyyy-MM-dd HH:mm:ss');
+    return Utilities.formatDate(end,tz,'yyyy-MM-dd')===value?end.getTime()+999:0;
+  }catch(e){return 0;}
+}
+function readClasses_(ss) {
+  const t=sheetRows_(ss,CONFIG.CLASSES_SHEET,CLASS_HEADERS,true);
+  const properties=PropertiesService.getScriptProperties();
+  if(!t){if(properties.getProperty('HENGLISH_CLASSES_CONFIGURED_V1'))throw new Error('Sheet CLASSES đã được cấu hình nhưng hiện không tồn tại. Khôi phục sheet trước khi tải dữ liệu.');return {configured:false,classes:[]};}
+  const ids=new Set(),keys=new Set();
+  const result=[];
+  t.rows.forEach(row=>{
+    if(!row.some(x=>text_(x)))return;
+    const get=h=>t.get(row,h),id=get('Class ID'),name=get('Class Name'),key=normalizeKey_(get('Enrollment Key'));
+    if(!id||!name||ids.has(id))throw new Error('CLASSES: Class ID và Class Name phải có giá trị; ID phải duy nhất.');
+    if(key&&keys.has(key))throw new Error('CLASSES: Enrollment Key trùng nhau.');
+    ids.add(id);if(key)keys.add(key);
+    const expires=expiryMillis_(get('Expires At'),ss.getSpreadsheetTimeZone());
+    result.push({id,name,key,status:get('Status').toUpperCase(),expires,courseNames:splitPipe_(get('Dictation Courses')),testIds:splitPipe_(get('Test IDs')),description:get('Description')});
+  });
+  if(!properties.getProperty('HENGLISH_CLASSES_CONFIGURED_V1'))properties.setProperty('HENGLISH_CLASSES_CONFIGURED_V1','1');
+  return {configured:true,classes:result};
+}
+function activeClass_(c) {return c.status==='ACTIVE' && c.key.length>=8 && c.expires>Date.now();}
+
+// Signed expiring bearer tokens. The key itself is never sent back to the client.
+function secret_() {
+  const p=PropertiesService.getScriptProperties();let s=p.getProperty('HENGLISH_CLASS_SECRET_V1');
+  if(s)return s;
+  const lock=LockService.getScriptLock();lock.waitLock(10000);
+  try{s=p.getProperty('HENGLISH_CLASS_SECRET_V1');if(!s){s=Utilities.getUuid()+Utilities.getUuid();p.setProperty('HENGLISH_CLASS_SECRET_V1',s);}return s;}
+  finally{lock.releaseLock();}
+}
+function safeEqual_(a,b) {
+  a=String(a);b=String(b);let diff=a.length^b.length;const n=Math.max(a.length,b.length);
+  for(let i=0;i<n;i++)diff|=(a.charCodeAt(i)||0)^(b.charCodeAt(i)||0);
+  return diff===0;
+}
+function signature_(body,c){return Utilities.base64EncodeWebSafe(Utilities.computeHmacSha256Signature(body+'\n'+c.key,secret_())).replace(/=+$/,'');}
+function encode_(s){return Utilities.base64EncodeWebSafe(Utilities.newBlob(s).getBytes()).replace(/=+$/,'');}
+function issueToken_(c){
+  const expiration=Math.min(Date.now()+CONFIG.ACCESS_HOURS*3600000,c.expires);
+  const body=encode_(JSON.stringify({id:c.id,exp:expiration,nonce:Utilities.getUuid()}));
+  return {token:body+'.'+signature_(body,c),classId:c.id,expiresAt:expiration};
+}
+function verifyToken_(token,classes){
+  if(typeof token!=='string'||token.length>1000)return null;
+  try{
+    const parts=token.split('.');if(parts.length!==2||!parts.every(x=>/^[A-Za-z0-9_-]+$/.test(x)))return null;
+    const body=JSON.parse(Utilities.newBlob(Utilities.base64DecodeWebSafe(parts[0]+'='.repeat((4-parts[0].length%4)%4))).getDataAsString('UTF-8'));
+    if(!body||typeof body.id!=='string'||!Number.isFinite(body.exp)||body.exp<=Date.now())return null;
+    const c=classes.find(x=>x.id===body.id);
+    if(!c||!activeClass_(c)||body.exp>c.expires||!safeEqual_(parts[1],signature_(parts[0],c)))return null;
+    return {cls:c,expiresAt:body.exp};
+  }catch(e){return null;}
+}
+
+/** Called by GAS UI only. Rate limit failed attempts; no class secrets in errors. */
+function enrollClass(key,tokens,includeData) {
+  const k=normalizeKey_(key);
+  if(!k||k.length>128)return {ok:false,message:'Mã lớp không hợp lệ.'};
+  const cache=CacheService.getScriptCache(),bucket='HENGLISH_CLASS_FAILURES_V1';
+  if(Number(cache.get(bucket)||0)>=60)return {ok:false,message:'Đã có quá nhiều lần thử. Vui lòng thử lại sau vài phút.'};
+  const ss=SpreadsheetApp.openById(CONFIG.SPREADSHEET_ID),data=readClasses_(ss);
+  if(!data.configured)return {ok:false,message:'Tính năng lớp học chưa được giáo viên cấu hình.'};
+  const chosen=data.classes.find(c=>activeClass_(c)&&safeEqual_(k,c.key));
+  if(!chosen){
+    const lock=LockService.getScriptLock();lock.waitLock(5000);
+    try{cache.put(bucket,String(Number(cache.get(bucket)||0)+1),300);}finally{lock.releaseLock();}
+    return {ok:false,message:'Mã lớp không đúng, lớp chưa ACTIVE, mã dưới 8 ký tự hoặc đã hết hạn.'};
+  }
+  const res=Object.assign({ok:true,className:chosen.name},issueToken_(chosen));
+  if(includeData===true){
+    const existing=Array.isArray(tokens)?tokens.slice(0,19):[];
+    res.payload=buildLearningData_([res.token,...existing],ss,data);
+  }
+  return res;
+}
+
+// Optional one-time migration. Run setupGrammarColumns_ from the Apps Script editor.
+function setupGrammarColumns_() {
+  const sheet=SpreadsheetApp.openById(CONFIG.SPREADSHEET_ID).getSheetByName(CONFIG.SHEET_NAME);
+  if (!sheet) throw new Error('Không tìm thấy sheet DATA.');
+  const last=sheet.getLastColumn();
+  if (last < 1) throw new Error('DATA phải có hàng tiêu đề trước khi bổ sung cột.');
+  const headers=sheet.getRange(1,1,1,last).getDisplayValues()[0].map(h=>text_(h).toLowerCase());
+  const missing=['Grammar Analysis','Grammar Note'].filter(h=>!headers.includes(h.toLowerCase()));
+  if (!missing.length) return 'Hai cột ngữ pháp đã có sẵn.';
+  if (last+missing.length>sheet.getMaxColumns()) sheet.insertColumnsAfter(sheet.getMaxColumns(),last+missing.length-sheet.getMaxColumns());
+  sheet.getRange(1,last+1,1,missing.length).setValues([missing]);
+  return 'Đã bổ sung: '+missing.join(', ');
+}
+
+// Grammar Analysis: ROLE::phrase | ROLE::phrase. Do not guess missing grammar.
+// Require complete, ordered coverage (including punctuation); optional metadata never blocks a lesson.
+function parseGrammarSegments(raw,english,fallback) {
+  const source=String(english||''),aliases={S:'S',SUBJECT:'S',SUBJ:'S','CHỦ NGỮ':'S',V:'V',VERB:'V','ĐỘNG TỪ':'V',O:'O',OBJECT:'O','TÂN NGỮ':'O',AUX:'AUX',AUXILIARY:'AUX','TRỢ ĐỘNG TỪ':'AUX',C:'C',COMPLEMENT:'C','BỔ NGỮ':'C',A:'A',ADV:'A',ADVERBIAL:'A','TRẠNG NGỮ':'A',M:'M',MODIFIER:'M',NEG:'NEG',NEGATION:'NEG',CONJ:'CONJ',CONJUNCTION:'CONJ',OI:'OI',IO:'OI',OD:'OD',DO:'OD',OTHER:'OTHER'};
+  const role=x=>aliases[String(x||'').normalize('NFKC').trim().toUpperCase()]||'';
+  let parts=[],invalid=0;
+  const mapPart=x=>({role:role(x?.role??x?.type??x?.label),text:String(x?.text??x?.phrase??x?.value??'').trim()});
+  if(Array.isArray(raw))parts=raw.map(mapPart);
+  else if(String(raw||'').trim()){
+    const value=String(raw).trim();
+    if(value.startsWith('[')||value.startsWith('{')){try{const d=JSON.parse(value);parts=(Array.isArray(d)?d:Array.isArray(d.segments)?d.segments:Object.entries(d).map(([role,text])=>({role,text}))).map(mapPart);}catch(e){invalid++;}}
+    else parts=value.split(/[|;\r\n]+/).filter(x=>x.trim()).map(item=>{
+      let m=item.trim().match(/^(.+?)\s*(?:::|:|：|=)\s*(.+)$/);
+      if(m){if(role(m[1]))return {role:role(m[1]),text:m[2].trim()};if(role(m[2]))return {role:role(m[2]),text:m[1].trim()};}
+      m=item.trim().match(/^(.+?)\s*\(([^()]+)\)\s*$/);if(m&&role(m[2]))return {role:role(m[2]),text:m[1].trim()};
+      return {role:'',text:''};
+    });
+  }else if(Array.isArray(fallback))parts=fallback.map(mapPart);
+  const tokenise=s=>Array.from(String(s||'').matchAll(/[\p{L}\p{N}\p{M}]+(?:['’‘ʼ-][\p{L}\p{N}\p{M}]+)*/gu),m=>({key:m[0].normalize('NFKC').replace(/[’‘ʼ]/g,"'").toLowerCase(),start:m.index}));
+  const words=tokenise(source),out=[];let cursor=0,found=0;
+  for(const p of parts){
+    const t=tokenise(p.text);if(!p.role||!t.length){invalid++;continue;}
+    let at=-1;
+    for(let i=cursor;i+t.length<=words.length;i++){if(t.every((w,j)=>words[i+j].key===w.key)){at=i;break;}}
+    if(at<0){invalid++;continue;}
+    if(at>cursor)out.push({role:'UNMARKED',start:cursor,end:at});
+    out.push({role:p.role,start:at,end:at+t.length});found++;cursor=at+t.length;
+  }
+  if(cursor<words.length)out.push({role:'UNMARKED',start:cursor,end:words.length});
+  if(!found)return {segments:[],invalid:invalid||((parts.length||String(raw||'').trim())?1:0),partial:false};
+  const segments=out.map(p=>({role:p.role,text:source.slice(p.start===0?0:words[p.start].start,p.end===words.length?source.length:words[p.end].start).trim()})).filter(p=>p.text);
+  return {segments,invalid,partial:segments.some(p=>p.role==='UNMARKED')};
+}
+
+function parseGrammarAnalysis_(raw,english){return parseGrammarSegments(raw,english).segments;}
+
+// Phase 3: read the existing relational workbook. Keep IDs stable; do not
+// expose the question rows, answer keys or group media of inaccessible tests.
+function parseExerciseJson_(value) {
+  if (!value) return {value:{},invalid:false};
+  try {
+    const data=JSON.parse(value);
+    return data && typeof data==='object' && !Array.isArray(data)
+      ? {value:data,invalid:false} : {value:{},invalid:true};
+  } catch (e) { return {value:{},invalid:true}; }
+}
+function orderValue_(value,index) {
+  const n=Number(value);
+  return value!=='' && Number.isFinite(n) ? n : index+1;
+}
+function readExercises_(ss,privateIds,allowedIds) {
+  const tt=sheetRows_(ss,CONFIG.TESTS_SHEET,['Test ID','Category','Skill','Test Name'],true);
+  if (!tt) return {tests:[],exerciseNotice:'Chưa có sheet TESTS.'};
+  const tests=[],allIds=new Set(),duplicateIds=new Set();
+  tt.rows.forEach(row=>{
+    const id=tt.get(row,'Test ID');
+    if(id){if(allIds.has(id))duplicateIds.add(id);allIds.add(id);}
+  });
+  tt.rows.forEach(row=>{
+    const get=h=>tt.get(row,h),id=get('Test ID'),name=get('Test Name'),isPrivate=privateIds.has(id);
+    if(!id||!name||duplicateIds.has(id)||(isPrivate&&!allowedIds.has(id)))return;
+    tests.push({id,name,category:get('Category').toUpperCase(),skill:get('Skill'),level:get('Level'),duration:get('Duration'),description:get('Description'),isPrivate,groups:[],totalQuestions:0});
+  });
+  const byTest=new Map(tests.map(t=>[t.id,t]));
+  let gt,qt;
+  try {
+    gt=sheetRows_(ss,CONFIG.GROUPS_SHEET,['Group ID','Test ID','Order','Section','Instruction'],true);
+    qt=sheetRows_(ss,CONFIG.QUESTIONS_SHEET,['Question ID','Group ID','Order','Question Type','Question Text','Correct Answer'],true);
+  } catch(e) { return {tests,exerciseNotice:String(e.message||e)}; }
+  if(!gt||!qt)return {tests,exerciseNotice:'Cần đủ QUESTION_GROUPS và QUESTIONS để mở bài tập.'};
+  const groupIds=new Set(),dupGroups=new Set(),questionIds=new Set(),dupQuestions=new Set();
+  gt.rows.forEach(row=>{const id=gt.get(row,'Group ID');if(id){if(groupIds.has(id))dupGroups.add(id);groupIds.add(id);}});
+  qt.rows.forEach(row=>{const id=qt.get(row,'Question ID');if(id){if(questionIds.has(id))dupQuestions.add(id);questionIds.add(id);}});
+  const groups=new Map();
+  gt.rows.forEach((row,index)=>{
+    const get=h=>gt.get(row,h),id=get('Group ID'),test=byTest.get(get('Test ID'));
+    if(!id||!test||dupGroups.has(id))return;
+    const json=parseExerciseJson_(get('Group Data'));
+    const group={id,section:get('Section'),order:orderValue_(get('Order'),index),instruction:get('Instruction'),passage:get('Passage'),audio:get('Audio'),image:get('Image'),transcript:get('Transcript'),data:json.value,invalidData:json.invalid,questions:[]};
+    test.groups.push(group);groups.set(id,{test,group});
+  });
+  qt.rows.forEach((row,index)=>{
+    const get=h=>qt.get(row,h),id=get('Question ID'),owner=groups.get(get('Group ID'));
+    if(!owner||!id||dupQuestions.has(id))return;
+    const json=parseExerciseJson_(get('Question Data'));
+    const points=Number(get('Points').replace(',','.'));
+    owner.group.questions.push({id,order:orderValue_(get('Order'),index),type:get('Question Type').trim().toUpperCase().replace(/[ -]+/g,'_'),text:get('Question Text'),options:[1,2,3,4].map(i=>get('Option '+i)),answer:get('Correct Answer'),explanation:get('Explanation'),topic:get('Topic'),image:get('Image'),audio:get('Audio'),data:json.value,invalidData:json.invalid,points:Number.isFinite(points)&&points>0?points:1});
+    owner.test.totalQuestions++;
+  });
+  tests.forEach(t=>{
+    t.groups.sort((a,b)=>a.order-b.order);
+    t.groups.forEach(g=>g.questions.sort((a,b)=>a.order-b.order));
+  });
+  return {tests,exerciseNotice:(duplicateIds.size||dupGroups.size||dupQuestions.size)?'Có ID đề/nhóm/câu bị trùng; các dòng có ID trùng đã được bỏ qua. Kiểm tra lại sheet.':''};
+}
+
+function buildLearningData_(tokens,existingSheet,existingClassConfig){
+  const ss=existingSheet||SpreadsheetApp.openById(CONFIG.SPREADSHEET_ID);
+  const classConfig=existingClassConfig||readClasses_(ss),classes=classConfig.classes;
+  const grants=new Map();
+  tokens.forEach(token=>{const valid=verifyToken_(token,classes);if(valid&&(!grants.has(valid.cls.id)||grants.get(valid.cls.id).expiresAt<valid.expiresAt))grants.set(valid.cls.id,valid);});
+  const privateNames=new Set(),privateTestIds=new Set(),allowedNames=new Set(),allowedTests=new Set();
+  // Any course linked to ANY class is private, including CLOSED/DRAFT classes.
+  // This prevents closing a class from accidentally making its content public.
+  classes.forEach(c=>{c.courseNames.forEach(x=>privateNames.add(x));c.testIds.forEach(x=>privateTestIds.add(x));});
+  grants.forEach(g=>{g.cls.courseNames.forEach(x=>allowedNames.add(x));g.cls.testIds.forEach(x=>allowedTests.add(x));});
+  const t=sheetRows_(ss,CONFIG.SHEET_NAME,['Course','Lesson','English Sentence','Vietnamese Sentence','Image','Highlight Word/Vocab'],false);
+  const existingNames=new Set(t.rows.map(row=>t.get(row,'Course')).filter(Boolean));
+  if(Array.from(privateNames).some(name=>!existingNames.has(name)))throw new Error('CLASSES: Có tên khóa được gán nhưng không khớp với cột Course trong DATA. Kiểm tra chính tả và tên khóa trước khi tải dữ liệu.');
+  const courseMap=new Map();let totalSentences=0,totalLessons=0;
+  t.rows.forEach(row=>{
+    const get=h=>t.get(row,h),course=get('Course'),lesson=get('Lesson'),english=get('English Sentence');
+    if(!course||!lesson||!english||(privateNames.has(course)&&!allowedNames.has(course)))return;
+    const courseId=createId_(course),lessonId=createId_(JSON.stringify([course,lesson]));
+    if(!courseMap.has(course))courseMap.set(course,{id:courseId,name:course,lessons:new Map(),totalSentences:0,isPrivate:privateNames.has(course)});
+    const current=courseMap.get(course);
+    if(!current.lessons.has(lesson)){current.lessons.set(lesson,{id:lessonId,name:lesson,sentences:[]});totalLessons++;}
+    current.lessons.get(lesson).sentences.push({id:createId_(JSON.stringify([course,lesson,english])),english,vietnamese:get('Vietnamese Sentence'),image:get('Image'),vocab:splitPipe_(get('Highlight Word/Vocab')),grammarAnalysis:get('Grammar Analysis'),grammarSegments:parseGrammarAnalysis_(get('Grammar Analysis'),english),grammarNote:get('Grammar Note')});
+    current.totalSentences++;totalSentences++;
+  });
+  const courses=Array.from(courseMap.values()).map(c=>({id:c.id,name:c.name,isPrivate:c.isPrivate,totalSentences:c.totalSentences,totalLessons:c.lessons.size,lessons:Array.from(c.lessons.values()).map(l=>({id:l.id,name:l.name,totalSentences:l.sentences.length,sentences:l.sentences}))}));
+  const exercise=readExercises_(ss,privateTestIds,allowedTests);
+  const tests=exercise.tests;
+  const joinedClasses=Array.from(grants.values()).map(g=>({id:g.cls.id,name:g.cls.name,description:g.cls.description,expiresAt:g.expiresAt,courseIds:g.cls.courseNames.map(createId_).filter(id=>courses.some(c=>c.id===id)),testIds:g.cls.testIds.filter(id=>tests.some(t=>t.id===id))}));
+  return {schemaVersion:4,exerciseNotice:exercise.exerciseNotice,courses,totalCourses:courses.length,totalLessons,totalSentences,tests,classes:joinedClasses,classesConfigured:classConfig.configured,privateCourseIds:Array.from(privateNames).map(createId_)};
+}
+function createId_(text){
+  const digest=Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256,text,Utilities.Charset.UTF_8);
+  return Utilities.base64EncodeWebSafe(digest).replace(/=+$/,'');
+}
+
+function doPost(e) {
+  const out = x => ContentService.createTextOutput(JSON.stringify(x)).setMimeType(ContentService.MimeType.JSON);
+  try {
+    const b=JSON.parse(e.postData.contents);
+    const secret=PropertiesService.getScriptProperties().getProperty('HENGLISH_PROXY_SECRET');
+    if(!secret || !safeEqual_(b.secret||'',secret)) return out({error:'Unauthorized'});
+    const a=Array.isArray(b.args)?b.args:[];
+    if(b.name==='getLearningData') return out(getLearningData(a[0]));
+    if(b.name==='enrollClass') return out(enrollClass(a[0],a[1],a[2]===true));
+    return out({error:'Invalid action'});
+  } catch(e) {return out({error:'Request failed'});}
+}
