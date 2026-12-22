@@ -1,1 +1,10 @@
-{"framework": null, "functions": {"api/classroom.js": {"maxDuration": 60}}}
+{
+  "framework": null,
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "functions": {
+    "api/classroom.js": {
+      "maxDuration": 60
+    }
+  }
+}

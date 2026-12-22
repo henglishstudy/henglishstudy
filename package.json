@@ -4,7 +4,7 @@
   "scripts": {
     "dev": "node server.js",
     "start": "node server.js",
-    "build": "node --check server.js && node --check api/classroom.js && node --check api/tts.js",
+    "build": "npm run lint && mkdir -p dist && cp -r public/. dist/ && cp index.html dist/ && cp data.json dist/",
     "lint": "node --check server.js && node --check api/classroom.js && node --check api/tts.js"
   },
   "dependencies": {
