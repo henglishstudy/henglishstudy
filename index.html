@@ -7575,7 +7575,7 @@ body.h5-cinema-global .global-header,body.h5-cinema-global #sidebar,body.h5-cine
           if (!cleanText) return;
           if (!this.supported) {
             showToast('Trình duyệt không hỗ trợ phát âm', 'Hãy dùng Chrome, Edge hoặc Safari phiên bản mới.', 'warning');
-            if(options&&typeof options.onError==='function')options.onError();return;
+            if(options&&typeof options.onError==='function')options.onError('unsupported');return;
           }
           this.unlockIOS();
           const opts = options || {};
@@ -7620,12 +7620,13 @@ body.h5-cinema-global .global-header,body.h5-cinema-global #sidebar,body.h5-cine
 
               self.setPlayerStatus('playing', true);
               utt.onstart = function () {
-                if (token !== AppState.audio.playToken) return;
+                if (token !== AppState.audio.playToken || self._activeUtt !== utt) return;
                 started = true;
+                if (typeof opts.onStarted === 'function') opts.onStarted();
                 if (self._fallbackTimer) { clearTimeout(self._fallbackTimer); self._fallbackTimer = null; }
               };
               utt.onend = function () {
-                if (token !== AppState.audio.playToken || ended) return;
+                if (token !== AppState.audio.playToken || ended || self._activeUtt !== utt) return;
                 ended = true;
                 self._activeUtt = null;
                 if (self._fallbackTimer) { clearTimeout(self._fallbackTimer); self._fallbackTimer = null; }
@@ -7639,7 +7640,7 @@ body.h5-cinema-global .global-header,body.h5-cinema-global #sidebar,body.h5-cine
                 }
               };
               function failed(reason) {
-                if (token !== AppState.audio.playToken || ended) return;
+                if (token !== AppState.audio.playToken || ended || self._activeUtt !== utt) return;
                 if (self._fallbackTimer) { clearTimeout(self._fallbackTimer); self._fallbackTimer = null; }
                 if (!started && !triedFallback && reason !== 'not-allowed' && reason !== 'canceled' && reason !== 'interrupted' && voice) {
                   triedFallback = true;
@@ -7651,8 +7652,8 @@ body.h5-cinema-global .global-header,body.h5-cinema-global #sidebar,body.h5-cine
                 ended = true;
                 self._activeUtt = null;
                 self.setPlayerStatus(AppState.session.isPaused ? 'paused' : 'ready', false);
-                if(typeof opts.onError==='function')opts.onError();
-                if (reason !== 'canceled' && reason !== 'interrupted') {
+                if(typeof opts.onError==='function')opts.onError(reason || 'unavailable');
+                if (!opts.silentError && reason !== 'canceled' && reason !== 'interrupted') {
                   showToast('Chưa thể phát âm thanh', self.isIOS ? 'Hãy tắt chế độ im lặng (công tắc bên hông iPhone) và bấm Nghe lại.' : 'Hãy nhấn nghe lại hoặc chọn giọng khác trong Cài đặt.', 'warning');
                 }
               }
@@ -7661,6 +7662,7 @@ body.h5-cinema-global .global-header,body.h5-cinema-global #sidebar,body.h5-cine
               if (self.isIOS && voice && !triedFallback) {
                 self._fallbackTimer = setTimeout(function () {
                   if (token === AppState.audio.playToken && !started && !ended) {
+                    self._activeUtt = null;
                     try { window.speechSynthesis.cancel(); } catch (e) {}
                     triedFallback = true;
                     setTimeout(function () { launch(null); }, 70);
@@ -7673,7 +7675,7 @@ body.h5-cinema-global .global-header,body.h5-cinema-global #sidebar,body.h5-cine
                 failed('unavailable');
               }
             }
-            launch(self.getSelectedVoice());
+            launch(opts.reviewSystemVoice ? null : self.getSelectedVoice());
           }
           // If we had to cancel active speech on iOS, yield briefly so Safari doesn't drop the new utterance;
           // otherwise call synchronously so the iOS user-gesture requirement is satisfied 100%.
@@ -8805,8 +8807,8 @@ function parseGrammarSegments(raw, english, fallback) {
           const txt = grp.sentences[idx].english || '';
           if (!txt) return;
           this.markSpeaking(idx);
-          AudioEngine.speak(txt, {
-            repeats: 1,rate:AppState.settings.groupReviewRate,
+          ReviewPlayback.play('group',grp.sentences[idx], {
+            mode:grp.mode,order:idx,rate:AppState.settings.groupReviewRate,
             onError:()=>this.stopSeq(),onEnded: () => { if (!this._seqActive) this.markSpeaking(-1); }
           });
         },
@@ -8832,8 +8834,8 @@ function parseGrammarSegments(raw, english, fallback) {
               return;
             }
             this.markSpeaking(this._seqIdx);
-            AudioEngine.speak(cur.english || '', {
-              repeats: 1, rate:AppState.settings.groupReviewRate,onError:()=>this.stopSeq(),
+            ReviewPlayback.play('group',cur, {
+              mode:grp.mode,order:this._seqIdx,rate:AppState.settings.groupReviewRate,onError:()=>{this.stopSeq();showToast('Chưa phát được câu','Hãy nhấn nghe lại.','warning');},
               onEnded: () => {
                 if (!this._seqActive) return;
                 this._seqIdx++;
@@ -8848,6 +8850,7 @@ function parseGrammarSegments(raw, english, fallback) {
           step();
         },
         stopSeq() {
+          ReviewPlayback.cancel('group');
           this._seqActive = false;
           this._seqIdx = -1;
           clearTimeout(this._seqTimer);
@@ -17597,9 +17600,72 @@ function parseGrammarSegments(raw, english, fallback) {
          16. APPLICATION INITIALIZATION
       ========================================= */
       /* HENGLISH UI/UX 2.0 — local review, visual learning and session analytics */
+      /* Review playlist: recover from missing end events and retry one failed sentence. */
+      const ReviewPlayback = {
+        job:null,
+        text(sent, mode, order){
+          const raw=String(sent?.english||'').trim(), meta=sent?._henReview;
+          if(!raw)return '';
+          const label=(mode||meta?.mode)==='part1'?'ABCD'[Number(order??meta?.order)]:null;
+          if(!label)return raw;
+          const clean=raw.replace(/^\s*(?:\(([A-D])\)|([A-D])[.):])\s*/i,(match,a,b)=>(a||b).toUpperCase()===label?'':match);
+          return label+'. '+clean;
+        },
+        cancel(owner){
+          if(this.job&&(!owner||this.job.owner===owner)){clearTimeout(this.job.timer);this.job=null;}
+        },
+        play(owner,sent,opts={}){
+          this.cancel();
+          const text=this.text(sent,opts.mode,opts.order),job={owner,timer:null,epoch:0,tries:0};
+          this.job=job;
+          const live=()=>this.job===job;
+          const finish=(ok,reason)=>{
+            if(!live())return;
+            clearTimeout(job.timer);this.job=null;
+            if(ok)opts.onEnded?.();else opts.onError?.(reason);
+          };
+          if(!text){finish(false,'empty');return;}
+          const attempt=()=>{
+            if(!live())return;
+            const epoch=++job.epoch,guard=()=>live()&&epoch===job.epoch;
+            job.tries++;let started=false,idle=0,expected,startedAt=Date.now();
+            const retry=reason=>{
+              if(!guard())return;
+              clearTimeout(job.timer);job.epoch++;
+              if(job.tries<2&&!['unsupported','not-allowed','interrupted','canceled','empty'].includes(reason)){
+                AudioEngine.stop(true);job.timer=setTimeout(attempt,320);
+              }else finish(false,reason);
+            };
+            AudioEngine.speak(text,{repeats:1,rate:opts.rate,reviewSystemVoice:job.tries>1,silentError:true,
+              onStarted:()=>{if(guard())started=true;},
+              onEnded:()=>{if(guard())finish(true);},
+              onError:reason=>retry(reason||'unavailable')
+            });
+            if(!guard())return;
+            expected=AppState.audio.playToken;
+            const poll=()=>{
+              if(!guard())return;
+              if(expected!==AppState.audio.playToken){finish(false,'interrupted');return;}
+              const synth=window.speechSynthesis,elapsed=Date.now()-startedAt;
+              if(synth?.speaking&&!synth.paused)started=true;
+              if(started&&!synth?.speaking&&!synth?.pending&&!synth?.paused){
+                if(++idle>=2){
+                  AudioEngine.stop(true);finish(true);return;
+                }
+              }else idle=0;
+              if((!started&&elapsed>6500)||elapsed>Math.max(30000,text.length*220/Math.max(.5,Number(opts.rate)||1)+10000)){
+                retry('timeout');return;
+              }
+              job.timer=setTimeout(poll,400);
+            };
+            job.timer=setTimeout(poll,400);
+          };
+          attempt();
+        }
+      };
       const Hen2 = {
         historyKey:'henglish_attempt_history_v2', recentKey:'henglish_recent_lessons_v2',
-        review:null, playing:false, token:0, timer:null, activeIndex:-1,cursor:0,loop:false, reviewRate:1, settingsTab:'appearance',
+        review:null, playing:false, token:0, timer:null, activeIndex:-1,cursor:0,loop:false, reviewRate:1, playMessage:'',resumeAt:null, settingsTab:'appearance',
         scrolls:{}, lessonFilters:{},
         icon(n,size=20){return renderSvgIcon(n,{width:size,height:size});},
         key(c,l){return encodeURIComponent(JSON.stringify([c,l]));},
@@ -17704,10 +17770,10 @@ function parseGrammarSegments(raw, english, fallback) {
           const meta=this.lookup(r.courseId,r.lessonId),name=r.title||meta?.lesson.name||AppState.session.title||'Review bài luyện',sub=meta?.course.name||'Dictation';
           const st=meta?UIEngine.getLessonStats(meta.lesson):null;
           const tabs=[['all','Transcript'],['weak','Câu cần ôn'],['grammar','Grammar'],['vocab','Vocabulary'],['history','Lịch sử']];
-          const controls='<div class="hen2-review-controls"><button class="btn btn-primary" data-hen2-play>'+this.icon(this.playing?'square':'play',17)+' '+(this.playing?'Dừng nghe':'Nghe liên tục')+'</button><button class="icon-btn" data-hen2-skip="-1" aria-label="Câu trước" title="Câu trước">'+this.icon('skip-back',17)+'</button><button class="icon-btn" data-hen2-skip="1" aria-label="Câu sau" title="Câu sau">'+this.icon('skip-forward',17)+'</button><button class="btn btn-outline btn-sm '+(this.loop?'active':'')+'" aria-pressed="'+this.loop+'" data-hen2-loop>'+this.icon('repeat',16)+' Lặp</button><button class="btn btn-outline" data-hen2-en aria-pressed="'+r.en+'">'+this.icon(r.en?'eye-off':'eye',16)+' '+(r.en?'Ẩn':'Hiện')+' tiếng Anh</button><button class="btn btn-outline" data-hen2-vi aria-pressed="'+r.vi+'">'+this.icon(r.vi?'eye-off':'eye',16)+' '+(r.vi?'Ẩn':'Hiện')+' tiếng Việt</button><label class="hen2-rate">Tốc độ <select id="hen2-rate" class="select-input">'+[.75,.85,1,1.1,1.25].map(v=>'<option value="'+v+'" '+(this.reviewRate===v?'selected':'')+'>'+v+'×</option>').join('')+'</select></label><span id="hen2-play-status" class="hen2-muted" role="status">'+(this.playing?'Đang phát câu '+(this.activeIndex+1):'Sẵn sàng nghe')+'</span></div>';
+          const controls='<div class="hen2-review-controls"><button class="btn btn-primary" data-hen2-play>'+this.icon(this.playing?'square':'play',17)+' '+(this.playing?'Dừng nghe':this.resumeAt!==null?'Nghe tiếp':'Nghe liên tục')+'</button><button class="icon-btn" data-hen2-skip="-1" aria-label="Câu trước" title="Câu trước">'+this.icon('skip-back',17)+'</button><button class="icon-btn" data-hen2-skip="1" aria-label="Câu sau" title="Câu sau">'+this.icon('skip-forward',17)+'</button><button class="btn btn-outline btn-sm '+(this.loop?'active':'')+'" aria-pressed="'+this.loop+'" data-hen2-loop>'+this.icon('repeat',16)+' Lặp</button><button class="btn btn-outline" data-hen2-en aria-pressed="'+r.en+'">'+this.icon(r.en?'eye-off':'eye',16)+' '+(r.en?'Ẩn':'Hiện')+' tiếng Anh</button><button class="btn btn-outline" data-hen2-vi aria-pressed="'+r.vi+'">'+this.icon(r.vi?'eye-off':'eye',16)+' '+(r.vi?'Ẩn':'Hiện')+' tiếng Việt</button><label class="hen2-rate">Tốc độ <select id="hen2-rate" class="select-input">'+[.75,.85,1,1.1,1.25].map(v=>'<option value="'+v+'" '+(this.reviewRate===v?'selected':'')+'>'+v+'×</option>').join('')+'</select></label><span id="hen2-play-status" class="hen2-muted" role="status">'+escapeHtml(this.playMessage||'Sẵn sàng nghe')+'</span></div>';
           let body='';
           if(r.tab==='preview'){
-            body='<div class="hen2-panel"><div class="hen2-preview"><div><h2>Trước khi bắt đầu</h2><p>'+all.length+' câu luyện nghe'+(st?' · '+st.pct+'% đã hoàn thành':'')+'</p><p>Luyện nghe bằng TTS, chép chính tả, xem ngữ pháp và từ vựng ở chế độ Review.</p><button class="btn btn-primary" data-start-lesson="'+escapeHtml(r.courseId)+'|'+escapeHtml(r.lessonId)+'|1">Bắt đầu / Tiếp tục '+this.icon('arrow-right',17)+'</button> <button class="btn btn-outline" data-hen2-tab="all">Xem transcript</button></div><div class="hen2-art hen2-art-1"></div></div></div>';
+            body='<div class="hen2-panel"><div class="hen2-preview"><div><h2>Trước khi bắt đầu</h2><p>'+all.length+' câu luyện nghe'+(st?' · '+st.pct+'% đã hoàn thành':'')+'</p><p>Luyện nghe bằng TTS, chép chính tả, xem ngữ pháp và từ vựng ở chế độ Review.</p><button class="btn btn-primary" data-start-lesson="'+escapeHtml(r.courseId)+'|'+escapeHtml(r.lessonId)+'|1">Bắt đầu / Tiếp tục '+this.icon('arrow-right',17)+'</button> <button class="btn btn-outline" data-hen2-tab="all">Xem transcript</button> <button class="btn btn-outline" data-hen2-play>'+this.icon('headphones',17)+' Nghe liên tục</button></div><div class="hen2-art hen2-art-1"></div></div></div>';
           }else if(r.tab==='history'){
             body=r.back==='personal-review'?Hen3.insights():this.historyHTML(r.courseId,r.lessonId);
           }else if(r.tab==='vocab'){
@@ -17724,17 +17790,41 @@ function parseGrammarSegments(raw, english, fallback) {
           }
           return '<div class="hen2-review"><div class="hen2-review-head"><div><button class="btn btn-outline btn-sm" data-hen2-back>'+this.icon('arrow-left',16)+' Quay lại</button><p class="hen2-muted">'+escapeHtml(sub)+'</p><h1>'+escapeHtml(name)+'</h1><span>'+all.length+' câu · '+(r.tab==='preview'?'Xem trước':'Review không tính điểm')+'</span></div><div class="hen2-art hen2-art-2"></div></div><div class="hen2-tabs" role="group" aria-label="Nội dung review">'+tabs.map(([k,l])=>'<button class="'+(r.tab===k?'active':'')+'" aria-pressed="'+(r.tab===k)+'" data-hen2-tab="'+k+'">'+l+'</button>').join('')+'</div>'+body+'</div>';
         },
-        stop(){this.token++;this.playing=false;clearTimeout(this.timer);this.timer=null;this.activeIndex=-1;AudioEngine.stop();},
+        stop(){this.token++;this.playing=false;clearTimeout(this.timer);this.timer=null;this.activeIndex=-1;this.playMessage='';this.resumeAt=null;ReviewPlayback.cancel('hen2');AudioEngine.stop();},
         updatePlayer(){
-          const el=document.querySelector('[data-hen2-play]');if(el)el.innerHTML=this.icon(this.playing?'square':'play',17)+' '+(this.playing?'Dừng nghe':'Nghe liên tục');
-          const status=document.getElementById('hen2-play-status');if(status)status.textContent=this.activeIndex>=0?'Đang phát câu '+(this.activeIndex+1):'Sẵn sàng nghe';
+          const el=document.querySelector('[data-hen2-play]');if(el)el.innerHTML=this.icon(this.playing?'square':'play',17)+' '+(this.playing?'Dừng nghe':this.resumeAt!==null?'Nghe tiếp':'Nghe liên tục');
+          const status=document.getElementById('hen2-play-status');if(status)status.textContent=this.playMessage||'Sẵn sàng nghe';
           document.querySelectorAll('[data-hen2-row]').forEach(x=>x.classList.toggle('is-playing',Number(x.dataset.hen2Row)===this.activeIndex));
         },
-        speakOne(i){this.stop();const x=this.entries().find(x=>x.i===i);if(!x)return;this.activeIndex=i;this.cursor=i;this.updatePlayer();const token=this.token;AudioEngine.speak(x.sent.english,{repeats:1,rate:this.reviewRate,onError:()=>{if(token===this.token){this.stop();this.updatePlayer();}},onEnded:()=>{if(token===this.token){this.activeIndex=-1;this.updatePlayer();}}});},
+        speakOne(i){
+          this.stop();const x=this.entries().find(x=>x.i===i);if(!x)return;
+          this.activeIndex=i;this.cursor=i;this.playMessage='Đang phát câu '+(i+1);this.updatePlayer();const token=this.token;
+          ReviewPlayback.play('hen2',x.sent,{rate:this.reviewRate,onError:()=>{if(token===this.token){this.stop();this.playMessage='Chưa phát được câu '+(i+1)+'. Hãy thử lại.';this.updatePlayer();}},onEnded:()=>{if(token===this.token){this.activeIndex=-1;this.playMessage='';this.updatePlayer();}}});
+        },
         playAll(){
-          if(this.playing){this.stop();this.updatePlayer();return;}this.stop();this.review.tab=['all','weak'].includes(this.review.tab)?this.review.tab:'all';
-          const list=this.filtered();if(!list.length)return;const ids=list.map(x=>x.i),token=this.token;let pos=0;this.playing=true;UIEngine.render();
-          const step=()=>{if(token!==this.token||AppState.currentView!=='lesson-review')return;if(pos>=ids.length){if(this.loop)pos=0;else{this.stop();this.updatePlayer();return;}}const x=this.entries().find(x=>x.i===ids[pos++]);if(!x){this.stop();this.updatePlayer();return;}this.activeIndex=x.i;this.cursor=x.i;const groups=this.groups(this.filtered()),p=Math.floor(groups.findIndex(g=>g.list.some(y=>y.i===x.i))/8);if(p>=0&&p!==this.review.page){this.review.page=p;UIEngine.render();}this.updatePlayer();AudioEngine.speak(x.sent.english,{repeats:1,rate:this.reviewRate,onEnded:()=>{if(token===this.token)this.timer=setTimeout(step,Number(AppState.settings.repeatDelayMs)||650);},onError:()=>{if(token===this.token){this.stop();this.updatePlayer();}}});};step();
+          if(this.playing){const resume=this.cursor;this.stop();this.resumeAt=resume;this.playMessage='Đã dừng · có thể nghe tiếp';this.updatePlayer();return;}
+          const resume=this.resumeAt;this.stop();if(!this.review)return;
+          this.review.tab=['all','weak'].includes(this.review.tab)?this.review.tab:'all';
+          const list=this.filtered();if(!list.length){UIEngine.render();return;}
+          const groups=this.groups(list),pages=new Map();groups.forEach((g,j)=>g.list.forEach(x=>pages.set(x.i,Math.floor(j/8))));
+          const token=this.token;let pos=resume===null?0:Math.max(0,list.findIndex(x=>x.i===resume));
+          this.playing=true;this.review.page=pages.get(list[pos].i)||0;this.playMessage='Chuẩn bị nghe '+list.length+' câu';UIEngine.render();
+          const step=()=>{
+            if(token!==this.token||AppState.currentView!=='lesson-review')return;
+            if(pos>=list.length){
+              if(this.loop)pos=0;else{this.stop();this.playMessage='Đã nghe hết '+list.length+'/'+list.length+' câu';this.updatePlayer();return;}
+            }
+            const x=list[pos];this.activeIndex=x.i;this.cursor=x.i;
+            this.playMessage='Đang phát '+(pos+1)+'/'+list.length+' câu';
+            const p=pages.get(x.i)||0;if(p!==this.review.page){this.review.page=p;UIEngine.render();}
+            this.updatePlayer();
+            ReviewPlayback.play('hen2',x.sent,{rate:this.reviewRate,
+              onEnded:()=>{if(token!==this.token)return;pos++;this.timer=setTimeout(step,Math.max(350,Number(AppState.settings.repeatDelayMs)||650));},
+              onError:reason=>{if(token!==this.token)return;
+                this.stop();this.resumeAt=x.i;this.playMessage=reason==='empty'?'Câu '+(x.i+1)+' chưa có nội dung tiếng Anh.':'Chưa phát được câu '+(x.i+1)+'. Nhấn Nghe tiếp để thử lại.';this.updatePlayer();
+              }
+            });
+          };step();
         },
         back(){const r=this.review;this.stop();if(AppState.currentView==='lesson-review'&&r?.back==='results'){Router.navigate('results');return;}if(AppState.currentView==='lesson-review'&&r?.back==='home'){Router.navigate('home');return;}const c=(AppState.currentView==='lesson-review'?r?.courseId:AppState.session.courseId)||AppState.currentCourse?.id;if(c&&AppState.data.courses.some(x=>x.id===c))Router.navigate('course-detail',{courseId:c});else Router.navigate('courses');},
         lessonPage(){
