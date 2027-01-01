@@ -1,0 +1,14 @@
+
+/* Preserve the ORIGINAL illustrated sidebar sprite, and give new entries separate coloured stickers. */
+#sidebar.top-study-nav .nav-item[data-route="smart-plan"]{--hs-nav-tint:#dcedd9;--hs-nav-accent:#73a75d;--hs-nav-ink:#3b6d30;--hs-nav-art:none}
+#sidebar.top-study-nav .nav-item[data-route="mistake-notebook"]{--hs-nav-tint:#f8e3d8;--hs-nav-accent:#c98668;--hs-nav-ink:#935237;--hs-nav-art:none}
+#sidebar.top-study-nav .nav-item[data-route="skill-map"]{--hs-nav-tint:#e5dff6;--hs-nav-accent:#9d86c5;--hs-nav-ink:#675090;--hs-nav-art:none}
+#sidebar.top-study-nav .nav-item:is([data-route="smart-plan"],[data-route="listening-studio"],[data-route="mistake-notebook"],[data-route="skill-map"])>span[data-icon]>svg{visibility:visible!important}
+.hs8-page h2{margin-bottom:12px}.hs8-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:10px 0 18px}
+.hs8-metrics span{display:grid;gap:5px;padding:14px;border:1px solid var(--hs6-line);border-radius:var(--hs6-r-sm);font-size:12px;color:var(--hs6-sub)}
+.hs8-metrics b{font-size:17px;color:var(--hs6-text);font-variant-numeric:tabular-nums}
+.hs8-page .hs8-status{padding:12px 14px;border-radius:12px;background:var(--hs6-soft);color:var(--hs6-text);font-weight:750;overflow-wrap:anywhere}
+.hs8-page input[type=password]{min-height:44px;border:1px solid var(--hs6-line);border-radius:10px;padding:12px;background:var(--hs6-bg);color:var(--hs6-text);font:inherit;width:100%;max-width:460px}
+.hs8-test-list{list-style:none;padding:0;margin:16px 0}.hs8-test-list li{display:flex;align-items:center;gap:10px;padding:10px;border-bottom:1px solid var(--hs6-line);font-size:13px}.hs8-test-list strong{margin-left:auto;font-size:12px}
+.hs8-ok,.hs8-fail{width:24px;height:24px;display:grid;place-items:center;border-radius:50%;flex:none;background:var(--hs6-soft);font-weight:900;color:var(--hs6-accent)}.hs8-fail{background:#fff1dc;color:#934a0a}
+@media(max-width:650px){.hs8-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.hs8-metrics span{padding:10px}.hs8-page .hs6-review-summary strong{font-size:clamp(16px,4.8vw,22px)}}

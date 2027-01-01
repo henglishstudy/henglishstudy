@@ -1,0 +1,35 @@
+
+/* New modules only; no changes to 6.4 visual system. */
+#view-root .hs9-page{gap:20px}
+.hs9-page .hs9-card{display:grid;gap:14px;min-width:0;border-top:5px solid var(--h63-edge)}
+.hs9-page .hs9-card h2{font-size:22px;line-height:1.3}
+.hs9-notice,.hs9-status{border:1px solid var(--hs6-line);background:var(--h64-paper);padding:16px 20px;border-radius:16px;box-shadow:var(--h64-shadow);white-space:pre-wrap;overflow-wrap:anywhere}
+.hs9-notice p{margin:5px 0 10px}
+.hs9-file{display:inline-flex;align-items:center;gap:8px;position:relative;cursor:pointer;overflow:hidden}
+.hs9-file input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
+.hs9-file:focus-within{outline:2px solid var(--hs6-accent)}
+.hs9-tabs{display:flex;flex-wrap:wrap;gap:9px}
+.hs9-tabs button{min-height:44px}
+.hs9-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
+.hs9-form,.hs9-list{display:grid;gap:12px;min-width:0}
+.hs9-field{display:grid;gap:6px;color:var(--hs6-text);font-weight:700;font-size:13px;min-width:0}
+.hs9-field :is(input,textarea,select){font:inherit;background:var(--hs6-panel);color:var(--hs6-text);border:1px solid var(--hs6-line);border-radius:12px;padding:11px;min-height:42px;width:100%;box-sizing:border-box}
+.hs9-field textarea{resize:vertical;font-weight:500}
+.hs9-list>div{display:flex;flex-wrap:wrap;gap:8px;align-items:center;border:1px solid var(--hs6-line);border-radius:12px;padding:13px;background:var(--hs6-bg)}
+.hs9-list>div strong{flex:1 1 100%;overflow-wrap:anywhere}
+.hs9-list>div small{flex:1 1 100%;color:var(--hs6-sub);overflow-wrap:anywhere}
+.hs9-list>div .btn{font-size:12px;min-height:40px}
+#view-root .hs9-page .hs9-metric{background:var(--h63-pastel);border-color:var(--h63-edge);box-shadow:0 3px 0 var(--h63-edge)}
+.hs9-metric strong{color:var(--h63-accent)}
+.hs9-question{border:1px solid var(--hs6-line);border-radius:14px;padding:15px;min-width:0;display:grid;gap:9px}
+.hs9-question legend{font-weight:750;overflow-wrap:anywhere;max-width:100%;white-space:normal}
+.hs9-option{display:flex;align-items:center;gap:10px;padding:10px;border:1px solid var(--hs6-line);border-radius:10px;cursor:pointer;min-width:0}
+.hs9-option:has(input:checked){background:var(--hs6-soft);border-color:var(--hs6-accent)}
+.hs9-option input{flex:none;accent-color:var(--hs6-accent)}
+.hs9-option span{overflow-wrap:anywhere}
+.hs9-ai{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--hs6-bg);border:1px solid var(--hs6-line);border-radius:12px;padding:16px;line-height:1.65}
+.hs9-launch{margin:0 auto 18px;max-width:1320px;display:flex;justify-content:flex-end}
+#view-root .hs7-plan-refresh{font-size:12px;font-weight:700;color:var(--hs6-accent);padding:5px 0;line-height:1.5}
+@media(max-width:800px){.hs9-grid{grid-template-columns:1fr}.hs9-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.hs9-tabs{grid-template-columns:1fr}.hs9-notice{padding:12px}.hs9-page .hs6-review-summary{grid-template-columns:1fr 1fr}.hs9-page .hs9-card{padding:14px}}
+

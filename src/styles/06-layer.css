@@ -1,0 +1,76 @@
+
+/* HENGLISH 5.0 · illustrated, individually coloured navigation. Presentation only. */
+:root,#sidebar.top-study-nav {--hs-nav-sprite:url("/media/art-086b0199082db505.webp");}
+#sidebar.top-study-nav .nav-item{
+  --hs-nav-tint:#e2e6e9;--hs-nav-accent:#647380;
+  --hs-nav-ink:#43535f;--hs-nav-art:none;
+}
+#sidebar.top-study-nav .nav-item[data-route="home"]{--hs-nav-tint:#f6e5c9;--hs-nav-accent:#cf8e4d;--hs-nav-ink:#8a5629;--hs-nav-art:var(--hs-nav-sprite);--hs-nav-x:0%;--hs-nav-y:0%}
+#sidebar.top-study-nav .nav-item:is([data-route="courses"],[data-nav-tone="dictation"]){--hs-nav-tint:#d9eaf9;--hs-nav-accent:#649fc7;--hs-nav-ink:#2d6a93;--hs-nav-art:var(--hs-nav-sprite);--hs-nav-x:50%;--hs-nav-y:0%}
+#sidebar.top-study-nav .nav-item[data-nav-tone="vocab"]{--hs-nav-tint:#e9ddf6;--hs-nav-accent:#a181c6;--hs-nav-ink:#765298;--hs-nav-art:var(--hs-nav-sprite);--hs-nav-x:100%;--hs-nav-y:0%}
+#sidebar.top-study-nav .nav-item[data-route="classes"]{--hs-nav-tint:#f8dfd5;--hs-nav-accent:#d58c77;--hs-nav-ink:#a55443;--hs-nav-art:var(--hs-nav-sprite);--hs-nav-x:0%;--hs-nav-y:50%}
+#sidebar.top-study-nav .nav-item:is([data-nav-tone="compass"],[data-nav-tone="review"],[data-nav-tone="flashcards"]){--hs-nav-tint:#f6ead0;--hs-nav-accent:#c1a45d;--hs-nav-ink:#8d712e;--hs-nav-art:var(--hs-nav-sprite);--hs-nav-x:50%;--hs-nav-y:50%}
+#sidebar.top-study-nav .nav-item[data-route="focus"]{--hs-nav-tint:#d8eee7;--hs-nav-accent:#6eac9b;--hs-nav-ink:#387e70;--hs-nav-art:var(--hs-nav-sprite);--hs-nav-x:100%;--hs-nav-y:50%}
+#sidebar.top-study-nav .nav-item[data-route="learning-roadmap"]{--hs-nav-tint:#dce8f8;--hs-nav-accent:#7a9ecb;--hs-nav-ink:#466eaa;--hs-nav-art:var(--hs-nav-sprite);--hs-nav-x:0%;--hs-nav-y:100%}
+#sidebar.top-study-nav .nav-item[data-route="exercises"]{--hs-nav-tint:#f9e8c0;--hs-nav-accent:#d3a451;--hs-nav-ink:#966719;--hs-nav-art:var(--hs-nav-sprite);--hs-nav-x:50%;--hs-nav-y:100%}
+#sidebar.top-study-nav .nav-item:is([data-route="statistics"],[data-route="learning-report"]){--hs-nav-tint:#f2dfe9;--hs-nav-accent:#c48ea6;--hs-nav-ink:#9b5778;--hs-nav-art:var(--hs-nav-sprite);--hs-nav-x:100%;--hs-nav-y:100%}
+#sidebar.top-study-nav .nav-item:is([data-route="saved"],[data-route="my-library"]){--hs-nav-tint:#f5dfdc;--hs-nav-accent:#c78982;--hs-nav-ink:#a1534c}
+#sidebar.top-study-nav .nav-item[data-route="settings"]{--hs-nav-tint:#e2e6f1;--hs-nav-accent:#8998b9;--hs-nav-ink:#526689}
+#sidebar.top-study-nav .nav-item[data-route="about"]{--hs-nav-tint:#dce8e1;--hs-nav-accent:#86ada0;--hs-nav-ink:#507a6e}
+/* Square coloured sticker tile, with actual embedded illustration layered on top of the tile. */
+#sidebar.top-study-nav .nav-item>span[data-icon]{
+  --hs-tile-actual:var(--hs-nav-tint);
+  width:34px;height:34px;flex:0 0 34px;
+  display:grid;place-items:center;position:relative;
+  background:linear-gradient(145deg,color-mix(in srgb,var(--hs-tile-actual) 78%,white),var(--hs-tile-actual))!important;
+  color:var(--hs-nav-ink)!important;
+  border:1px solid color-mix(in srgb,var(--hs-nav-tint) 66%,var(--hs-nav-accent))!important;
+  border-radius:11px!important;box-shadow:inset 0 1px 0 #fff9,0 2px 0 color-mix(in srgb,var(--hs-nav-tint) 58%,var(--hs-nav-accent))!important;
+}
+#sidebar.top-study-nav .nav-item>span[data-icon]::after{
+  content:"";position:absolute;inset:1px;pointer-events:none;
+  background-image:var(--hs-nav-art);background-repeat:no-repeat;background-size:300% 300%;background-position:var(--hs-nav-x,0%) var(--hs-nav-y,0%);
+}
+/* Underlying original Lucide icons still render normally for non-illustrated submenu entries.
+   Illustrations are selected by route/tone, never by changing event bindings. */
+#sidebar.top-study-nav .nav-item:is([data-route="home"],[data-route="courses"],[data-nav-tone="dictation"],[data-nav-tone="vocab"],[data-route="classes"],[data-nav-tone="compass"],[data-nav-tone="review"],[data-nav-tone="flashcards"],[data-route="focus"],[data-route="learning-roadmap"],[data-route="exercises"],[data-route="statistics"],[data-route="learning-report"])>span[data-icon]>svg{
+  visibility:hidden;
+}
+#sidebar.top-study-nav .nav-item:hover{
+  background:color-mix(in srgb,var(--hs-nav-tint) 49%,var(--hp-paper))!important;
+}
+#sidebar.top-study-nav .nav-item:is(.active,.is-active){
+  background:color-mix(in srgb,var(--hs-nav-tint) 72%,var(--hp-paper))!important;
+  color:var(--hp-ink)!important;
+  border:1px solid color-mix(in srgb,var(--hs-nav-accent) 55%,var(--hp-edge))!important;
+  box-shadow:0 2px 0 color-mix(in srgb,var(--hs-nav-accent) 22%,var(--hp-edge)),inset 2px 0 var(--hs-nav-accent)!important;
+}
+#sidebar.top-study-nav .nav-item:is(.active,.is-active)>span[data-icon]{
+  box-shadow:0 2px 0 color-mix(in srgb,var(--hs-nav-tint) 30%,var(--hs-nav-accent)),0 0 0 1px color-mix(in srgb,var(--hs-nav-accent) 30%,transparent)!important;
+}
+#sidebar.top-study-nav .nav-item .nav-count:not(:empty){
+  background:color-mix(in srgb,var(--hs-nav-tint) 65%,var(--hp-paper));color:var(--hs-nav-ink);
+}
+#sidebar.top-study-nav.collapsed .top-nav-primary>.nav-item,#sidebar.top-study-nav.collapsed .top-nav-primary>.h38-nav-group>.h38-nav-trigger{
+  min-height:59px!important;gap:4px!important;
+}
+#sidebar.top-study-nav.collapsed .top-nav-primary>.nav-item>span[data-icon],#sidebar.top-study-nav.collapsed .top-nav-primary>.h38-nav-group>.h38-nav-trigger>span[data-icon]{width:34px;height:34px;flex:0 0 34px}
+#sidebar .hm-active-indicator{background:var(--hs-rail-accent,#8d9b9a)}
+#sidebar .top-nav-primary:has(>.nav-item.active[data-route="home"]){--hs-rail-accent:#cf8e4d}
+#sidebar .top-nav-primary:has(>.nav-item.active[data-route="courses"]){--hs-rail-accent:#649fc7}
+#sidebar .top-nav-primary:has(>.h38-nav-group>.h38-nav-trigger.active[data-nav-tone="vocab"]){--hs-rail-accent:#a181c6}
+#sidebar .top-nav-primary:has(>.nav-item.active[data-route="classes"]){--hs-rail-accent:#d58c77}
+#sidebar .top-nav-primary:has(>.h38-nav-group>.h38-nav-trigger.active[data-nav-tone="compass"]){--hs-rail-accent:#c1a45d}
+#sidebar .top-nav-primary:has(>.nav-item.active[data-route="focus"]){--hs-rail-accent:#6eac9b}
+#sidebar .top-nav-primary:has(>.nav-item.active[data-route="learning-roadmap"]){--hs-rail-accent:#7a9ecb}
+#sidebar .top-nav-primary:has(>.nav-item.active[data-route="exercises"]){--hs-rail-accent:#d3a451}
+#sidebar .top-nav-primary:has(>.nav-item.active[data-route="statistics"]){--hs-rail-accent:#c48ea6}
+/* Dark mode: retain coloured visuals, but avoid bright rectangular backgrounds. */
+html.dark #sidebar.top-study-nav .nav-item>span[data-icon]{
+  --hs-tile-actual:color-mix(in srgb,var(--hs-nav-tint) 72%,#36423d);
+  background:linear-gradient(145deg,color-mix(in srgb,var(--hs-tile-actual) 88%,white),var(--hs-tile-actual))!important;
+}
+html.dark #sidebar.top-study-nav .nav-item:hover{background:color-mix(in srgb,var(--hs-nav-accent) 18%,var(--hp-paper))!important}
+html.dark #sidebar.top-study-nav .nav-item:is(.active,.is-active){background:color-mix(in srgb,var(--hs-nav-accent) 27%,var(--hp-paper))!important;color:var(--hp-ink)!important}
+html.dark #sidebar.top-study-nav .nav-item .nav-count:not(:empty){color:var(--hp-ink);background:color-mix(in srgb,var(--hs-nav-accent) 25%,var(--hp-paper))}
+

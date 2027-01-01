@@ -1,0 +1,142 @@
+
+/* HENGLISH 4.1, single typography system and resilient component layout. */
+:root{
+  --font-sans:'Plus Jakarta Sans','Nunito',system-ui,-apple-system,BlinkMacSystemFont,sans-serif;
+  --font-display:'Bricolage Grotesque','Plus Jakarta Sans','Nunito',system-ui,sans-serif;
+  --font-reading:var(--font-sans);--font-editorial:var(--font-sans);--font-note:var(--font-sans);
+  --font-mono:var(--font-sans);
+}
+body,button,input,select,textarea,option,summary,dialog{font-family:var(--font-sans)}
+body :is(input,select,textarea,button),#hp-guide-dialog,.focus-room :is(input,textarea,select){font-family:var(--font-sans)}
+:where(h1,h2,h3,h4,h5,h6){font-family:var(--font-display);overflow-wrap:anywhere;word-break:normal;text-wrap:pretty}
+#view-root :is(h1,h2,h3,h4,h5),#view-root :is(.study-course-name,.lesson-title,.h36-title,.ex-series-title,.fc-course-acc-title,.h39-book-title,.h33-plan-name,.h37-lesson-title,.ex-mode-card-title,.h5-page-hero-title){
+  white-space:normal!important;overflow-wrap:anywhere;word-break:normal;min-width:0;max-width:100%;height:auto;
+}
+#view-root :is(.lesson-title,.study-course-name,.ex-nb-label,.h39-book-title,.h37-lesson-title,.h36-title){display:block;-webkit-line-clamp:unset!important;overflow:visible;text-overflow:clip}
+#view-root .h37-lesson-title{display:flex;align-items:flex-start;gap:10px}
+#view-root .h37-lesson-title>span:last-child{min-width:0;flex:1;overflow-wrap:anywhere}
+#view-root :is(.h37-lesson-title,.h38-section-heading,.h39-map-heading,.h39-book-title,.dp-road-head,.h33-section-head,.h5-section-head,.section-header,.fc-top-header,.fc-stage-head,.ex-head,.stats-top-bar,.stats-chart-head)>*{min-width:0}
+#view-root :is(.h37-lesson-title,.fc-stage-head,.h39-map-heading,.dp-road-head,.h33-section-head,.h5-section-head,.section-header,.h38-section-heading,.ex-head,.stats-top-bar,.stats-chart-head,.h36-head,.h37-topic-head,.h38-journey-head){flex-wrap:wrap;row-gap:10px}
+#view-root :is(.h37-level-card,.h37-topic-row,.h38-tile,.h36-folio,.h36-lesson-row,.h34-road-node,.h39-book-item,.study-course,.hen2-action,.hen2-lesson-card,.fc-deck-card,.fc-lesson-card,.fc-course-acc-head,.fc-type-card,.fc-test-mode-card,.ex-series-card,.ex-hub-card,.ex-recent-card,.ex-mode-card,.ex-review-card,.h5-quick-card,.h33-plan-row,.h33-module,.h39-level-stop,.hp-companion){min-width:0;max-width:100%;white-space:normal!important;overflow-wrap:anywhere;word-break:normal}
+#view-root :is(.h37-level-card,.h37-topic-row,.h38-tile,.h36-folio,.h36-lesson-row,.h34-road-node,.h39-book-item,.study-course,.hen2-lesson-card,.fc-lesson-card,.fc-course-acc-head,.ex-series-card,.ex-hub-card,.ex-mode-card,.h33-plan-row) :is(h2,h3,h4,strong,b,p,.h36-title,.h37-lesson-title,.nav-label){
+  min-width:0;max-width:100%;white-space:normal!important;overflow-wrap:anywhere;word-break:normal;text-overflow:clip;
+}
+#view-root :is(.h37-level-card,.h37-topic-row,.h38-tile,.h36-folio,.h36-lesson-row,.h39-book-item,.fc-course-acc-head,.ex-mode-card,.h33-plan-row)>:is(div,span:not([data-icon])){min-width:0}
+#view-root :is(.hen2-tabs,.hen2-lessons-filters,.hen2-lesson-buttons,.hen2-recent-actions,.hen2-review-controls,.h36-toolbar,.h36-tabs,.h37-lead-actions,.h38-greet-actions,.h39-book-actions,.h39-map-footer,.ex-filter-bar,.ex-skill-tabs,.ex-hero-actions,.ex-launch-actions,.fc-audio-toolbar,.fc-flip-controls,.fc-overview-bar,.stats-range-bar,.focus-actions,.study-class-form,.h33-next-actions,.h5-audio-controls){
+  flex-wrap:wrap;min-width:0;max-width:100%;row-gap:8px;
+}
+#view-root :is(.hen2-lessons-filters,.h36-toolbar,.ex-filter-bar,.study-class-form)>:is(input,select,.text-input,.select-input){min-width:min(140px,100%);max-width:100%;flex:1 1 160px}
+#view-root :is(.hen2-lesson-buttons,.h39-book-actions,.ex-launch-actions,.ex-mode-grid,.fc-flip-controls,.study-class-form,.h37-lead-actions,.h38-greet-actions) button{min-width:0;max-width:100%;white-space:normal;text-align:center;overflow-wrap:anywhere;height:auto}
+#view-root :is(.h39-map-page,.h39-book-page,.h36-notebook,.h34-main,.h34-rail,.h37-lead-copy,.h38-greeting-row,.ex-nb-left,.ex-nb-right,.ex-nb-preview-top,.ex-series-card-inner,.fc-overview-copy,.fc-type-copy,.h33-next-copy,.h33-module-copy,.hp-companion-copy){min-width:0;max-width:100%}
+#view-root :is(.h39-book-item,.dp-rail-item)>span:nth-child(2){min-width:0;overflow-wrap:anywhere}
+#view-root .dp-rail-item{grid-template-columns:32px minmax(0,1fr) auto;white-space:normal;align-items:start;gap:9px;padding:11px 8px}
+#view-root .dp-rail-item b{font-size:12px;line-height:1.45;white-space:normal;overflow-wrap:anywhere;display:block;max-width:100%}
+#view-root .dp-rail-item .dp-rail-pct{white-space:nowrap;align-self:start;font-variant-numeric:tabular-nums;margin:3px 0 0}
+#view-root .dp-rail-item small{margin-top:4px;display:block;line-height:1.35}
+#view-root .dp-road-head h2{line-height:1.2;margin-bottom:5px}
+#view-root .dp-road-pagination{margin-left:auto;flex:0 0 auto}
+#view-root .dp-selected-card .hen2-lesson-card{grid-template-columns:minmax(0,1fr) minmax(0,auto);align-items:center;gap:12px}
+#view-root .dp-selected-card .hen2-lesson-buttons{max-width:100%;justify-content:flex-end;flex-wrap:wrap;gap:8px}
+#view-root .dp-selected-card .hen2-lesson-buttons>.btn{min-width:0;flex:0 1 auto;white-space:normal}
+#view-root .hen2-lesson-top{gap:8px;flex-wrap:wrap}
+#view-root .hen2-state{white-space:normal;max-width:100%;overflow-wrap:anywhere;text-align:right}
+
+/* Dynamic route: the track is drawn only between measured, occupied milestones. */
+#view-root .hp-adaptive-road{
+  display:grid!important;grid-template-columns:repeat(var(--hp-road-cols,2),minmax(0,1fr))!important;grid-template-rows:none!important;
+  grid-auto-rows:auto!important;align-items:start;gap:30px 12px!important;
+  position:relative;isolation:isolate;min-width:0;max-width:100%;padding:20px 16px 18px!important;overflow:visible;
+}
+#view-root .hp-adaptive-road :is(.dp-map-track,.h39-road-line){display:none!important}
+#view-root .hp-adaptive-road .hp-road-track{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1;display:block}
+#view-root .hp-adaptive-road :is(.dp-map-node,.h39-node,.ex-nb-node){
+  position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;
+  min-width:0;width:100%;max-width:100%;height:auto;gap:8px;margin:0;white-space:normal!important;padding:3px 4px;overflow:visible;text-align:center;
+}
+#view-root .hp-adaptive-road :is(.dp-map-node b,.h39-node strong,.ex-nb-label){
+  display:block;max-width:100%;width:100%;min-width:0;font-family:var(--font-sans);font-size:clamp(11.5px,1vw,14px);font-weight:760;
+  line-height:1.42;white-space:normal!important;overflow-wrap:anywhere;word-break:normal;text-wrap:pretty;
+  -webkit-line-clamp:unset!important;overflow:visible;text-overflow:clip;background:transparent;margin:0;padding:1px 2px;
+}
+#view-root .hp-adaptive-road :is(.dp-map-node small,.h39-node small,.ex-nb-sub){max-width:100%;white-space:normal;font-size:11px;line-height:1.4;font-weight:550;overflow-wrap:anywhere}
+#view-root .hp-adaptive-road :is(.dp-node-medal,.h39-node-medal,.ex-nb-circle){--hp-medal:clamp(55px,5.3vw,76px);width:var(--hp-medal);height:var(--hp-medal);flex:0 0 auto;min-width:0;margin:0}
+#view-root .hp-adaptive-road .ex-nb-node-pill{position:static;transform:none;order:5;white-space:normal;max-width:100%;padding:4px 6px;line-height:1.3;font-size:10px}
+#view-root .hp-adaptive-road .hp-route-goal{cursor:default;color:var(--hp-ink)}
+#view-root .hp-route-goal :is(.dp-node-medal,.h39-node-medal){background:#eaddb3;color:#624e1b;border:3px solid #cfb36d;outline:2px solid #e4d3a0;box-shadow:0 3px 0 #ad91445c}
+#view-root .hp-route-goal .dp-node-medal>span{background:#fff6d9;color:#624e1b;border-color:#f4e8c2}
+#view-root .hp-route-goal.hp-goal-achieved :is(.dp-node-medal,.h39-node-medal){background:#a6d1b7;color:#184e35;border-color:#67a982;outline-color:#abd4bb}
+#view-root .hp-route-goal.hp-goal-achieved .dp-node-medal>span{background:#e2f4e7;color:#184e35;border-color:#abd4bb}
+html.dark #view-root .hp-route-goal :is(.dp-node-medal,.h39-node-medal){background:#443b25;color:#f8e3a9;outline-color:#8e7843;border-color:#a38a4e}
+html.dark #view-root .hp-route-goal .dp-node-medal>span{background:#443b25;color:#f8e3a9;border-color:#8e7843}
+#view-root .hp-adaptive-road[data-hp-cols="1"]{gap:19px!important;padding-inline:14px!important}
+#view-root .hp-adaptive-road[data-hp-cols="1"] :is(.dp-map-node,.h39-node,.ex-nb-node){display:grid;grid-template-columns:56px minmax(0,1fr);grid-template-rows:auto auto;gap:2px 10px;text-align:left;align-items:center}
+#view-root .hp-adaptive-road[data-hp-cols="1"] :is(.dp-node-medal,.h39-node-medal,.ex-nb-circle){width:53px;height:53px;grid-column:1;grid-row:1/4;align-self:start}
+#view-root .hp-adaptive-road[data-hp-cols="1"] :is(b,strong,small,.ex-nb-label,.ex-nb-sub,.ex-nb-node-pill){grid-column:2;text-align:left;justify-self:start}
+#view-root .hp-adaptive-road[data-hp-cols="1"] .ex-nb-node-pill{grid-row:3}
+#view-root .hp-adaptive-road[data-hp-cols="1"] .dp-node-medal>span{font-size:18px}
+#view-root .hp-adaptive-road[data-hp-cols="1"] .h39-node-medal{font-size:18px}
+/* Keep the reading workspace and all forms consistent without masking overflow. */
+#ws-topbar-holder .workspace-lesson-name{white-space:normal!important;text-overflow:clip;overflow-wrap:anywhere;line-height:1.25;max-width:100%;min-width:0}
+#ws-topbar-holder :is(.workspace-top-left,.workspace-top-title,.workspace-top-right){min-width:0}
+#ws-topbar-holder .workspace-top-right{flex-wrap:wrap}
+#view-root .study-class-form .study-class-input{width:auto;flex:1 1 200px;min-width:0;max-width:100%}
+#view-root .study-class-form button{flex:0 1 auto}
+#view-root :is(.h36-note-card,.h33-panel,.h5-report-card,.board-card,.h39-paper,.hen2-panel,.ex-detail-card,.fc-stage-card){min-width:0;max-width:100%}
+#view-root :is(.ex-nb-preview-top,.fc-exam-card-head,.h5-modal-head) > div{min-width:0;overflow-wrap:anywhere}
+#view-root :is(.h36-card-foot,.h37-level-top,.h38-journey-head,.ex-series-card-top,.fc-lesson-card-foot,.fc-stage-head,.h39-map-footer,.h5-home-row,.h33-plan-row) :is(span,small){overflow-wrap:anywhere}
+#view-root :is(.h36-card-foot,.h37-level-top,.h38-journey-head,.ex-series-card-top,.fc-lesson-card-foot){flex-wrap:wrap;gap:6px}
+#view-root :is(.focus-task-label,.focus-room-title,.focus-room-header,.focus-room-header-actions){overflow-wrap:anywhere;min-width:0;max-width:100%}
+#view-root .focus-room-header{flex-wrap:wrap;gap:8px}
+#view-root .focus-room-title{white-space:normal;text-overflow:clip}
+#view-root .focus-room :is(input,textarea){font-family:var(--font-sans)!important}
+#sidebar.top-study-nav .h38-menu .nav-label{white-space:normal;overflow-wrap:anywhere;min-width:0;text-align:left}
+#sidebar.top-study-nav:not(.collapsed) .top-nav-primary .nav-label{white-space:normal;overflow-wrap:anywhere}
+body.exam-immersive .qe4-title h1{white-space:normal!important;text-overflow:clip;overflow-wrap:anywhere;line-height:1.3}
+body.exam-immersive .qe4-title{min-width:0}
+body.exam-immersive .qe4-header-main{min-width:0;flex-wrap:wrap}
+@media(max-width:920px){
+  #view-root .dp-selected-card .hen2-lesson-card{display:flex;flex-direction:column;align-items:stretch}
+  #view-root .dp-selected-card .hen2-lesson-buttons{justify-content:flex-start}
+}
+@media(max-width:600px){
+  #view-root .hp-adaptive-road{gap:24px 8px!important;padding:16px 10px!important}
+  #view-root .hp-adaptive-road :is(.dp-map-node b,.h39-node strong,.ex-nb-label){font-size:12px}
+  #view-root .dp-road-head{align-items:flex-start}
+  #view-root .dp-road-head h2{font-size:20px}
+  #view-root .dp-rail-item{grid-template-columns:30px minmax(0,1fr) auto}
+  #view-root .dp-rail-pct{display:block}
+  #view-root :is(.hen2-lessons-filters,.h36-toolbar,.ex-filter-bar,.study-class-form)>:is(input,select,.text-input,.select-input){min-width:0;flex:1 1 100%}
+  #view-root :is(.hen2-tabs,.h36-tabs,.stats-range-bar,.ex-skill-tabs)>button{flex:1 1 auto;min-width:0;max-width:100%;white-space:normal;line-height:1.3}
+  #view-root .study-class-form button{width:100%}
+  #view-root .hp-companion-copy span{font-size:12px;line-height:1.45}
+}
+/* Use available space, rather than viewport-only column counts, for catalog cards. */
+#view-root .ex-series-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:16px}
+#view-root .fc-lesson-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:13px}
+#view-root .h37-level-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,195px),1fr))}
+#view-root .h37-topic-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr))}
+#view-root .h38-tile-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,175px),1fr))}
+#view-root .ex-hub-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr))}
+#view-root .h39-stat-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr))}
+#view-root .h34-road-nodes{grid-template-columns:repeat(auto-fit,minmax(min(100%,112px),1fr));align-items:stretch}
+#view-root .h34-road-node.hp-route-goal{border:1px dashed #b79b59;background:color-mix(in srgb,var(--hp-paper) 80%,#dfca94);cursor:default}
+#view-root .h34-road-node.hp-route-goal>span{background:#efdba7;color:#68501b}
+html.dark #view-root .h34-road-node.hp-route-goal{background:#3d392b;color:#f9e3aa}
+#view-root .h39-book-item strong{line-height:1.4}
+#view-root .dp-road-page{container-type:inline-size;container-name:hp-road-page}
+@container hp-road-page (max-width:560px){
+  #view-root .dp-selected-card .hen2-lesson-card{display:flex;flex-direction:column;align-items:stretch}
+  #view-root .dp-selected-card .hen2-lesson-buttons{justify-content:flex-start;width:100%}
+  #view-root .dp-selected-card .hen2-lesson-buttons>.btn{flex:1 1 125px}
+}
+#view-root:not([data-view="dictation"]):not([data-view="exercise-run"]) :is(.card,.board-card,.h33-panel,.h5-report-card,.study-heading,.h39-paper) p{
+  overflow-wrap:anywhere;word-break:normal;
+}
+#view-root :is(.hen2-lesson-grid,.hen2-lesson-card,.ex-nb-preview-top,.h39-book-list,.h36-note-list,.h33-plan-list) {min-width:0}
+@media(max-width:600px){
+  #view-root .dp-rail-scroll{grid-template-columns:1fr;max-height:200px}
+  #view-root .fc-lesson-grid{padding-inline:10px}
+  #view-root .h38-tile-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr))}
+  #view-root .hp-companion-copy{flex:1 1 120px}
+}
+

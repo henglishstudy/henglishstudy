@@ -1,0 +1,47 @@
+
+/* Shared TOEIC Listening navigation; styles are scoped to the nested section. */
+.hs-toeic-catalog{display:grid;gap:10px;min-width:0}
+.hs-toeic-catalog-head,.hs-toeic-exam-row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.hs-toeic-catalog-head h3,.hs-toeic-exam-info h3{margin:0;color:var(--ink);font-size:15px;font-weight:700}
+.hs-toeic-exam-row{padding:15px 17px;border:1px solid var(--line);background:var(--surface);border-radius:12px}
+.hs-toeic-exam-info{flex:1;min-width:180px}
+.hs-toeic-exam-info p,.hs-toeic-empty{margin:4px 0;color:var(--muted);font-size:13px;line-height:1.5}
+.hs-toeic-empty{padding:13px 15px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.hs-toeic-exam-row>.btn,.hs-toeic-empty>.btn{min-height:42px}
+@media(max-width:500px){.hs-toeic-exam-row>.btn{width:100%}}
+
+.hs-toeic-listening-panel,.hs-toeic-studio-heading{display:grid;gap:16px;min-width:0}
+.hs-toeic-teaser,.hs-toeic-test-card{display:flex;align-items:center;gap:16px;justify-content:space-between;padding:18px 20px;border:1px solid var(--line);border-radius:16px;background:var(--surface);min-width:0}
+.hs-toeic-teaser h2,.hs-toeic-test-card h2{margin:0;font-size:clamp(17px,2vw,21px);color:var(--ink)}
+.hs-toeic-teaser p,.hs-toeic-test-card p,.hs-toeic-studio-heading p{margin:5px 0 0;color:var(--muted);font-size:14px;line-height:1.55}
+.hs-toeic-tabs{display:flex;align-items:stretch;gap:6px;padding:5px;background:var(--surface-secondary,var(--bg));border:1px solid var(--line);border-radius:12px;width:fit-content;max-width:100%;box-sizing:border-box}
+.hs-toeic-tab{min-height:44px;display:flex;align-items:center;justify-content:center;gap:8px;padding:9px 15px;border:1px solid transparent;border-radius:8px;background:transparent;color:var(--muted);font:inherit;font-size:14px;font-weight:650;cursor:pointer;white-space:normal;text-align:center}
+.hs-toeic-tab [data-icon]{display:inline-flex;flex:0 0 auto;width:18px;height:18px}
+.hs-toeic-tab.is-active{background:var(--surface);color:var(--p);border-color:var(--line);box-shadow:0 1px 4px #0000000b}
+.hs-toeic-tab:hover:not(.is-active){background:var(--surface)}
+.hs-toeic-tab:focus-visible,.hs-toeic-crumb button:focus-visible{outline:2px solid var(--p);outline-offset:2px}
+.hs-toeic-test-card{justify-content:flex-start;gap:18px}
+.hs-toeic-test-icon{display:grid;place-items:center;width:62px;height:62px;flex:0 0 62px;border-radius:14px;background:color-mix(in srgb,#3266a7 12%,var(--surface));color:#3476ab}
+.hs-toeic-test-icon [data-icon]{width:30px;height:30px}
+.hs-toeic-copy{flex:1;min-width:0}
+.hs-toeic-meta{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:11px;color:var(--muted);font-size:12px}
+.hs-toeic-meta span+span::before{content:"";display:inline-block;width:3px;height:3px;border-radius:50%;background:currentColor;vertical-align:middle;margin-right:12px}
+.hs-toeic-teaser>.btn,.hs-toeic-test-card>.btn{min-height:44px;flex-shrink:0;white-space:normal}
+#view-root .hs-toeic-studio{max-width:1280px;width:100%;margin-inline:auto;gap:20px}
+.hs-toeic-studio-heading{padding:5px 0 0;gap:12px}
+.hs-toeic-studio-heading h1{margin:0;font:inherit;font-weight:750;font-size:clamp(25px,4vw,34px);line-height:1.18;color:var(--ink)}
+.hs-toeic-studio-heading p{margin:0;max-width:850px}
+.hs-toeic-crumb{display:flex;gap:9px;align-items:center;flex-wrap:wrap;color:var(--muted);font-size:13px}
+.hs-toeic-crumb button{border:0;background:transparent;color:var(--muted);font:inherit;padding:5px 0;cursor:pointer}
+.hs-toeic-crumb button:hover{color:var(--p);text-decoration:underline}
+@media(max-width:650px){
+ .hs-toeic-teaser,.hs-toeic-test-card{padding:15px;flex-wrap:wrap;gap:12px}
+ .hs-toeic-test-icon{width:47px;height:47px;flex-basis:47px;border-radius:11px}
+ .hs-toeic-test-icon [data-icon]{width:24px;height:24px}
+ .hs-toeic-teaser>.btn,.hs-toeic-test-card>.btn{flex:1 1 100%;width:100%}
+ .hs-toeic-tabs{width:100%}
+ .hs-toeic-tab{flex:1 1 0;padding:8px 6px;font-size:13px}
+ .hs-toeic-meta{gap:6px 10px}
+ .hs-toeic-meta span+span::before{margin-right:7px}
+ #view-root .hs-toeic-studio{gap:14px}
+}
