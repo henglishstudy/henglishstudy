@@ -907,16 +907,21 @@ function createId_(text){
 function doPost(e) {
   const out = x => ContentService.createTextOutput(JSON.stringify(x)).setMimeType(ContentService.MimeType.JSON);
   try {
-    const b=JSON.parse(e.postData.contents);
+    const raw=e&&e.postData&&e.postData.contents;
+    if(typeof raw!=='string'||raw.length>350000)return out({error:'Request failed'});
+    const b=JSON.parse(raw);
+    if(!b||typeof b!=='object'||Array.isArray(b))return out({error:'Request failed'});
     const secret=PropertiesService.getScriptProperties().getProperty('HENGLISH_PROXY_SECRET');
-    if(!secret || !safeEqual_(b.secret||'',secret)) return out({error:'Unauthorized'});
+    if(!secret||typeof b.secret!=='string'||b.secret.length>512||!safeEqual_(b.secret,secret))return out({error:'Unauthorized'});
     const a=Array.isArray(b.args)?b.args:[];
+    if(b.name==='proxyHealth')return out({ok:true,service:'henglish-classroom',apiVersion:1});
     if(b.name==='getLearningData') return out(getLearningData(a[0]));
     if(b.name==='enrollClass') return out(enrollClass(a[0],a[1],a[2]===true));
     if(b.name==='ecRpc') return out(ecRpc(a[0],a[1],a[2]));
     return out({error:'Invalid action'});
   } catch(e) {return out({error:'Request failed'});}
 }
+
 
 
 /* ======================================================================
@@ -933,7 +938,7 @@ const EC_SCHEMA = {
   EDU_ASSIGNMENT_QUESTIONS:['Question ID','Assignment ID','Order','Prompt','Option A','Option B','Option C','Option D','Correct Index','Explanation'],
   EDU_SUBMISSIONS:['Assignment ID','Student ID','State','Revision','Answers','Updated At','Submitted At','Correct','Total','Late','Receipt ID']
 };
-const EC_LIMIT = {studentsPerClass:100,questions:40,quizzes:200,assignments:500,classes:100,sessionMs:8*3600000};
+const EC_LIMIT = {studentsPerClass:100,questions:40,quizzes:200,assignments:500,classes:100,sessionMs:8*3600000,rememberMs:30*86400000};
 function ecRandom_(){return Utilities.getUuid().replace(/-/g,'')+Utilities.getUuid().replace(/-/g,'');}
 function ecId_(){return 'E'+Utilities.getUuid().replace(/-/g,'');}
 function ecProps_(){return PropertiesService.getScriptProperties();}
@@ -994,25 +999,30 @@ function ecClassWrite_(ss,id,update){
 function ecStudent_(r){return {id:r.v[0],classId:r.v[1],name:r.v[2],status:r.v[3],hash:r.v[4],createdAt:r.v[5],row:r.row};}
 function ecStudents_(ss){return ecTable_(ss,'EDU_STUDENTS').rows.map(ecStudent_);}
 function ecStudentCode_(id){return 'S-'+id+'.'+ecRandom_();}
-function ecToken_(role,id,hash){const exp=Date.now()+EC_LIMIT.sessionMs,body=encode_(JSON.stringify({role,id,exp,nonce:Utilities.getUuid()}));return {token:body+'.'+ecDigest_('session|'+body+'|'+hash),expiresAt:exp};}
+function ecToken_(role,id,hash,remember=false,expiresLimit=Infinity){
+  const remembered=role==='student'&&remember===true;
+  const exp=Math.min(Date.now()+(remembered?EC_LIMIT.rememberMs:EC_LIMIT.sessionMs),expiresLimit);
+  const body=encode_(JSON.stringify({role,id,exp,nonce:Utilities.getUuid(),...(remembered?{remembered:true}:{})}));
+  return {token:body+'.'+ecDigest_('session|'+body+'|'+hash),expiresAt:exp,remembered};
+}
 function ecAuthenticate_(ss,token){
   if(typeof token!=='string'||token.length>1000)ecFail_('Phiên đăng nhập hết hạn. Hãy đăng nhập lại.');
   try{
     const [body,signature,...rest]=token.split('.');if(rest.length||!body||!signature||!/^[-_a-zA-Z0-9]+$/.test(body)||!/^[-_a-zA-Z0-9]+$/.test(signature))throw Error();
     const b=JSON.parse(Utilities.newBlob(Utilities.base64DecodeWebSafe(body+'='.repeat((4-body.length%4)%4))).getDataAsString('UTF-8'));
-    if(!Number.isFinite(b.exp)||b.exp<=Date.now()||b.exp>Date.now()+EC_LIMIT.sessionMs+1000)throw Error();
+    if(!Number.isFinite(b.exp)||b.exp<=Date.now()||b.exp>Date.now()+(b.role==='student'&&b.remembered===true?EC_LIMIT.rememberMs:EC_LIMIT.sessionMs)+1000)throw Error();
     if(b.role==='teacher'&&b.id==='teacher'){
       const hash=ecProps_().getProperty('HENGLISH_EDU_TEACHER_HASH_V1');if(!hash||!safeEqual_(signature,ecDigest_('session|'+body+'|'+hash)))throw Error();return {role:'teacher',id:'teacher',name:'Giáo viên',expiresAt:b.exp};
     }
     if(b.role==='student'&&ecValidId_(b.id)){
       const st=ecStudents_(ss).find(s=>s.id===b.id&&s.status==='ACTIVE');if(!st||!st.hash||!safeEqual_(signature,ecDigest_('session|'+body+'|'+st.hash)))throw Error();
-      const cls=ecClassRows_(ss).find(c=>c.id===st.classId&&activeClass_(c));if(!cls)throw Error();return {role:'student',id:st.id,name:st.name,classId:st.classId,cls,expiresAt:b.exp};
+      const cls=ecClassRows_(ss).find(c=>c.id===st.classId&&activeClass_(c));if(!cls)throw Error();return {role:'student',id:st.id,name:st.name,classId:st.classId,cls,expiresAt:b.exp,remembered:b.remembered===true};
     }
   }catch(_){}
   ecFail_('Phiên đăng nhập đã hết hạn hoặc quyền truy cập đã bị thu hồi.');
 }
 function ecGrant_(cls,exp){const expiresAt=Math.min(exp,Date.now()+30*60000,cls.expires),body=encode_(JSON.stringify({id:cls.id,exp:expiresAt,nonce:Utilities.getUuid()}));return {token:body+'.'+signature_(body,cls),classId:cls.id,expiresAt};}
-function ecLogin_(ss,code){
+function ecLogin_(ss,code,remember=false){
   if(typeof code!=='string'||code.length>180)ecFail_('Mã đăng nhập không hợp lệ.');
   code=code.trim();const cache=CacheService.getScriptCache(),bucket='HENGLISH_EDU_LOGIN_FAIL_V1';
   // High-entropy codes plus bounded invalid-attempt traffic. Valid logins do not reset the shared bucket.
@@ -1025,7 +1035,7 @@ function ecLogin_(ss,code){
     const match=code.match(/^S-(E[0-9a-f]{32})\.([0-9a-f]{64})$/i);
     if(match){const st=ecStudents_(ss).find(v=>v.id===match[1]&&v.status==='ACTIVE'),cls=st&&ecClassRows_(ss).find(c=>c.id===st.classId&&activeClass_(c));
       if(st&&cls&&safeEqual_(st.hash,ecDigest_('student|'+code))){
-        result=Object.assign({role:'student',id:st.id,name:st.name,classId:st.classId},ecToken_('student',st.id,st.hash));
+        result=Object.assign({role:'student',id:st.id,name:st.name,classId:st.classId},ecToken_('student',st.id,st.hash,remember,cls.expires));
         result.classGrant=ecGrant_(cls,result.expiresAt);}
     }
   }
@@ -1145,11 +1155,20 @@ function ecRpc(action,token,payload){
     if(JSON.stringify(p).length>300000)ecFail_('Yêu cầu quá lớn.');
     const ss=SpreadsheetApp.openById(CONFIG.SPREADSHEET_ID);
     if(!ecProps_().getProperty('HENGLISH_EDU_SECRET_V1'))ecFail_('Chưa thiết lập Education Ecosystem. Giáo viên hãy chạy setupEducationEcosystem_.');
-    if(action==='login')return {ok:true,...ecLogin_(ss,p.code)};
+    if(action==='login')return {ok:true,...ecLogin_(ss,p.code,p.remember===true)};
     if(!ecProps_().getProperty('HENGLISH_CLASS_SECRET_V1'))secret_();
     if(action==='coach'){const auth=ecAuthenticate_(ss,token);return ecCoach_(auth,p);}
     return ecLock_(()=>{const auth=ecAuthenticate_(ss,token);
+      if(action==='session.remember'){
+        if(auth.role!=='student')ecFail_('Chỉ ghi nhớ tài khoản học viên.');
+        if(auth.remembered) return {ok:true,token,expiresAt:auth.expiresAt,remembered:true};
+        const st=ecStudents_(ss).find(v=>v.id===auth.id&&v.status==='ACTIVE');
+        if(!st||!st.hash)ecFail_('Phiên đăng nhập đã hết hạn.');
+        return {ok:true,...ecToken_('student',st.id,st.hash,true,auth.cls.expires)};
+      }
+      if(action==='session.grant'){if(auth.role!=='student')ecFail_('Chỉ cấp quyền lớp cho học viên.');return {ok:true,classGrant:ecGrant_(auth.cls,auth.expiresAt)};}
       if(action==='snapshot')return {ok:true,data:ecSnapshot_(ss,auth,p)};
+      if(action.startsWith('lc.'))return {ok:true,...lcRpc_(ss,auth,action,p)};
       const data=auth.role==='teacher'?ecTeacherAction_(ss,action,p):ecStudentAction_(ss,auth,action,p);
       return {ok:true,...data};
     });
@@ -1167,4 +1186,379 @@ function ecCoach_(auth,p){
     if(res.getResponseCode()<200||res.getResponseCode()>=300)ecFail_('Dịch vụ AI chưa trả lời. Hãy kiểm tra model và hạn mức.');
     const raw=JSON.parse(res.getContentText()),text=(Array.isArray(raw.output)?raw.output:[]).flatMap(x=>Array.isArray(x.content)?x.content:[]).filter(x=>x.type==='output_text'&&typeof x.text==='string').map(x=>x.text).join('\n').trim();if(!text)ecFail_('AI chưa trả về nội dung.');return {ok:true,text:text.slice(0,5000)};
   }catch(e){if(e.ecSafe)throw e;ecFail_('Không thể kết nối dịch vụ AI.');}
+}
+
+/* HENGLISH STUDY — TOEIC Listening Engine V3. Separate LC storage. */
+const LC_SCHEMA = {
+  "LC_TESTS": [
+    "TEST_ID",
+    "TEST_NAME",
+    "SERIES",
+    "YEAR",
+    "TEST_NO",
+    "CATEGORY",
+    "SKILL",
+    "TOTAL_QUESTIONS",
+    "DURATION_MIN",
+    "AUDIO_DURATION_S",
+    "STATE",
+    "ACCESS",
+    "VERSION",
+    "SCHEMA_VERSION",
+    "DIRECTION_SET_ID",
+    "BRAND",
+    "AVATAR_URL",
+    "LABEL",
+    "ALIGNMENT_METHOD",
+    "SOURCE_FILE",
+    "ENGINE_TITLE"
+  ],
+  "LC_GROUPS": [
+    "TEST_ID",
+    "GROUP_ID",
+    "PLAYLIST_ORDER",
+    "PART",
+    "START_Q",
+    "END_Q",
+    "PART_NAME",
+    "AUDIO_URL",
+    "DURATION_S",
+    "IMAGE_URL",
+    "IMAGE_Q_NO",
+    "TRANSCRIPT_JSON"
+  ],
+  "LC_QUESTIONS": [
+    "TEST_ID",
+    "Q_NO",
+    "PART",
+    "GROUP_ID",
+    "QUESTION_ID",
+    "QUESTION_TYPE",
+    "QUESTION",
+    "OPTION_A",
+    "OPTION_B",
+    "OPTION_C",
+    "OPTION_D",
+    "ANSWER",
+    "ANSWER_START_S",
+    "LOCK_AT_S",
+    "IMAGE_URL",
+    "EXPLANATION",
+    "PARAPHRASE",
+    "EVIDENCE_IDS"
+  ],
+  "LC_TRANSCRIPTS": [
+    "TEST_ID",
+    "GROUP_ID",
+    "CUE_ID",
+    "CUE_ORDER",
+    "KIND",
+    "SPEAKER",
+    "TURN_INDEX",
+    "Q_NO",
+    "LETTER",
+    "START_S",
+    "END_S",
+    "TEXT"
+  ],
+  "LC_VOCABULARY": [
+    "TEST_ID",
+    "GROUP_ID",
+    "VOCAB_ID",
+    "ORDER",
+    "WORD",
+    "TYPE",
+    "MEANING",
+    "EXAMPLE"
+  ],
+  "LC_DIRECTIONS": [
+    "DIRECTION_SET_ID",
+    "PART",
+    "PART_NAME",
+    "PLAYLIST_ORDER",
+    "START_Q",
+    "END_Q",
+    "GENERAL_TEXT",
+    "DIRECTION_TEXT",
+    "AUDIO_URL",
+    "DURATION_S",
+    "IMAGE_URL",
+    "EXAMPLE_TEXT"
+  ],
+  "LC_ATTEMPTS": [
+    "ATTEMPT_ID",
+    "STUDENT_ID",
+    "TEST_ID",
+    "ASSIGNMENT_ID",
+    "TEST_VERSION",
+    "MODE",
+    "PARTS",
+    "STATE",
+    "REVISION",
+    "STARTED_AT",
+    "UPDATED_AT",
+    "SUBMITTED_AT",
+    "CORRECT",
+    "TOTAL",
+    "INCORRECT",
+    "UNANSWERED",
+    "ELAPSED_S",
+    "PROGRESS_JSON",
+    "PART_RESULTS_JSON",
+    "RECEIPT_ID"
+  ],
+  "LC_RESPONSES": [
+    "ATTEMPT_ID",
+    "Q_NO",
+    "STUDENT_ANSWER",
+    "IS_CORRECT",
+    "ANSWERED_AT"
+  ],
+  "LC_BOOKMARKS": [
+    "STUDENT_ID",
+    "TEST_ID",
+    "Q_NO",
+    "GROUP_ID",
+    "CREATED_AT",
+    "NOTE",
+    "STATE"
+  ]
+};
+function lcFail_(msg){ecFail_(msg);}
+function lcText_(v){return v==null?'':String(v).trim();}
+function lcNum_(v,name){if(v===''||v==null||!Number.isFinite(Number(v)))lcFail_('Dữ liệu Listening không hợp lệ: '+name);return Number(v);}
+function lcJson_(v,desc){try{return JSON.parse(String(v));}catch(e){lcFail_('Dữ liệu Listening không hợp lệ: '+desc);}}
+function lcTable_(ss,name){
+  const sh=ss.getSheetByName(name),heads=LC_SCHEMA[name];if(!sh||!heads)lcFail_('Thiếu bảng dữ liệu Listening '+name+'. Nhập workbook LC trước.');
+  const vals=sh.getDataRange().getValues();
+  if(heads.some((h,i)=>lcText_((vals[0]||[])[i])!==h))lcFail_('Sai tiêu đề dữ liệu Listening '+name+'. Không đổi thứ tự cột.');
+  return {sh,heads,rows:vals.slice(1).map((a,i)=>({i:i+2,...Object.fromEntries(heads.map((h,j)=>[h,a[j]??'']))})).filter(x=>heads.some(h=>x[h]!=='')),
+    append(o){ecWrite_(sh,sh.getLastRow()+1,heads.map(h=>o[h]??''));},set(i,o){ecWrite_(sh,i,heads.map(h=>o[h]??''));}};
+}
+function lcUnique_(rows,key,label){const s=new Set();for(const row of rows){const v=lcText_(row[key]);if(!v||s.has(v))lcFail_('ID trống hoặc trùng: '+label);s.add(v);}}
+function lcVisible_(ss,auth,t,classes){
+ const status=lcText_(t.STATE).toUpperCase(),access=lcText_(t.ACCESS).toUpperCase();
+ if(auth.role==='teacher')return ['DRAFT','PUBLISHED'].includes(status);
+ if(status!=='PUBLISHED'||!['PUBLIC','PRIVATE'].includes(access))return false;
+ const id=lcText_(t.TEST_ID),linked=classes.some(c=>c.testIds.includes(id));
+ return access==='PUBLIC'&&!linked||!!auth.cls?.testIds.includes(id);
+}
+function lcTest_(ss,auth,id){const rows=lcTable_(ss,'LC_TESTS').rows;lcUnique_(rows,'TEST_ID','TEST_ID');const t=rows.find(t=>t.TEST_ID===id);if(!t||!lcVisible_(ss,auth,t,ecClassRows_(ss)))lcFail_('Đề Listening không khả dụng cho tài khoản này.');return t;}
+function lcMeta_(t){return {id:lcText_(t.TEST_ID),title:lcText_(t.ENGINE_TITLE)||'TOEIC Listening Test',series:lcText_(t.SERIES),test:'Test '+String(t.TEST_NO).padStart(2,'0'),label:lcText_(t.LABEL)||lcText_(t.TEST_NAME),brand:lcText_(t.BRAND)||'HENGLISH STUDY',schemaVersion:lcNum_(t.SCHEMA_VERSION,'SCHEMA_VERSION'),version:lcNum_(t.VERSION,'VERSION'),avatar:lcText_(t.AVATAR_URL),alignmentMethod:lcText_(t.ALIGNMENT_METHOD)};}
+function lcURL_(v,required){const s=lcText_(v);if((s||required)&&!/^https:\/\//i.test(s))lcFail_('Tài nguyên Listening cần URL HTTPS hợp lệ.');return s||null;}
+function lcDefinition_(ss,t,full){
+ const id=t.TEST_ID, meta=lcMeta_(t);if(meta.schemaVersion!==3||!Number.isInteger(meta.version)||meta.version<1)lcFail_('Phiên bản Listening không hỗ trợ.');
+ const gr=lcTable_(ss,'LC_GROUPS').rows.filter(r=>r.TEST_ID===id),qr=lcTable_(ss,'LC_QUESTIONS').rows.filter(r=>r.TEST_ID===id),dr=lcTable_(ss,'LC_DIRECTIONS').rows.filter(r=>r.DIRECTION_SET_ID===t.DIRECTION_SET_ID);
+ lcUnique_(gr,'GROUP_ID','GROUP_ID');lcUnique_(qr,'QUESTION_ID','QUESTION_ID');lcUnique_(qr,'Q_NO','Q_NO');lcUnique_(dr,'PART','directions');
+ if(gr.length!==54||qr.length!==100||dr.length!==4||Number(t.TOTAL_QUESTIONS)!==100)lcFail_('Đề TOEIC Listening cần đủ 100 câu, 54 nhóm và 4 directions.');
+ const ranges=[[1,6],[7,31],[32,70],[71,100]],parts=[],playlist=[],questions={},key={},transcript={},evidence={},vocab={},paraphrase={},directions={};
+ const byGroup=new Map(gr.map(g=>[g.GROUP_ID,g])), groupedQ=new Map(),cueRows=full?lcTable_(ss,'LC_TRANSCRIPTS').rows.filter(r=>r.TEST_ID===id):[],vocabRows=full?lcTable_(ss,'LC_VOCABULARY').rows.filter(r=>r.TEST_ID===id):[];
+ qr.sort((a,b)=>Number(a.Q_NO)-Number(b.Q_NO)).forEach((q,i)=>{
+   const n=lcNum_(q.Q_NO,'Q_NO'),part=lcNum_(q.PART,'PART'),g=byGroup.get(q.GROUP_ID);
+   if(n!==i+1||!ranges[part-1]||n<ranges[part-1][0]||n>ranges[part-1][1]||!g||Number(g.PART)!==part)lcFail_('Sai liên kết câu hỏi '+n);
+   const opts=[q.OPTION_A,q.OPTION_B,q.OPTION_C,...(part===2?[]:[q.OPTION_D])].map(lcText_), ans=lcText_(q.ANSWER).toUpperCase();
+   if(!'ABCD'.slice(0,opts.length).includes(ans)||ans.length!==1||part>=3&&(!lcText_(q.QUESTION)||opts.some(x=>!x)))lcFail_('Sai nội dung/đáp án câu '+n);
+   questions[n]={id:n,question:lcText_(q.QUESTION),options:opts};key[n]=ans;
+   if(!groupedQ.has(g.GROUP_ID))groupedQ.set(g.GROUP_ID,[]);groupedQ.get(g.GROUP_ID).push(q);
+   if(full){const refs=lcJson_(q.EVIDENCE_IDS||'[]','EVIDENCE_IDS');if(!Array.isArray(refs))lcFail_('EVIDENCE_IDS không hợp lệ.');evidence[n]={refs,explanation:lcText_(q.EXPLANATION)};if(q.PARAPHRASE)paraphrase[n]=lcText_(q.PARAPHRASE);}
+ });
+ for(const r of dr){const p=lcNum_(r.PART,'DIRECTION PART'),range=ranges[p-1];if(!range||Number(r.START_Q)!==range[0]||Number(r.END_Q)!==range[1])lcFail_('Sai phạm vi directions.');
+ parts.push({id:p,first:range[0],last:range[1],name:lcText_(r.PART_NAME)});directions[p]={general:lcText_(r.GENERAL_TEXT),text:lcText_(r.DIRECTION_TEXT),example:lcText_(r.EXAMPLE_TEXT)};
+ playlist.push({order:lcNum_(r.PLAYLIST_ORDER,'PLAYLIST_ORDER'),type:'directions',part:p,audio:lcURL_(r.AUDIO_URL,true),duration:lcNum_(r.DURATION_S,'DURATION_S'),image:lcURL_(r.IMAGE_URL,false)});}
+ for(const g of gr){
+ const part=lcNum_(g.PART,'PART'),first=lcNum_(g.START_Q,'START_Q'),last=lcNum_(g.END_Q,'END_Q'),qs=groupedQ.get(g.GROUP_ID)||[],ids=qs.map(q=>Number(q.Q_NO)),duration=lcNum_(g.DURATION_S,'DURATION_S');
+ if(!ranges[part-1]||ids.length!==(part<=2?1:3)||ids[0]!==first||ids[ids.length-1]!==last||ids.some((n,i)=>n!==first+i))lcFail_('Sai nhóm câu từ '+first);
+ const timing=qs.map(q=>({answerStart:lcNum_(q.ANSWER_START_S,'ANSWER_START_S'),lockAt:lcNum_(q.LOCK_AT_S,'LOCK_AT_S')}));
+ if(timing.some((a,i)=>a.answerStart<0||a.lockAt<a.answerStart||a.lockAt>duration+.01||(i&&a.lockAt<timing[i-1].lockAt)))lcFail_('Sai timing nhóm '+first);
+ const stage={order:lcNum_(g.PLAYLIST_ORDER,'PLAYLIST_ORDER'),type:'questions',part,first,last,ids,audio:lcURL_(g.AUDIO_URL,true),duration,timing,image:lcURL_(g.IMAGE_URL,false),cues:[]};
+ if(full){
+   transcript[first]=lcJson_(g.TRANSCRIPT_JSON,'TRANSCRIPT_JSON');
+   const cs=cueRows.filter(c=>c.GROUP_ID===g.GROUP_ID).sort((a,b)=>Number(a.CUE_ORDER)-Number(b.CUE_ORDER));lcUnique_(cs,'CUE_ID','CUE_ID');
+   let prev=-1;stage.cues=cs.map(c=>{const start=lcNum_(c.START_S,'START_S'),end=lcNum_(c.END_S,'END_S'),kind=lcText_(c.KIND);
+     if(start<0||start<prev-.03||end<=start||end>duration+.01||!['sentence','option','prompt','question'].includes(kind)||!lcText_(c.TEXT))lcFail_('Sai transcript/timestamp nhóm '+first);
+     prev=end;const v={id:lcText_(c.CUE_ID),kind,text:lcText_(c.TEXT),start,end};
+     if(c.SPEAKER!=='')v.speaker=lcText_(c.SPEAKER);if(c.TURN_INDEX!=='')v.turn=lcNum_(c.TURN_INDEX,'TURN_INDEX');if(c.Q_NO!=='')v.q=lcNum_(c.Q_NO,'Q_NO');if(c.LETTER!=='')v.letter=lcText_(c.LETTER);return v;});
+   if(!stage.cues.length||ids.some(n=>evidence[n].refs.some(ref=>!stage.cues.some(c=>c.id===ref))))lcFail_('Thiếu dẫn chứng transcript nhóm '+first);
+   const words=vocabRows.filter(v=>v.GROUP_ID===g.GROUP_ID).sort((a,b)=>Number(a.ORDER)-Number(b.ORDER)).map(v=>lcText_(v.WORD)).filter(Boolean);if(words.length)vocab[first]=words;
+ }
+ playlist.push(stage);}
+ parts.sort((a,b)=>a.id-b.id);playlist.sort((a,b)=>a.order-b.order);
+ let p=0,seq=1;for(let i=0;i<playlist.length;i++){const s=playlist[i];if(s.order!==i+1||s.duration<=0)lcFail_('Sai thứ tự audio.');if(s.type==='directions'){if(s.part!==p+1)lcFail_('Sai thứ tự Part.');p=s.part;}else{if(s.part!==p||s.first!==seq)lcFail_('Sai trình tự câu hỏi.');seq=s.last+1;}delete s.order;}
+ if(seq!==101||p!==4)lcFail_('Thiếu câu hoặc Part.');
+ const data={questions,playlist,parts,avatar:meta.avatar,meta,directions,key,transcript,evidence,vocab,paraphrase};
+ return {data,qr,gr};
+}
+function lcPublic_(def){const d=def.data;return {questions:d.questions,playlist:d.playlist.map(s=>({...s,cues:[]})),parts:d.parts,avatar:d.avatar,meta:d.meta,directions:d.directions,key:{},transcript:{},evidence:{},vocab:{},paraphrase:{}};}
+function lcSelected_(def,parts,targets){return def.data.playlist.filter(s=>s.type==='questions'&&parts.includes(s.part)).flatMap(s=>s.ids).filter(n=>!targets||targets.includes(n));}
+function lcPlan_(def,parts,targets){return def.data.playlist.map((s,i)=>parts.includes(s.part)&&(!targets||s.type==='questions'&&s.ids.some(n=>targets.includes(n)))?i:-1).filter(i=>i>=0);}
+function lcParts_(p){const parts=Array.isArray(p)?[...new Set(p.filter(n=>Number.isInteger(n)&&n>=1&&n<=4))].sort():[];if(!parts.length||parts.length!==p.length)lcFail_('Chọn Part hợp lệ.');return parts;}
+function lcProgress_(def,s,prior){
+ const parts=prior.parts,targets=prior.targets||null,ids=lcSelected_(def,parts,targets),indices=lcPlan_(def,parts,targets);
+ if(!s||!indices.includes(s.index)||typeof s.pos!=='number'||!Number.isFinite(s.pos)||s.pos<0||s.pos>def.data.playlist[s.index].duration+1.5||!s.answers||Array.isArray(s.answers)||typeof s.answers!=='object')lcFail_('Vị trí hoặc đáp án không hợp lệ.');
+ const answers={};for(const [n,a] of Object.entries(s.answers)){if(!ids.includes(+n)||!def.data.questions[n]||typeof a!=='string'||a.length!==1||!'ABCD'.slice(0,def.data.questions[n].options.length).includes(a))lcFail_('Đáp án không hợp lệ.');answers[n]=a;}
+ if(prior.mode==='actual'){
+   if(s.index<prior.index||s.index===prior.index&&s.pos+1<prior.pos)lcFail_('Không thể quay lại audio trong Actual Test.');
+   const old=def.data.playlist[prior.index];
+   for(const i of indices){if(i>prior.index)break;const stage=def.data.playlist[i];if(stage.type!=='questions')continue;stage.ids.forEach((n,j)=>{if((i<prior.index||prior.pos>=stage.timing[j].lockAt-.03)&&((answers[n]||'')!==(prior.answers[n]||'')))lcFail_('Đáp án đã khóa. Tải lại bài làm.');});}
+ }
+ return {...prior,index:s.index,pos:Math.min(s.pos,def.data.playlist[s.index].duration),clipFinished:!!s.clipFinished,answers,autoAdvance:prior.mode==='actual'||!!prior.autoAdvance,status:'running'};
+}
+function lcAttempt_(table,auth,id,testId){const a=table.rows.find(r=>r.ATTEMPT_ID===id&&r.STUDENT_ID===auth.id&&r.TEST_ID===testId&&r.MODE!=='learning');if(!a)lcFail_('Không tìm thấy lần làm bài của bạn.');return a;}
+function lcState_(a){const s=lcJson_(a.PROGRESS_JSON,'PROGRESS_JSON');return {...s,attemptId:a.ATTEMPT_ID,revision:Number(a.REVISION),status:a.STATE==='SUBMITTED'?'completed':'running',serverScore:a.STATE==='SUBMITTED'?lcJson_(a.PART_RESULTS_JSON,'PART_RESULTS_JSON'):null};}
+function lcCheckVersion_(a,t){if(Number(a.TEST_VERSION)!==Number(t.VERSION))lcFail_('Đề đã cập nhật phiên bản. Liên hệ giáo viên để mở lại phiên bản cũ.');}
+function lcScore_(def,s){const ids=lcSelected_(def,s.parts,s.targets),outcomes={},byPart={};let correct=0,blank=0;for(const n of ids){const outcome=!s.answers[n]?'blank':s.answers[n]===def.data.key[n]?'correct':'wrong';outcomes[n]=outcome;const p=def.data.parts.find(p=>n>=p.first&&n<=p.last).id,b=byPart[p]||(byPart[p]={correct:0,wrong:0,blank:0,total:0});b[outcome]++;b.total++;correct+=Number(outcome==='correct');blank+=Number(outcome==='blank');}
+ return {rawCorrect:correct,total:ids.length,incorrect:ids.length-correct-blank,unanswered:blank,accuracy:Math.round(correct*100/ids.length),outcomes,byPart};}
+function lcRpc_(ss,auth,action,p){
+ if(action.startsWith('lc.learn.'))return lcLearnRpc_(ss,auth,action,p);
+ if(action==='lc.catalog'){const classes=ecClassRows_(ss),tests=lcTable_(ss,'LC_TESTS').rows;lcUnique_(tests,'TEST_ID','TEST_ID');const attempts=lcTable_(ss,'LC_ATTEMPTS').rows.filter(a=>a.STUDENT_ID===auth.id);
+ return {tests:tests.filter(t=>lcVisible_(ss,auth,t,classes)).map(t=>{const own=attempts.filter(a=>a.TEST_ID===t.TEST_ID&&Number(a.TEST_VERSION)===Number(t.VERSION)),done=own.filter(a=>a.STATE==='SUBMITTED');return {id:t.TEST_ID,name:t.TEST_NAME,series:t.SERIES,state:t.STATE,access:t.ACCESS,total:Number(t.TOTAL_QUESTIONS),duration:Number(t.DURATION_MIN),best:done.length?Math.max(...done.map(a=>Number(a.CORRECT)/Number(a.TOTAL)*100)):null,running:own.some(a=>a.STATE==='IN_PROGRESS'),attempts:done.length};}),role:auth.role};}
+ const t=lcTest_(ss,auth,lcText_(p.testId)),at=lcTable_(ss,'LC_ATTEMPTS');
+ if(action==='lc.open'){
+  const def=lcDefinition_(ss,t,true),own=at.rows.filter(a=>a.STUDENT_ID===auth.id&&a.TEST_ID===t.TEST_ID&&Number(a.TEST_VERSION)===Number(t.VERSION)&&['IN_PROGRESS','SUBMITTED'].includes(a.STATE)).sort((a,b)=>String(b.UPDATED_AT).localeCompare(String(a.UPDATED_AT))||b.i-a.i);
+  const marks=lcTable_(ss,'LC_BOOKMARKS').rows.filter(r=>r.STUDENT_ID===auth.id&&r.TEST_ID===t.TEST_ID&&r.STATE==='ACTIVE').map(r=>Number(r.Q_NO));
+  return {data:lcPublic_(def),saved:own[0]?lcState_(own[0]):null,marks,actor:{id:auth.id,name:auth.name},preview:t.STATE==='DRAFT'};
+ }
+ if(action==='lc.start'){
+  const def=lcDefinition_(ss,t,false);if(!/^[a-zA-Z0-9_-]{16,90}$/.test(p.attemptId||''))lcFail_('Mã lần làm bài không hợp lệ.');
+  const prior=at.rows.find(a=>a.ATTEMPT_ID===p.attemptId);if(prior){if(prior.STUDENT_ID!==auth.id||prior.TEST_ID!==t.TEST_ID)lcFail_('Mã lần làm bài đã tồn tại.');lcCheckVersion_(prior,t);if(prior.STATE==='ABANDONED')lcFail_('Bài nháp đã được thay bằng lần làm mới.');return {state:lcState_(prior)};}
+  if(Number(p.version)!==Number(t.VERSION))lcFail_('Đề đã đổi phiên bản. Mở lại thư viện.');
+  const mode=p.mode==='actual'?'actual':p.mode==='practice'?'practice':null;if(!mode)lcFail_('Chế độ không hợp lệ.');
+  const parts=lcParts_(p.parts);if(mode==='actual'&&parts.length!==4)lcFail_('Actual Test yêu cầu đủ 4 Part.');
+  let targets=null,originId=null;
+  if(p.originId){const old=lcAttempt_(at,auth,p.originId,t.TEST_ID);lcCheckVersion_(old,t);if(old.STATE!=='SUBMITTED'||mode!=='practice')lcFail_('Không thể luyện lại bài này.');const os=lcState_(old),scores=os.serverScore.outcomes;targets=Array.isArray(p.targets)?[...new Set(p.targets)].sort((a,b)=>a-b):null;if(!targets?.length||targets.some(n=>!Number.isInteger(n)||!['wrong','blank'].includes(scores[n])||!lcSelected_(def,parts,null).includes(n)))lcFail_('Danh sách câu luyện lại không hợp lệ.');originId=old.ATTEMPT_ID;}
+  else if(p.targets)lcFail_('Luyện lại cần bài đã nộp.');
+  const now=new Date().toISOString(),s={version:3,status:'running',mode,parts,targets,autoAdvance:mode==='actual'||!!p.autoAdvance,index:lcPlan_(def,parts,targets)[0],pos:0,clipFinished:false,answers:{},name:auth.name,startedAt:now,endedAt:null,originId};
+  const row={ATTEMPT_ID:p.attemptId,STUDENT_ID:auth.id,TEST_ID:t.TEST_ID,TEST_VERSION:Number(t.VERSION),MODE:mode,PARTS:JSON.stringify(parts),STATE:'IN_PROGRESS',REVISION:0,STARTED_AT:now,UPDATED_AT:now,TOTAL:lcSelected_(def,parts,targets).length,PROGRESS_JSON:JSON.stringify(s)};
+  at.append(row);for(const old of at.rows.filter(a=>a.STUDENT_ID===auth.id&&a.TEST_ID===t.TEST_ID&&Number(a.TEST_VERSION)===Number(t.VERSION)&&a.STATE==='IN_PROGRESS')){old.STATE='ABANDONED';old.UPDATED_AT=now;at.set(old.i,old);}return {state:lcState_(row)};
+ }
+ if(action==='lc.bookmark'){
+  const q=lcTable_(ss,'LC_QUESTIONS').rows.find(r=>r.TEST_ID===t.TEST_ID&&Number(r.Q_NO)===Number(p.qNo));if(!q)lcFail_('Câu hỏi không tồn tại.');const bt=lcTable_(ss,'LC_BOOKMARKS'),old=bt.rows.find(r=>r.STUDENT_ID===auth.id&&r.TEST_ID===t.TEST_ID&&Number(r.Q_NO)===Number(p.qNo));
+  const r={STUDENT_ID:auth.id,TEST_ID:t.TEST_ID,Q_NO:Number(p.qNo),GROUP_ID:q.GROUP_ID,CREATED_AT:old?.CREATED_AT||new Date().toISOString(),NOTE:old?.NOTE||'',STATE:p.saved===true?'ACTIVE':'REMOVED'};if(old)bt.set(old.i,r);else bt.append(r);return {saved:p.saved===true};
+ }
+ const a=lcAttempt_(at,auth,p.attemptId,t.TEST_ID);lcCheckVersion_(a,t);
+ if(action==='lc.state')return {state:lcState_(a)};
+ if(action==='lc.review'){
+  if(a.STATE!=='SUBMITTED')lcFail_('Chỉ xem giải thích sau khi nộp bài.');
+  const def=lcDefinition_(ss,t,true),s=lcState_(a),ids=new Set(lcSelected_(def,s.parts,s.targets)),groups=def.data.playlist.filter(x=>x.type==='questions'&&x.ids.some(n=>ids.has(n))),context=new Set(groups.flatMap(g=>g.ids));
+  return {review:{key:Object.fromEntries(Object.entries(def.data.key).filter(([n])=>context.has(+n))),transcript:Object.fromEntries(groups.map(g=>[g.first,def.data.transcript[g.first]])),cues:Object.fromEntries(groups.map(g=>[g.first,g.cues])),evidence:Object.fromEntries(Object.entries(def.data.evidence).filter(([n])=>context.has(+n))),vocab:Object.fromEntries(groups.map(g=>[g.first,def.data.vocab[g.first]||[]])),paraphrase:Object.fromEntries(Object.entries(def.data.paraphrase).filter(([n])=>context.has(+n)))}};
+ }
+ if(!['lc.save','lc.submit'].includes(action))lcFail_('Yêu cầu Listening không hợp lệ.');
+ if(a.STATE==='SUBMITTED'){if(action==='lc.submit')return {state:lcState_(a)};lcFail_('Bài Listening đã nộp.');}
+ if(a.STATE!=='IN_PROGRESS')lcFail_('Bài nháp đã được thay bằng lần làm mới.');
+ if(Number(p.revision)!==Number(a.REVISION))lcFail_('Bài làm đã thay đổi ở thiết bị khác. Mở lại để tải bản mới nhất.');
+ const def=lcDefinition_(ss,t,false),prior=lcState_(a),s=lcProgress_(def,p.progress,prior),now=new Date().toISOString();delete s.attemptId;delete s.revision;delete s.serverScore;
+ a.REVISION=Number(a.REVISION)+1;a.UPDATED_AT=now;a.PROGRESS_JSON=JSON.stringify(s);
+ if(action==='lc.submit'){
+  const score=lcScore_(def,s),ids=lcSelected_(def,s.parts,s.targets),rt=lcTable_(ss,'LC_RESPONSES'),old=new Map(rt.rows.filter(r=>r.ATTEMPT_ID===a.ATTEMPT_ID).map(r=>[Number(r.Q_NO),r]));
+  // Idempotent final response rows; complete attempt last to recover safely after partial write.
+  const missing=[];for(const n of ids){const r={ATTEMPT_ID:a.ATTEMPT_ID,Q_NO:n,STUDENT_ANSWER:s.answers[n]||'',IS_CORRECT:score.outcomes[n]==='correct'?'TRUE':'FALSE',ANSWERED_AT:s.answers[n]?now:''};if(old.has(n))rt.set(old.get(n).i,r);else missing.push(rt.heads.map(h=>r[h]??''));}
+  if(missing.length)ecWriteMany_(rt.sh,rt.sh.getLastRow()+1,missing);
+  s.status='completed';s.endedAt=now;a.STATE='SUBMITTED';a.SUBMITTED_AT=now;a.CORRECT=score.rawCorrect;a.TOTAL=score.total;a.INCORRECT=score.incorrect;a.UNANSWERED=score.unanswered;a.ELAPSED_S=Math.max(0,Math.round((Date.parse(now)-Date.parse(a.STARTED_AT))/1000));a.PART_RESULTS_JSON=JSON.stringify(score);a.RECEIPT_ID=ecId_();a.PROGRESS_JSON=JSON.stringify(s);
+ }
+ at.set(a.i,a);return {state:lcState_(a)};
+}
+
+/** Run manually in Apps Script editor after importing LC worksheets. Read-only. */
+function validateListeningData_(){
+ const ss=SpreadsheetApp.openById(CONFIG.SPREADSHEET_ID),report={valid:true,sheets:{},tests:[],errors:[]};
+ try{Object.keys(LC_SCHEMA).forEach(name=>{report.sheets[name]=lcTable_(ss,name).rows.length;});const tests=lcTable_(ss,'LC_TESTS').rows;lcUnique_(tests,'TEST_ID','TEST_ID');const classes=ecClassRows_(ss);
+ for(const t of tests){try{const {data}=lcDefinition_(ss,t,true);report.tests.push({testId:t.TEST_ID,state:t.STATE,access:t.ACCESS,questions:Object.keys(data.questions).length,groups:data.playlist.filter(s=>s.type==='questions').length,directions:data.playlist.filter(s=>s.type==='directions').length,cues:data.playlist.reduce((n,s)=>n+(s.cues?.length||0),0),vocabulary:Object.values(data.vocab).reduce((n,v)=>n+v.length,0),assignedClasses:classes.filter(c=>c.testIds.includes(t.TEST_ID)).map(c=>c.id)});}catch(e){report.errors.push(t.TEST_ID+': '+e.message);}}
+ }catch(e){report.errors.push(e.message);}report.valid=!report.errors.length;Logger.log(JSON.stringify(report,null,2));return report;
+}
+
+/* LC learning modes: reuse the nine LC sheets; learning rows never count as exam attempts. */
+function lcLearnAccess_(ss,auth,t,at){
+ const own=at.rows.filter(a=>a.STUDENT_ID===auth.id&&a.TEST_ID===t.TEST_ID&&Number(a.TEST_VERSION)===Number(t.VERSION));
+ const groups=lcTable_(ss,'LC_GROUPS').rows.filter(g=>g.TEST_ID===t.TEST_ID).sort((a,b)=>Number(a.PLAYLIST_ORDER)-Number(b.PLAYLIST_ORDER));
+ lcUnique_(groups,'GROUP_ID','Learning group');
+ const allowed=new Set(),blocked=auth.role!=='teacher'&&own.some(a=>a.STATE==='IN_PROGRESS'&&a.MODE==='actual');
+ if(!blocked){
+  if(auth.role==='teacher')groups.forEach(g=>allowed.add(g.GROUP_ID));
+  else for(const a of own.filter(a=>a.STATE==='SUBMITTED')){
+   const s=lcJson_(a.PROGRESS_JSON,'PROGRESS_JSON');
+   if(!Array.isArray(s.parts))continue;
+   for(const g of groups)if(s.parts.includes(Number(g.PART))&&(!Array.isArray(s.targets)||s.targets.some(n=>n>=Number(g.START_Q)&&n<=Number(g.END_Q))))allowed.add(g.GROUP_ID);
+  }
+ }
+ return {groups,allowed,blocked,own};
+}
+function lcLearnCues_(ss,t,g){
+ const rows=lcTable_(ss,'LC_TRANSCRIPTS').rows.filter(r=>r.TEST_ID===t.TEST_ID&&r.GROUP_ID===g.GROUP_ID).sort((a,b)=>Number(a.CUE_ORDER)-Number(b.CUE_ORDER));
+ lcUnique_(rows,'CUE_ID','Learning cue');
+ const audio=/^https:\/\//i.test(lcText_(g.AUDIO_URL))?lcText_(g.AUDIO_URL):null,duration=Number(g.DURATION_S);
+ let prev=-1;
+ let cues=rows.filter(r=>lcText_(r.TEXT)).map(r=>{
+  const start=Number(r.START_S),end=Number(r.END_S),timed=!!audio&&r.START_S!==''&&r.END_S!==''&&Number.isFinite(start)&&Number.isFinite(end)&&start>=0&&end>start&&end<=duration+.01&&start>=prev-.03;
+  if(timed)prev=end;
+  return {id:lcText_(r.CUE_ID),kind:lcText_(r.KIND),speaker:lcText_(r.SPEAKER),turn:r.TURN_INDEX===''?null:Number(r.TURN_INDEX),letter:lcText_(r.LETTER),q:Number(r.Q_NO)||null,text:lcText_(r.TEXT),start:timed?start:null,end:timed?end:null,source:timed?'original':'tts'};
+ });
+ if(!cues.length){
+  // Older lessons can supply the transcript alone, never invent timing.
+  const tr=ecJson_(lcText_(g.TRANSCRIPT_JSON),{}),add=(text,speaker,kind,letter)=>{if(typeof text==='string'&&text.trim())cues.push({id:'fallback-'+(cues.length+1),text:text.trim(),speaker:speaker||'',kind:kind||'sentence',letter:letter||'',q:null,start:null,end:null,source:'tts'});};
+  if(tr.prompt)add(tr.prompt,'','prompt');if(Array.isArray(tr.options))tr.options.forEach((v,i)=>add(v,'','option','ABCD'[i]));
+  const turns=tr.dialogue||tr.conversation||tr.turns;if(Array.isArray(turns))turns.forEach(v=>typeof v==='string'?add(v):add(v.text||v.line,v.speaker));
+  if(tr.talk)add(tr.talk);
+ }
+ const vocab=lcTable_(ss,'LC_VOCABULARY').rows.filter(r=>r.TEST_ID===t.TEST_ID&&r.GROUP_ID===g.GROUP_ID).sort((a,b)=>Number(a.ORDER)-Number(b.ORDER)).map(v=>({word:lcText_(v.WORD),type:lcText_(v.TYPE),meaning:lcText_(v.MEANING),example:lcText_(v.EXAMPLE)})).filter(v=>v.word);
+ return {audio,duration:Number.isFinite(duration)?duration:0,cues,vocab};
+}
+function lcLearnWords_(s){return String(s||'').normalize('NFKC').toLowerCase().replace(/[’‘]/g,"'").replace(/[^\p{L}\p{N}']+/gu,' ').trim().split(/\s+/).filter(Boolean);}
+function lcLearnScore_(target,input){
+ const a=lcLearnWords_(target),b=lcLearnWords_(input);let prev=Array.from({length:b.length+1},(_,i)=>i);
+ for(let i=1;i<=a.length;i++){const row=[i];for(let j=1;j<=b.length;j++)row[j]=Math.min(row[j-1]+1,prev[j]+1,prev[j-1]+(a[i-1]===b[j-1]?0:1));prev=row;}
+ return Math.max(0,Math.round(100*(1-prev[b.length]/Math.max(1,a.length))));
+}
+function lcLearnFull_(media,part){
+ const cues=media.cues.filter(c=>Number(part)<3||c.kind!=='question');
+ if(!cues.length)return null;
+ const original=!!media.audio&&cues.every(c=>c.source==='original');
+ return {id:'__group__',kind:'group',speaker:'',text:cues.map(c=>c.text).join(' '),cueIds:cues.map(c=>c.id),source:original?'original':'tts',start:original?cues[0].start:null,end:original?cues[cues.length-1].end:null};
+}
+function lcLearnMistakes_(own){
+ const outcomes=new Map();
+ const rows=own.filter(a=>a.STATE==='SUBMITTED').sort((a,b)=>String(b.SUBMITTED_AT||b.UPDATED_AT).localeCompare(String(a.SUBMITTED_AT||a.UPDATED_AT))||b.i-a.i);
+ for(const a of rows){const score=ecJson_(a.PART_RESULTS_JSON,{});for(const [q,v] of Object.entries(score.outcomes||{}))if(!outcomes.has(Number(q)))outcomes.set(Number(q),v);}
+ return new Set([...outcomes].filter(([q,v])=>v==='wrong'||v==='blank').map(([q])=>q));
+}
+function lcLearnRpc_(ss,auth,action,p){
+ const t=lcTest_(ss,auth,lcText_(p.testId)),at=lcTable_(ss,'LC_ATTEMPTS'),access=lcLearnAccess_(ss,auth,t,at);
+ if(action==='lc.learn.list'){
+  const records=access.own.filter(a=>a.STATE==='LEARNING'&&a.MODE==='learning'),mistakes=lcLearnMistakes_(access.own),marks=lcTable_(ss,'LC_BOOKMARKS').rows.filter(r=>r.STUDENT_ID===auth.id&&r.TEST_ID===t.TEST_ID&&r.STATE==='ACTIVE');
+  const groups=access.groups.map(g=>{
+   const unlocked=access.allowed.has(g.GROUP_ID),r=records.find(a=>a.ASSIGNMENT_ID===g.GROUP_ID),v=r?ecJson_(r.PROGRESS_JSON,{}):{};
+   const counts={listening:0,dictation:0,shadowing:0};if(unlocked)Object.values(v.cues||{}).forEach(c=>{if(c.l)counts.listening++;if(c.d)counts.dictation++;if(c.s)counts.shadowing++;});
+   const saved=unlocked?Object.values(v.cues||{}).filter(c=>c.saved===true).length:0;
+   const bookmarked=unlocked&&(marks.some(m=>m.GROUP_ID===g.GROUP_ID)||v.full?.saved===true);
+   const wrong=unlocked?[...mistakes].filter(n=>n>=Number(g.START_Q)&&n<=Number(g.END_Q)).length:0;
+   return {id:g.GROUP_ID,part:Number(g.PART),first:Number(g.START_Q),last:Number(g.END_Q),unlocked,counts,saved,bookmarked,wrong,full:unlocked?(v.full||{}):{}};
+  });
+  return {version:Number(t.VERSION),blocked:access.blocked,groups};
+ }
+ if(Number(p.version)!==Number(t.VERSION))lcFail_('Đề đã cập nhật phiên bản. Hãy mở lại thư viện luyện nghe.');
+ const g=access.groups.find(g=>g.GROUP_ID===p.groupId);
+ if(!g||!access.allowed.has(g.GROUP_ID))lcFail_(access.blocked?'Hãy nộp bài Actual Test trước khi mở transcript.':'Hãy nộp bài Listening có nhóm câu này trước khi luyện transcript.');
+ const media=lcLearnCues_(ss,t,g),full=lcLearnFull_(media,g.PART),r=access.own.find(a=>a.STATE==='LEARNING'&&a.MODE==='learning'&&a.ASSIGNMENT_ID===g.GROUP_ID),progress=r?ecJson_(r.PROGRESS_JSON,{}):{};
+ if(action==='lc.learn.open')return {actor:{id:auth.id,role:auth.role},group:{id:g.GROUP_ID,part:Number(g.PART),first:Number(g.START_Q),last:Number(g.END_Q),image:/^https:\/\//i.test(lcText_(g.IMAGE_URL))?lcText_(g.IMAGE_URL):null,...media,full},progress:progress.cues||{},fullProgress:progress.full||{}};
+ if(!['lc.learn.save','lc.learn.mark'].includes(action))lcFail_('Yêu cầu luyện nghe không hợp lệ.');
+ const isFull=p.scope==='group',marking=action==='lc.learn.mark',cue=isFull?full:media.cues.find(c=>c.id===p.cueId),mode=p.mode;
+ if(!cue||(!marking&&!['listening','dictation','shadowing'].includes(mode))||(isFull&&!marking&&mode!=='dictation')||!/^[-a-zA-Z0-9_]{12,90}$/.test(p.eventId||''))lcFail_('Lượt luyện không hợp lệ.');
+ const data=progress.cues||{},events=Array.isArray(progress.events)?progress.events:[],item={...(isFull?(progress.full||{}):(Object.prototype.hasOwnProperty.call(data,cue.id)?data[cue.id]:{}))};
+ if(events.includes(p.eventId))return {progress:data,fullProgress:progress.full||{},duplicate:true};
+ let score=null;
+ if(marking){item.saved=p.saved===true;}
+ else if(mode==='listening'){
+  const ids=p.cueIds===undefined?[cue.id]:p.cueIds;
+  if(!Array.isArray(ids)||!ids.length||ids.length>media.cues.length||new Set(ids).size!==ids.length||ids.some(id=>!media.cues.some(c=>c.id===id)))lcFail_('Danh sách câu nghe không hợp lệ.');
+  for(const id of ids){const value={...(Object.prototype.hasOwnProperty.call(data,id)?data[id]:{})};value.l=(value.l||0)+1;Object.defineProperty(data,id,{value,enumerable:true,writable:true,configurable:true});}
+ }
+ if(!marking&&(mode==='dictation'||mode==='shadowing')){
+  if(mode==='dictation'||p.input!==undefined){const input=ecText_(p.input,4000,false);score=lcLearnScore_(cue.text,input);}
+  if(mode==='dictation'){item.d=(item.d||0)+1;item.db=Math.max(item.db||0,score);item.ds=score;if(['basic','intermediate','vocab','mistake','advanced','expert','blind'].includes(p.difficulty)){item.difficulty=p.difficulty;item.assisted=p.assisted===true;item.hints=Math.min(1000,Math.max(0,Number(p.hints)||0));item.dclean=!!item.dclean||(score===100&&!item.assisted&&!item.hints);}}
+  else {item.s=(item.s||0)+1;if(score!==null){item.sb=Math.max(item.sb||0,score);item.ss=score;}}
+ }
+ if(!isFull&&(marking||mode!=='listening'))Object.defineProperty(data,cue.id,{value:item,enumerable:true,writable:true,configurable:true});
+ const now=new Date().toISOString(),row=r||{ATTEMPT_ID:ecId_(),STUDENT_ID:auth.id,TEST_ID:t.TEST_ID,TEST_VERSION:Number(t.VERSION),ASSIGNMENT_ID:g.GROUP_ID,MODE:'learning',STATE:'LEARNING',STARTED_AT:now,REVISION:0};
+ row.REVISION=Number(row.REVISION)+1;row.UPDATED_AT=now;row.PROGRESS_JSON=JSON.stringify({cues:data,full:isFull?item:(progress.full||{}),events:[...events.slice(-29),p.eventId]});
+ if(r)at.set(r.i,row);else at.append(row);
+ return {progress:data,fullProgress:isFull?item:(progress.full||{}),score};
 }
