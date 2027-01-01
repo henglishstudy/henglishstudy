@@ -1,0 +1,1087 @@
+{
+  "source": {
+    "htmlBytes": 3461979,
+    "sha256": "c615013421cae78e4558a6e423d9557cffd9ba131190037206413abf390e7d6c"
+  },
+  "shellBytes": 17595,
+  "styleLayers": [
+    {
+      "name": "01-layer.css",
+      "sha256": "62395dbe95813869af3c707341e38be038f2ca622a724c4e48c9e950dcc2a57a"
+    },
+    {
+      "name": "02-layer.css",
+      "sha256": "a75578d2b6a1515b8fabd4c635425e85ed39642d31f68bea8ebb78c4bbeb6e03"
+    },
+    {
+      "name": "03-layer.css",
+      "sha256": "8f66412ab1f5dae7dd5292b1221b68852e62a88750ed6f570555e41750d33760"
+    },
+    {
+      "name": "04-layer.css",
+      "sha256": "0eceaebc325f4ce8a990a5b5d2fd561f8285399143d7416cee3418c87fa87179"
+    },
+    {
+      "name": "05-layer.css",
+      "sha256": "9df2b21989f217665200c1296d596927d0f74cd513972f284d5ca4cea5b1350a"
+    },
+    {
+      "name": "06-layer.css",
+      "sha256": "3fea531730b6d00f1562a99ddd26732ea1c17e787e756477a81136e836aef9de"
+    },
+    {
+      "name": "07-layer.css",
+      "sha256": "1eebe08f6ec3a1613baa98c9729d8be63a6100fd21060459f0bce528487bb833"
+    },
+    {
+      "name": "08-layer.css",
+      "sha256": "3b4b76fcbdf36b517c5e168470c05725ee8d6a712f9abbf90a08553bde68b46d"
+    },
+    {
+      "name": "09-layer.css",
+      "sha256": "e96498be4d8de10277fe41e41a8cb63850f3b2648bfec932a5c03fd4ce3764bf"
+    },
+    {
+      "name": "10-layer.css",
+      "sha256": "0c096d4761c2745aa4252347fb4dbeeb603e8c84811f47bb13f40516b3895b6c"
+    },
+    {
+      "name": "11-layer.css",
+      "sha256": "848cb806060acbf72b311069b1551e84451aacf768992998953594ddb097c105"
+    },
+    {
+      "name": "12-layer.css",
+      "sha256": "608d77ce09baaff49347a9bc4d7d49a545307f1f263e9cf21984be130f1cd29e"
+    },
+    {
+      "name": "13-layer.css",
+      "sha256": "54c46d96f0fc508984aed635278dbfac103d4f83c0f5eaac7ee08dcf9c0fabfa"
+    },
+    {
+      "name": "14-layer.css",
+      "sha256": "9a698bc794eab1f1d00dc59935aebf3f53345e2b5abdf8f1672ece29ab28f3ff"
+    },
+    {
+      "name": "15-layer.css",
+      "sha256": "2973ae286351944f1fad5064019602a27e4921ab320208063b7ed16826c55bf8"
+    },
+    {
+      "name": "16-layer.css",
+      "sha256": "0b469bad636ac3571b5d4c9915f787d3ff77732177829b4ad18d0dbcccd6472c"
+    },
+    {
+      "name": "17-layer.css",
+      "sha256": "5c93aa4802d1be96c8cbfb216554398d028894668c4d67e92a10502c033122b5"
+    },
+    {
+      "name": "18-layer.css",
+      "sha256": "e05941a47b96553d72a5fbd9f60cd051eac9e5a2e0d2a514da067bfbdd06bee3"
+    },
+    {
+      "name": "19-layer.css",
+      "sha256": "17e1079c0018e27d6ca025d9cd6ba128da7f5b51b3539c76ce9f646092c558f9"
+    }
+  ],
+  "modules": [
+    {
+      "name": "SVG_ICON_PATHS",
+      "file": "src/modules/learning/svg_icon_paths.js",
+      "sourceBytes": 10143,
+      "deps": []
+    },
+    {
+      "name": "StorageService",
+      "file": "src/core/storage-service.js",
+      "sourceBytes": 14633,
+      "deps": [
+        "_storageWarned",
+        "showToast",
+        "STORAGE_KEYS",
+        "AppState",
+        "DEFAULT_SETTINGS",
+        "DEFAULT_SHORTCUTS",
+        "_sessionSaveTimer",
+        "APP_CONFIG",
+        "Hen2",
+        "HS7"
+      ]
+    },
+    {
+      "name": "PREVIEW_SAMPLE_DATA",
+      "file": "src/modules/learning/preview_sample_data.js",
+      "sourceBytes": 10075,
+      "deps": []
+    },
+    {
+      "name": "ClassroomTransport",
+      "file": "src/modules/education/classroom-transport.js",
+      "sourceBytes": 4182,
+      "deps": []
+    },
+    {
+      "name": "ClassAccess",
+      "file": "src/modules/education/class-access.js",
+      "sourceBytes": 3694,
+      "deps": [
+        "ClassroomTransport",
+        "StorageService",
+        "StudyUI",
+        "LearnerMessages",
+        "DataService",
+        "AppState",
+        "showToast",
+        "UIEngine"
+      ]
+    },
+    {
+      "name": "DataService",
+      "file": "src/core/data-service.js",
+      "sourceBytes": 10188,
+      "deps": [
+        "AppState",
+        "ClassAccess",
+        "UIEngine",
+        "PublicSnapshot",
+        "StorageService",
+        "showToast",
+        "LearnerMessages",
+        "DictationGroupReview",
+        "AudioEngine",
+        "TimerManager",
+        "ExerciseUI"
+      ]
+    },
+    {
+      "name": "AudioEngine",
+      "file": "src/engines/audio-engine.js",
+      "sourceBytes": 15793,
+      "deps": [
+        "AppState",
+        "UIEngine",
+        "escapeHtml",
+        "showToast",
+        "FlashcardEngine",
+        "extractEnglishVocab",
+        "DictationEngine",
+        "StorageService"
+      ]
+    },
+    {
+      "name": "AnswerEngine",
+      "file": "src/engines/answer-engine.js",
+      "sourceBytes": 7097,
+      "deps": [
+        "AppState"
+      ]
+    },
+    {
+      "name": "GrammarAnalysis",
+      "file": "src/engines/grammar-analysis.js",
+      "sourceBytes": 3877,
+      "deps": [
+        "parseGrammarSegments",
+        "AppState",
+        "decodeGrammarText",
+        "AnswerEngine",
+        "escapeHtml"
+      ]
+    },
+    {
+      "name": "DictationEngine",
+      "file": "src/engines/dictation-engine.js",
+      "sourceBytes": 26860,
+      "deps": [
+        "AudioEngine",
+        "AppState",
+        "DictationGroupReview",
+        "showToast",
+        "TimerManager",
+        "UIEngine",
+        "StorageService",
+        "AnswerEngine",
+        "VocabularyEngine",
+        "GrammarAnalysis",
+        "StatisticsEngine",
+        "ReviewEngine",
+        "showConfirm"
+      ]
+    },
+    {
+      "name": "DictationGroupReview",
+      "file": "src/engines/dictation-group-review.js",
+      "sourceBytes": 18448,
+      "deps": [
+        "normalizeImageUrl",
+        "AppState",
+        "AudioEngine",
+        "StorageService",
+        "UIEngine",
+        "DictationEngine",
+        "renderSvgIcon",
+        "ReviewPlayback",
+        "showToast",
+        "followPlaybackRow",
+        "escapeHtml"
+      ]
+    },
+    {
+      "name": "HintEngine",
+      "file": "src/engines/hint-engine.js",
+      "sourceBytes": 3947,
+      "deps": [
+        "AppState",
+        "DictationEngine",
+        "showToast",
+        "AnswerEngine",
+        "AudioEngine",
+        "StorageService",
+        "UIEngine"
+      ]
+    },
+    {
+      "name": "VocabularyEngine",
+      "file": "src/engines/vocabulary-engine.js",
+      "sourceBytes": 8597,
+      "deps": [
+        "AnswerEngine",
+        "extractEnglishVocab",
+        "escapeHtml",
+        "AppState",
+        "splitVocabGloss",
+        "StorageService",
+        "showToast",
+        "findSentenceMeta",
+        "UIEngine",
+        "DictationEngine",
+        "todayISO"
+      ]
+    },
+    {
+      "name": "ReviewEngine",
+      "file": "src/engines/review-engine.js",
+      "sourceBytes": 5739,
+      "deps": [
+        "AppState",
+        "APP_CONFIG",
+        "StorageService",
+        "showToast",
+        "UIEngine",
+        "findSentenceMeta",
+        "DictationEngine"
+      ]
+    },
+    {
+      "name": "StatisticsEngine",
+      "file": "src/engines/statistics-engine.js",
+      "sourceBytes": 14192,
+      "deps": [
+        "todayISO",
+        "AppState",
+        "StorageService",
+        "HabitBuilder"
+      ]
+    },
+    {
+      "name": "TimerManager",
+      "file": "src/engines/timer-manager.js",
+      "sourceBytes": 1528,
+      "deps": [
+        "AppState",
+        "formatDuration",
+        "StorageService",
+        "AudioEngine",
+        "UIEngine",
+        "showToast"
+      ]
+    },
+    {
+      "name": "Router",
+      "file": "src/core/router.js",
+      "sourceBytes": 5344,
+      "deps": [
+        "ExerciseUI",
+        "AppState",
+        "AudioEngine",
+        "UIEngine",
+        "FlashcardEngine",
+        "DictationGroupReview",
+        "TimerManager",
+        "StatisticsEngine",
+        "StorageService",
+        "findSentenceMeta",
+        "DictationEngine",
+        "showToast"
+      ]
+    },
+    {
+      "name": "UIEngine",
+      "file": "src/modules/ui/uiengine.js",
+      "sourceBytes": 92009,
+      "deps": [
+        "AppState",
+        "StatisticsEngine",
+        "ReviewEngine",
+        "FlashcardEngine",
+        "ImmersiveUI",
+        "StudyUI",
+        "refreshIcons",
+        "LearnerMessages",
+        "StudyPlanner",
+        "Hen39",
+        "ExerciseUI",
+        "HS6Navigation",
+        "HS7",
+        "HS8Engineering",
+        "HS9",
+        "Hen2",
+        "Hen3",
+        "Hen5",
+        "renderSvgIcon",
+        "escapeHtml",
+        "hashString",
+        "COURSE_COVER_THEMES",
+        "extractCourseLevel",
+        "henSearch",
+        "DictationEngine",
+        "formatDuration",
+        "AnswerEngine",
+        "VocabularyEngine",
+        "splitVocabGloss",
+        "GrammarAnalysis",
+        "AudioEngine",
+        "HintEngine",
+        "measureWordWidth",
+        "DictationGroupReview",
+        "normalizeImageUrl",
+        "StorageService",
+        "showToast"
+      ]
+    },
+    {
+      "name": "FlashcardEngine",
+      "file": "src/engines/flashcard-engine.js",
+      "sourceBytes": 184484,
+      "deps": [
+        "AppState",
+        "splitVocabGloss",
+        "findSentenceMeta",
+        "GrammarAnalysis",
+        "StorageService",
+        "UIEngine",
+        "VocabularyEngine",
+        "showToast",
+        "Router",
+        "showConfirm",
+        "renderSvgIcon",
+        "AudioEngine",
+        "followPlaybackRow",
+        "escapeHtml",
+        "AnswerEngine",
+        "HabitBuilder"
+      ]
+    },
+    {
+      "name": "HabitBuilder",
+      "file": "src/modules/learning/habit-builder.js",
+      "sourceBytes": 25660,
+      "deps": [
+        "StorageService",
+        "todayISO",
+        "StatisticsEngine",
+        "showToast",
+        "AppState",
+        "UIEngine",
+        "escapeHtml",
+        "showConfirm",
+        "renderSvgIcon"
+      ]
+    },
+    {
+      "name": "QuestionEngine",
+      "file": "src/modules/learning/question-engine.js",
+      "sourceBytes": 24891,
+      "deps": [
+        "normalizeImageUrl"
+      ]
+    },
+    {
+      "name": "ExerciseUI",
+      "file": "src/engines/exercise-ui.js",
+      "sourceBytes": 159548,
+      "deps": [
+        "AppState",
+        "Router",
+        "showToast",
+        "ImmersiveUI",
+        "renderSvgIcon",
+        "escapeHtml",
+        "ClassAccess",
+        "StorageService",
+        "QuestionEngine",
+        "UIEngine",
+        "HS6Navigation",
+        "henSearch",
+        "StudyUI",
+        "formatDuration",
+        "AudioEngine",
+        "showConfirm",
+        "extractEnglishVocab",
+        "FlashcardEngine",
+        "splitVocabGloss",
+        "VocabularyEngine",
+        "ContentGuard",
+        "LCLearning"
+      ]
+    },
+    {
+      "name": "StudyPlanner",
+      "file": "src/modules/ui/study-planner.js",
+      "sourceBytes": 37490,
+      "deps": [
+        "StorageService",
+        "todayISO",
+        "AppState",
+        "UIEngine",
+        "showConfirm",
+        "StudyUI",
+        "ExerciseUI",
+        "Router",
+        "showToast",
+        "HabitBuilder",
+        "FocusMinimal",
+        "FlashcardEngine",
+        "formatDuration",
+        "escapeHtml",
+        "Hen5",
+        "ImmersiveUI",
+        "Hen4"
+      ]
+    },
+    {
+      "name": "CourseArt",
+      "file": "src/modules/ui/course-art.js",
+      "sourceBytes": 16676,
+      "deps": [
+        "StorageService",
+        "UIEngine",
+        "showToast",
+        "escapeHtml"
+      ]
+    },
+    {
+      "name": "StudyUI",
+      "file": "src/modules/ui/study-ui.js",
+      "sourceBytes": 40077,
+      "deps": [
+        "renderSvgIcon",
+        "escapeHtml",
+        "HS6Navigation",
+        "UIEngine",
+        "extractCourseLevel",
+        "CourseArt",
+        "AppState",
+        "LearnerMessages",
+        "StatisticsEngine",
+        "StorageService",
+        "findSentenceMeta",
+        "ReviewEngine",
+        "FlashcardEngine",
+        "StudyPlanner",
+        "formatHoursMinutes",
+        "henSearch",
+        "Hen37",
+        "ExerciseUI",
+        "ClassAccess"
+      ]
+    },
+    {
+      "name": "ReviewPlayback",
+      "file": "src/engines/review-playback.js",
+      "sourceBytes": 3527,
+      "deps": [
+        "AppState",
+        "AudioEngine"
+      ]
+    },
+    {
+      "name": "Hen2",
+      "file": "src/modules/ui/hen2.js",
+      "sourceBytes": 35540,
+      "deps": [
+        "renderSvgIcon",
+        "AppState",
+        "StorageService",
+        "UIEngine",
+        "escapeHtml",
+        "CourseArt",
+        "formatDuration",
+        "StudyUI",
+        "showToast",
+        "Router",
+        "findSentenceMeta",
+        "Hen3",
+        "splitVocabGloss",
+        "GrammarAnalysis",
+        "normalizeImageUrl",
+        "ReviewPlayback",
+        "AudioEngine",
+        "followPlaybackRow",
+        "henSearch",
+        "Hen37",
+        "DictationEngine",
+        "VocabularyEngine",
+        "FlashcardEngine"
+      ]
+    },
+    {
+      "name": "Hen3",
+      "file": "src/modules/ui/hen3.js",
+      "sourceBytes": 18583,
+      "deps": [
+        "renderSvgIcon",
+        "StorageService",
+        "findSentenceMeta",
+        "showToast",
+        "AppState",
+        "UIEngine",
+        "ReviewEngine",
+        "escapeHtml",
+        "Router",
+        "Hen2",
+        "StatisticsEngine",
+        "FlashcardEngine",
+        "Hen4",
+        "StudyUI",
+        "Hen5",
+        "StudyPlanner",
+        "henSearch",
+        "AudioEngine",
+        "DictationEngine"
+      ]
+    },
+    {
+      "name": "Hen4",
+      "file": "src/modules/ui/hen4.js",
+      "sourceBytes": 11699,
+      "deps": [
+        "StorageService",
+        "escapeHtml",
+        "Hen5",
+        "Hen3",
+        "UIEngine",
+        "showToast",
+        "findSentenceMeta",
+        "AppState",
+        "todayISO",
+        "StudyPlanner",
+        "Router"
+      ]
+    },
+    {
+      "name": "Hen5",
+      "file": "src/modules/ui/hen5.js",
+      "sourceBytes": 26106,
+      "deps": [
+        "StorageService",
+        "Hen3",
+        "showToast",
+        "Hen4",
+        "escapeHtml",
+        "AppState",
+        "COLOR_THEMES",
+        "UIEngine",
+        "ReviewEngine",
+        "findSentenceMeta",
+        "StudyUI",
+        "DictationEngine",
+        "showConfirm",
+        "Router",
+        "SettingsManager",
+        "Hen2",
+        "AudioEngine"
+      ]
+    },
+    {
+      "name": "Hen33",
+      "file": "src/modules/ui/hen33.js",
+      "sourceBytes": 18414,
+      "deps": [
+        "Hen3",
+        "todayISO",
+        "StorageService",
+        "UIEngine",
+        "showToast",
+        "Hen5",
+        "escapeHtml",
+        "Hen4",
+        "StatisticsEngine",
+        "AppState",
+        "FlashcardEngine",
+        "ReviewEngine",
+        "StudyUI",
+        "Hen2",
+        "StudyPlanner",
+        "AudioEngine",
+        "Router"
+      ]
+    },
+    {
+      "name": "Hen36",
+      "file": "src/modules/ui/hen36.js",
+      "sourceBytes": 10266,
+      "deps": [
+        "escapeHtml",
+        "Hen3",
+        "AppState",
+        "HS6Navigation",
+        "VocabularyEngine",
+        "FlashcardEngine",
+        "UIEngine",
+        "Hen5",
+        "Router"
+      ]
+    },
+    {
+      "name": "Hen37",
+      "file": "src/modules/ui/hen37.js",
+      "sourceBytes": 8421,
+      "deps": [
+        "Hen3",
+        "extractCourseLevel",
+        "UIEngine",
+        "escapeHtml",
+        "CourseArt",
+        "Hen5",
+        "StudyUI",
+        "HS6Navigation",
+        "AppState",
+        "Hen2"
+      ]
+    },
+    {
+      "name": "Hen38",
+      "file": "src/modules/ui/hen38.js",
+      "sourceBytes": 14275,
+      "deps": [
+        "Hen3",
+        "escapeHtml",
+        "Hen4",
+        "AppState",
+        "StatisticsEngine",
+        "FlashcardEngine",
+        "VocabularyEngine",
+        "Hen5",
+        "todayISO",
+        "Hen33",
+        "UIEngine",
+        "StorageService",
+        "findSentenceMeta",
+        "StudyUI",
+        "HS7",
+        "HS6Navigation",
+        "Hen2",
+        "StudyPlanner"
+      ]
+    },
+    {
+      "name": "Hen39",
+      "file": "src/modules/ui/hen39.js",
+      "sourceBytes": 14778,
+      "deps": [
+        "escapeHtml",
+        "renderSvgIcon",
+        "AppState",
+        "StorageService",
+        "Hen4",
+        "UIEngine",
+        "Hen2",
+        "extractCourseLevel",
+        "StatisticsEngine",
+        "HS6Navigation",
+        "VocabularyEngine",
+        "splitVocabGloss",
+        "Router",
+        "AudioEngine",
+        "Hen5"
+      ]
+    },
+    {
+      "name": "PaperDictation",
+      "file": "src/modules/ui/paper-dictation.js",
+      "sourceBytes": 20446,
+      "deps": [
+        "renderSvgIcon",
+        "AppState",
+        "StudyUI",
+        "UIEngine",
+        "escapeHtml",
+        "StorageService",
+        "DictationEngine",
+        "refreshIcons",
+        "LCNative",
+        "AudioEngine",
+        "SettingsManager",
+        "TimerManager",
+        "ShortcutManager"
+      ]
+    },
+    {
+      "name": "HenglishPaper",
+      "file": "src/modules/ui/henglish-paper.js",
+      "sourceBytes": 18770,
+      "deps": [
+        "renderSvgIcon",
+        "AppState",
+        "escapeHtml",
+        "Hen33",
+        "StorageService",
+        "Hen38",
+        "UIEngine"
+      ]
+    },
+    {
+      "name": "HenglishMotion",
+      "file": "src/modules/ui/henglish-motion.js",
+      "sourceBytes": 28428,
+      "deps": [
+        "AppState",
+        "PaperDictation",
+        "HenglishPaper",
+        "escapeHtml",
+        "DictationEngine",
+        "AnswerEngine",
+        "Hen39",
+        "ExerciseUI",
+        "renderSvgIcon",
+        "ShortcutManager",
+        "UIEngine",
+        "HenglishLayout"
+      ]
+    },
+    {
+      "name": "HS68Shadow",
+      "file": "src/modules/listening/hs68-shadow.js",
+      "sourceBytes": 11384,
+      "deps": [
+        "HS7",
+        "AppState",
+        "AudioEngine"
+      ]
+    },
+    {
+      "name": "HS7",
+      "file": "src/modules/ui/hs7.js",
+      "sourceBytes": 46629,
+      "deps": [
+        "renderSvgIcon",
+        "escapeHtml",
+        "StorageService",
+        "todayISO",
+        "FlashcardEngine",
+        "Hen3",
+        "AppState",
+        "findSentenceMeta",
+        "ReviewEngine",
+        "ExerciseUI",
+        "Hen4",
+        "StatisticsEngine",
+        "HS9",
+        "UIEngine",
+        "showToast",
+        "HS6Navigation",
+        "StudyUI",
+        "Router",
+        "DictationEngine",
+        "showConfirm",
+        "ToeicListeningNav",
+        "HS68Shadow",
+        "AudioEngine"
+      ]
+    },
+    {
+      "name": "HS9",
+      "file": "src/modules/education/hs9.js",
+      "sourceBytes": 26220,
+      "deps": [
+        "escapeHtml",
+        "StorageService",
+        "AppState",
+        "UIEngine",
+        "todayISO",
+        "HS7",
+        "HS6Navigation",
+        "showToast",
+        "showConfirm"
+      ]
+    },
+    {
+      "name": "HS9Cloud",
+      "file": "src/modules/education/hs9-cloud.js",
+      "sourceBytes": 29505,
+      "deps": [
+        "escapeHtml",
+        "LCModule",
+        "AppState",
+        "UIEngine",
+        "ClassroomTransport",
+        "DataService",
+        "ClassAccess",
+        "HS9",
+        "todayISO",
+        "HS7",
+        "HS6Navigation",
+        "showConfirm",
+        "showToast"
+      ]
+    },
+    {
+      "name": "LCModule",
+      "file": "src/modules/listening/lcmodule.js",
+      "sourceBytes": 9730,
+      "deps": [
+        "escapeHtml",
+        "ToeicListeningNav",
+        "HS9Cloud",
+        "LCLearning"
+      ]
+    },
+    {
+      "name": "ToeicListeningNav",
+      "file": "src/modules/listening/toeic-listening-nav.js",
+      "sourceBytes": 6847,
+      "deps": [
+        "escapeHtml",
+        "LCModule",
+        "HS9Cloud",
+        "Router",
+        "ExerciseUI",
+        "LCLearning",
+        "AppState",
+        "UIEngine"
+      ]
+    },
+    {
+      "name": "OriginalAudioEngine",
+      "file": "src/modules/listening/original-audio-engine.js",
+      "sourceBytes": 5625,
+      "deps": [
+        "AudioEngine",
+        "HS7",
+        "AppState"
+      ]
+    },
+    {
+      "name": "LCLearning",
+      "file": "src/modules/listening/lclearning.js",
+      "sourceBytes": 25726,
+      "deps": [
+        "escapeHtml",
+        "LCModule",
+        "OriginalAudioEngine",
+        "AppState",
+        "Router",
+        "ToeicListeningNav",
+        "HS9Cloud"
+      ]
+    },
+    {
+      "name": "LCNative",
+      "file": "src/modules/listening/lcnative.js",
+      "sourceBytes": 14163,
+      "deps": [
+        "AppState",
+        "LCModule",
+        "LCLearning",
+        "HS9Cloud",
+        "DictationEngine",
+        "showToast",
+        "OriginalAudioEngine",
+        "AudioEngine",
+        "Hen2",
+        "escapeHtml",
+        "TimerManager"
+      ]
+    }
+  ],
+  "media": [
+    {
+      "name": "art-9f31d9afb1d27657.webp",
+      "size": 107002,
+      "sha256": "9f31d9afb1d2765725f4f59d1aa00bb46794d154764345d105352ebc56e56a3c"
+    },
+    {
+      "name": "art-086b0199082db505.webp",
+      "size": 23996,
+      "sha256": "086b0199082db505a80be736012721d959a29f8aecd8b690a53bb2a2a5f6992b"
+    },
+    {
+      "name": "art-492b5c9c21d181db.webp",
+      "size": 14638,
+      "sha256": "492b5c9c21d181db24e38cc61614de42aa6d5a3f63f1a230d9fde5bf1e0e6cf2"
+    },
+    {
+      "name": "art-2967d7077f2ec7e1.webp",
+      "size": 66580,
+      "sha256": "2967d7077f2ec7e1d3de2540b981c1f2ae706ce1651e303be93f82011e307376"
+    },
+    {
+      "name": "art-17708b0a04b257e7.webp",
+      "size": 38190,
+      "sha256": "17708b0a04b257e73b63d5c7b5ccb383e76635b86bd292312202f5acfa842322"
+    },
+    {
+      "name": "art-0dea6c59486a99db.webp",
+      "size": 48536,
+      "sha256": "0dea6c59486a99db0b887864a9ca31a030649180a10e3f797a90dd545a6cb4dc"
+    },
+    {
+      "name": "art-2993e0869ee97936.webp",
+      "size": 41668,
+      "sha256": "2993e0869ee979366897d9fcedfcdeb13d0fb712845c56292e1889ff90375144"
+    },
+    {
+      "name": "art-c56fdcbc0be75ed9.webp",
+      "size": 47244,
+      "sha256": "c56fdcbc0be75ed9d7e1591d2126c52e3016e6e14c76e2fc2a26164b65bdc53f"
+    },
+    {
+      "name": "art-9a11f96679c115b9.webp",
+      "size": 51726,
+      "sha256": "9a11f96679c115b96350a2b5354b9bcf422a7484ea185fcbc28c5c807eb006a7"
+    },
+    {
+      "name": "art-0a52759796b4a6e3.webp",
+      "size": 7852,
+      "sha256": "0a52759796b4a6e30f1ec8c16459d62286c14eef0403c2070225ad00661a49dd"
+    },
+    {
+      "name": "art-5969d4364ad750df.webp",
+      "size": 7180,
+      "sha256": "5969d4364ad750df422fb9c64bdc395f46fb04dd4b9304666220ebef041cb14e"
+    },
+    {
+      "name": "art-912a37292bb061aa.webp",
+      "size": 6810,
+      "sha256": "912a37292bb061aa720d128740b3290e734d3e30ce44a4c7ebbfe3851a57bdd8"
+    },
+    {
+      "name": "art-5c3408206e8b631f.webp",
+      "size": 7810,
+      "sha256": "5c3408206e8b631feb299236bf71213c3df472cb785ef0b81c8229aa44ecab56"
+    },
+    {
+      "name": "art-b67ad6c0472651d7.webp",
+      "size": 6870,
+      "sha256": "b67ad6c0472651d7cdbbc45aea504a19789eda88a82dee139d2ad2180edea7bc"
+    },
+    {
+      "name": "art-fb8a227c383d35ff.webp",
+      "size": 8350,
+      "sha256": "fb8a227c383d35ffd492ff08fde0ba316508c7da09a68e495ce38dcb0c0433d0"
+    },
+    {
+      "name": "art-a107012c474cca79.webp",
+      "size": 9426,
+      "sha256": "a107012c474cca7928b020737f15dcaa99633ebce4a486abfeecb9937f9fe6c4"
+    },
+    {
+      "name": "art-d2126346f6e5cf34.webp",
+      "size": 6566,
+      "sha256": "d2126346f6e5cf34ece46b1cc915f2868ac1d0693dfebd5cadb8ab627d041a8d"
+    },
+    {
+      "name": "art-8c853b64478e7e38.webp",
+      "size": 8750,
+      "sha256": "8c853b64478e7e38a04278711a87cba1ff4d78dff05931832918789f9c1712bb"
+    },
+    {
+      "name": "art-d6942c27fe898fb1.webp",
+      "size": 9284,
+      "sha256": "d6942c27fe898fb1b807d682e2ff37251dbcc33372c2d8d572e57065c5ff4cfd"
+    },
+    {
+      "name": "art-5bab71008cf02f27.webp",
+      "size": 8074,
+      "sha256": "5bab71008cf02f27bec94812044a5937554a5cea282813fa3cab29a9a6d8adf7"
+    },
+    {
+      "name": "art-cc119e7e05f8ae4a.webp",
+      "size": 8736,
+      "sha256": "cc119e7e05f8ae4ad695aa60676767d67bf19c66ce1b9d20ced267a14f457082"
+    },
+    {
+      "name": "art-6ac67965a8fd3f63.webp",
+      "size": 7506,
+      "sha256": "6ac67965a8fd3f63742934991ea5b5a86425687ece282a9c3f1ab44466392321"
+    },
+    {
+      "name": "art-3f2b53fcdc2fdf44.webp",
+      "size": 9372,
+      "sha256": "3f2b53fcdc2fdf44d0aa45fa2b60ff034395e234caf2dc490fe77e66c9e20743"
+    },
+    {
+      "name": "art-9ebb475e1e5b15c5.webp",
+      "size": 9110,
+      "sha256": "9ebb475e1e5b15c5f23fb535fe5d62b74fbb06132cbfb530afcf7ffd44bfd1a4"
+    },
+    {
+      "name": "art-028024ccb08e16bc.webp",
+      "size": 7342,
+      "sha256": "028024ccb08e16bce345575a52dd4b2af4480feea56cc465a858c34dc705bb31"
+    },
+    {
+      "name": "art-fa467146a32dbe04.webp",
+      "size": 6432,
+      "sha256": "fa467146a32dbe043fd8924d34bfe665f321678228579e540b0700c212888d04"
+    },
+    {
+      "name": "art-dc5f11673788e1fa.webp",
+      "size": 7468,
+      "sha256": "dc5f11673788e1fa0fbf3e8c1b6c82e662bada5163e8caf94e2fb87059ac02b4"
+    },
+    {
+      "name": "art-f900fd3e2660968c.webp",
+      "size": 8368,
+      "sha256": "f900fd3e2660968c2f11e0e0e1f48540b088953ae9bfcca821c539c96e40b07c"
+    },
+    {
+      "name": "art-bcafbe9b6e78da63.webp",
+      "size": 7398,
+      "sha256": "bcafbe9b6e78da63207f1de9c5e2e9b4439bf655b18349c0272d88e1615e1c3f"
+    },
+    {
+      "name": "art-183bb18d3fc1f8eb.webp",
+      "size": 33614,
+      "sha256": "183bb18d3fc1f8ebac7d523f132046cc5ef1e90448d0bd74f6683c63d0dff72e"
+    },
+    {
+      "name": "art-2f8f3f992476a8fd.webp",
+      "size": 25608,
+      "sha256": "2f8f3f992476a8fde58d7f38ef8234478304ad764d8dead5570ae60c00de3390"
+    },
+    {
+      "name": "art-0d65cacd7f430a35.webp",
+      "size": 39928,
+      "sha256": "0d65cacd7f430a35af819ed2f28d3ba95d7815eb8c69ac21002bafde9cb548cb"
+    },
+    {
+      "name": "art-6d68d19e19960c26.webp",
+      "size": 49480,
+      "sha256": "6d68d19e19960c26937f77da0e74f4e183f9bc4ebd27d2b2c681e86b7a4cec83"
+    },
+    {
+      "name": "art-b65c2f3099ddd819.webp",
+      "size": 36296,
+      "sha256": "b65c2f3099ddd819eb289184e1d7523ae48427ee78ab5b161592df99d459148b"
+    },
+    {
+      "name": "art-8ebde9b1088d8d76.webp",
+      "size": 25420,
+      "sha256": "8ebde9b1088d8d76fe9eab3157f6cb66228d7f0b65c364e6abc44cec25876701"
+    }
+  ],
+  "template": {
+    "bytes": 95315,
+    "sha256": "521dc9c4a3f771284a9cf3527f4dc2195f028e60eed2ae1d3181d1f893e7bdf0"
+  }
+}
