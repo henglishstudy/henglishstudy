@@ -1,0 +1,37 @@
+const fs=require('fs'),vm=require('vm'),assert=require('assert/strict')
+const h=fs.readFileSync(require('path').join(__dirname,'../static/index.html'),'utf8')
+const mod=h.slice(h.indexOf('      const HS7 = {'),h.indexOf('      HS6Navigation.review=()=>HS7.reviewHTML();'))
+const home=h.slice(h.indexOf('        tile(',h.indexOf('const Hen38={')),h.indexOf('        active:null, timer:0,pinned:false,',h.indexOf('const Hen38={')))
+const hubs=h.slice(h.indexOf('      const HS6Navigation={'),h.indexOf('      Hen33.guide[2]',h.indexOf('      const HS6Navigation={')))
+const now=Date.now(),today=new Date(),iso=today.getFullYear()+'-'+String(today.getMonth()+1).padStart(2,'0')+'-'+String(today.getDate()).padStart(2,'0')
+const sentence={id:'s1',english:'The test transcript',vietnamese:'Bản dịch'},lesson={id:'l1',name:'Lesson one',sentences:[sentence,{id:'s2',english:'Second sentence'}]},course={id:'c1',name:'Course & one',lessons:[lesson]}
+const meta=new Map(lesson.sentences.map(s=>[s.id,{sentence:s,lesson,course}]))
+let vocab=new Map([['v1',{id:'v1',phrase:'example <unsafe>',courseName:'Words'}]]),queue=[{testId:'t1',qId:'q1',testName:'Test',wrongCount:2,nextDueAt:now-50,lastWrongAt:now-100,number:1},{testId:'restricted',qId:'q1',wrongCount:5,nextDueAt:now-50}],store={},render=0,lastAction
+const escapeHtml=v=>String(v??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;')
+const A={data:{source:'ready',courses:[course],tests:[{id:'t1'},{id:'restricted'}],classes:[]},settings:{dailyGoal:20},progress:{s1:{attempts:2,latestAccuracy:80,firstAttemptAccuracy:50}},review:{s1:{nextReviewAt:new Date(now-100).toISOString()}},mistakes:{s1:{count:3,wrongWords:{test:2},lastAt:new Date(now).toISOString()}},vocabSRS:{v1:{dueAt:now-100,lastReviewedAt:now,lapses:2,phase:'review'}},vocabMastery:{},currentView:'listening-studio'}
+const ctx=vm.createContext({Map,Set,AppState:A,escapeHtml,Date,Math,Intl,todayISO:()=>iso,findSentenceMeta:id=>meta.get(id),renderSvgIcon:i=>'<svg data-i="'+i+'"></svg>',StorageService:{read:(k,d)=>structuredClone(store[k]??d),write:(k,v)=>{store[k]=structuredClone(v)},loadSavedSession:()=>null},Hen4:{read:()=>({name:'Han',goal:'toeic',minutes:30}),label:()=>'TOEIC',image:()=>'<img alt="">'},Hen3:{dueRows:f=>f==='upcoming'?[]:[{id:'s1',due:now-100,mistake:true},{id:'s2',due:now+50000,mistake:true}],next:()=>({title:'Lesson',sub:'Course',label:'Start',action:'data-route="courses"'}),insights:()=>''},FlashcardEngine:{getAllAvailableItemsMap:()=>vocab,getDueItems:()=>[...vocab.values()],getDueCount:()=>vocab.size,state:()=>({}),startRecallSession:i=>lastAction=['vocab',i],syncEnhancements:()=>{}},ExerciseUI:{hasAccess:t=>t.id!=='restricted',reviewQueue:()=>queue,history:()=>[{testId:'t1',finishedAt:now,total:10,correct:6,blank:1,category:'TOEIC',skill:'Listening',partStats:[{key:'1',label:'Part 1',total:5,correct:2}],topicStats:[{topic:'Office',total:5,correct:4}]}],startWrongReview:i=>lastAction=['exam',i]},ReviewEngine:{getDueSentenceIds:()=>A.review.s1?['s1']:[],getBookmarkSentenceIds:()=>[]},StatisticsEngine:{getTodayPracticedCount:()=>1,getSummary:()=>({todayPracticed:1})},StudyUI:{dataNotice:()=>''},Router:{navigate:(...a)=>lastAction=a},UIEngine:{render:()=>render++,getLessonStats:()=>({total:2,completed:0,status:'notstarted'})},DictationEngine:{startSession:a=>lastAction=['sentence',a]},showToast:()=>{},showConfirm:()=>{},Hen5:{reportDay:()=>({focus:0}),avatarHTML:()=>''},Hen33:{checked:()=>[],week:()=>[],streak:()=>0},Hen2:{recentHTML:()=>''},StudyPlanner:{read:()=>({view:'week'}),weekBoard:()=>'',goalPanel:()=>'',timerPanel:()=>''},VocabularyEngine:{getAllSheetVocab:()=>[]},setTimeout,clearTimeout})
+vm.runInContext(mod+'\n'+hubs+'\nconst Home={icon:renderSvgIcon,'+home+'};globalThis.t={HS7,Home,HS6Navigation};',ctx)
+const {HS7:m,Home,HS6Navigation:n}=ctx.t
+assert.equal(m.counts().vocab,1);assert.equal(m.counts().sentence,1);assert.equal(m.counts().exam,1)
+assert.equal(m.evidence().parts[0].score,40);assert.equal(m.evidence().courses[0].score,80)
+const p=m.makePlan(30);assert.equal(p.tasks.reduce((s,t)=>s+t.minutes,0),30);assert(p.tasks.every(t=>t.target>=1));assert.equal(m.todayExamCount(),9)
+assert(m.planHTML().includes('Smart Daily Plan'));assert(m.planHTML(true).includes('data-h33-tour="plan"'))
+assert(m.reviewHTML().includes('Lịch ôn 7 ngày tới'));assert.equal((m.reviewHTML().match(/class="hs7-column"/g)||[]).length,7)
+m.updateNote('s:s1',{text:'<img onerror=alert(1)>',resolved:true});assert(m.notebookHTML().includes('&lt;img onerror=alert(1)&gt;'));assert(!m.notebookHTML().includes('<img onerror'))
+m.archiveExam();queue=[];assert(m.notebookHTML().includes('Lịch sử lỗi'));m.mistakeStart('e:'+JSON.stringify(['t1','q1']));assert.equal(lastAction[0],'exam')
+assert(m.skillHTML().includes('40%'));assert(!m.studioHTML().includes('The test transcript'));m.studioAct('reveal');assert(m.studioHTML().includes('The test transcript'));m.changeStudio('to','0');assert.equal(m.studio.to,0)
+m.reviewStart('sentence');assert.equal(lastAction[0],'sentence');assert.equal(lastAction[1].sentences.length,1)
+m.log('listen','s1');m.log('listen','s1');assert.equal(m.actual().listen,1)
+const backup=m.read();m.importBackup(backup,false);assert.equal(m.read().notes['s:s1'].resolved,true);assert.equal(m.notebookExams().length,1)
+assert(Home.home().includes('Smart Daily Plan'));assert(Home.home().includes('listening-studio'));assert(n.study().includes('listening-studio'));assert(n.personal().includes('skill-map'))
+assert(m.planHTML().includes('h63-hero'));assert(m.planHTML().includes('h63-ring'));assert(m.planHTML().includes('data-hs7-task'));assert(m.planHTML().includes('data-h63-tone'));
+assert(m.notebookHTML().includes('data-h63-filter="sentence"'));assert(m.notebookHTML().includes('data-hs7-note'));assert(m.notebookHTML().includes('data-hs7-resolved'));
+m.filter='sentence';assert(m.notebookHTML().includes('aria-pressed="true"'));m.filter='all';
+assert(m.studioHTML().includes('data-h63-playing="false"'));assert(m.studioHTML().includes('h63-eq'));assert(m.studioHTML().includes('data-hs7-studio-act="play"'));
+assert(Home.home().includes('h38-tile'));assert(Home.home().includes('Hôm nay học gì?'));assert(Home.home().includes('h38-track'));assert(Home.home().includes('h38-checkstrip'));assert(Home.home().includes('data-h63-art'));assert(m.skillHTML().includes('h63-ring'));
+const homeMarkup=Home.home();
+assert.equal((homeMarkup.match(/class="h38-tile"/g)||[]).length,6);
+for(const r of ['courses','vocabulary','flashcards','review-hub','classes','exercises','focus','listening-studio','smart-plan','mistake-notebook','skill-map','my-library','learning-report','statistics','learning-roadmap'])assert(homeMarkup.includes('data-route="'+r+'"'),r);
+assert(homeMarkup.includes('data-h33-checkin'));assert(homeMarkup.includes('data-h3-command'));assert(homeMarkup.includes('data-h33-planner')); 
+A.data.courses=[];A.data.tests=[];A.review={};meta.clear();vocab.clear();queue=[];assert.equal(m.makePlan(15).tasks.length,0);assert(m.studioHTML().includes('Chưa có câu nghe'));assert(m.notebookHTML().includes('Chưa có lỗi phù hợp'));assert(!m.skillHTML().includes('NaN'))
+console.log('PASS: daily allocation/progress, access filtering, due dedup, weighted skill data, note escaping and backup, archive replay, listening transcript/segment, route links, empty states')

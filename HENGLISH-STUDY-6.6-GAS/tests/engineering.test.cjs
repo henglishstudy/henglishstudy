@@ -1,0 +1,23 @@
+const fs=require('fs'),vm=require('vm'),assert=require('assert/strict'),{webcrypto}=require('node:crypto');
+const text=fs.readFileSync(process.argv[2]||require('path').join(__dirname,'../static/index.html'),'utf8');
+const sync=text.slice(text.indexOf('      const HS8Sync={'),text.indexOf('      const HS8Engineering={'));
+const perf=text.slice(text.indexOf('      const HS8Perf={'),text.indexOf('      const HS8PWA={'));
+const storage=new Map([['progress','{"s1":{"attempts":1}}'],['grant','"private-grant"'],['settings','{"rate":1}']]);
+let renders=0,calls=0,release,iconRefresh=0;
+const keys={PROGRESS:'progress',HISTORY:'history',MISTAKES:'mistakes',REVIEW:'review',BOOKMARKS:'bookmarks',NOTES:'notes',VOCABULARY:'vocab',VOCAB_SRS:'srs',VOCAB_MASTERY:'mastery',SETTINGS:'settings'};
+const helpers={availableVocab:()=>{calls++;return new Map()},dueVocab:()=>[],dueSentences:()=>[],examItems:()=>[],testMap:()=>new Map(),examHistory:()=>[],evidence:()=>({}),actual:()=>({}),key:'smart'};
+let resolveLoad,loadCalls=0;
+const context=vm.createContext({Map,Set,Date,performance,crypto:webcrypto,TextEncoder,TextDecoder,Uint8Array,btoa,atob,JSON,localStorage:{getItem:k=>storage.get(k)??null,setItem:(k,v)=>storage.set(k,v),removeItem:k=>storage.delete(k)},window:{addEventListener(){},crypto:webcrypto},document:{querySelector(){return null}},AppState:{},StorageService:{read:()=>({})},STORAGE_KEYS:keys,Hen2:{historyKey:'lessonHistory',recentKey:'recent'},Hen3:{key:'confidence'},Hen5:{key:'personal'},Hen33:{checkKey:'check'},HS7:helpers,ExerciseUI:{STORE_HISTORY:'examHistory',STORE_QUEUE:'examQueue'},FlashcardEngine:{getAllAvailableItemsMap:()=>new Map()},UIEngine:{render:()=>{renders++;helpers.availableVocab();helpers.availableVocab()},updateSidebarBadges(){}},DataService:{load:()=>{loadCalls++;return new Promise(r=>resolveLoad=r)}},ClassAccess:{tokens:()=>[]},setTimeout,clearTimeout});
+vm.runInContext(sync+'\n'+perf+'\nHS8Perf.install();globalThis.t={HS8Sync,HS8Perf}',context);
+const {HS8Sync:s,HS8Perf:p}=context.t;
+(async()=>{
+ const payload=s.snapshot();assert.equal(payload.data.progress,storage.get('progress'));assert(!Object.hasOwn(payload.data,'grant'));assert(!Object.hasOwn(payload.data,'settings'));
+ const e=await s.encrypt(payload,'test-only-strong-pass');assert.equal(e.v,1);assert(!JSON.stringify(e).includes('attempts'));
+ const recovered=await s.decrypt(e,'test-only-strong-pass');assert.equal(recovered.data.progress,payload.data.progress);
+ await assert.rejects(s.decrypt(e,'wrong-test-password'),/Sai mật khẩu/);
+ assert.throws(()=>s.validate({...payload,data:{grant:'{}'}}),/khóa không được phép/);
+ storage.set('progress','{}');s.apply(recovered);assert.equal(storage.get('progress'),payload.data.progress);assert.equal(storage.get('grant'),'"private-grant"');assert.equal(storage.get('settings'),'{"rate":1}');
+ context.UIEngine.render();assert.equal(calls,1);context.UIEngine.render();assert.equal(calls,2);
+ const a=context.DataService.load(false),b=context.DataService.load(false);assert.equal(a,b);assert.equal(loadCalls,1);resolveLoad('loaded');assert.equal(await a,'loaded');assert.equal(p.metrics.coalesced,1);
+ console.log('PASS: encrypted snapshot, wrong password, allowlist, local restore, render memo lifetime, same-token load coalescing');
+})().catch(e=>{console.error(e);process.exitCode=1});

@@ -1,0 +1,17 @@
+const fs=require('fs'),vm=require('vm'),assert=require('assert/strict'),path=require('path');
+const source=fs.readFileSync(path.join(__dirname,'../gas/SmartSync.gs'),'utf8');
+let active='alice@example.com',effective=active,files=new Map(),propsByUser=new Map(),seq=0;
+const props=()=>{if(!propsByUser.has(active))propsByUser.set(active,new Map());return propsByUser.get(active)};
+const context=vm.createContext({Session:{getActiveUser:()=>({getEmail:()=>active}),getEffectiveUser:()=>({getEmail:()=>effective})},LockService:{getUserLock:()=>({tryLock:()=>true,releaseLock(){}})},PropertiesService:{getUserProperties:()=>({getProperty:k=>props().get(k)||null,setProperty:(k,v)=>props().set(k,v)})},MimeType:{PLAIN_TEXT:'text/plain'},DriveApp:{createFile:(name,content)=>{const id='file'+(++seq),owner=active,f={getId:()=>id,getOwner:()=>({getEmail:()=>owner}),isTrashed:()=>false,getSize:()=>Buffer.byteLength(content),getBlob:()=>({getDataAsString:()=>content}),setContent:v=>{content=v;return f}};files.set(id,f);return f;},getFileById:id=>{if(!files.has(id))throw Error();return files.get(id);}}});
+vm.runInContext(source+'\nglobalThis.t={henglishSyncStatus,henglishSyncRead,henglishSyncWrite}',context);const t=context.t;
+const envelope={v:1,salt:'AAAAAAAAAAAAAAAAAAAAAA==',iv:'AAAAAAAAAAAAAAAA',cipher:'AAAAAAAAAAAAAAAAAAAAAAA='};
+assert.equal(t.henglishSyncStatus().revision,0);
+assert.equal(t.henglishSyncWrite({expectedRevision:0,envelope}).revision,1);
+assert.equal(t.henglishSyncWrite({expectedRevision:0,envelope}).conflict,true);
+assert.equal(t.henglishSyncRead().envelope.cipher,envelope.cipher);
+active='bob@example.com';assert.equal(t.henglishSyncStatus().error,'AUTH_REQUIRED');
+effective=active;assert.equal(t.henglishSyncStatus().revision,0);
+assert.equal(t.henglishSyncWrite({expectedRevision:0,envelope:{...envelope,iv:'bad'}}).ok,false);
+assert.equal(t.henglishSyncWrite({expectedRevision:0,envelope}).revision,1);
+active='';effective='alice@example.com';assert.equal(t.henglishSyncRead().error,'AUTH_REQUIRED');
+console.log('PASS: backend identity gate, per-user storage, invalid envelope, revision conflict');
