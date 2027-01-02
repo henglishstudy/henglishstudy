@@ -39,3 +39,12 @@ r=await handleClassroom(req({name:'setupEducationEcosystem_',args:[]}),fakeEnv,s
 r=await handleClassroom(req({name:'ecRpc',args:['snapshot','fake-token',{}]}),{...fakeEnv,HENGLISH_PROXY_SECRET:''},stub);assert.equal(r.status,503);assert.equal(sent,num);
 r=await handleClassroom(req({name:'ecRpc',args:['snapshot','fake-token',{}]}),fakeEnv,async()=>new Response(null,{status:302,headers:{Location:'https://untrusted.example/token'}}));assert.equal(r.status,502);assert.equal((await r.json()).transportCode,'GAS_ACCESS');
 console.log('PASS API bridge: allowlist, secret only server-side, denied origins, no arbitrary RPC, strict redirects, no-store responses.');
+
+const reading=jsFiles.find(f=>read(f).includes('__RC_RUNTIME_DATA__')&&/reading-data/.test(read(f)));
+assert(reading,'Missing lazy RC template');
+assert(!html.includes(path.basename(reading)),'RC iframe must be dynamic, not preloaded');
+assert(!output.includes('Deltacore Enterprises allows'), 'Do not embed supplied exam questions into static assets');
+for(const k of ['rc.catalog','rc.open','rc.start','rc.save','rc.submit','rc.review','rc.bookmark','rc.assignments','rc.analytics','henglish_rc_draft_v1'])assert(output.includes(k),'Missing RC integration '+k);
+assert(!read(reading).includes('henglish_edu_remember_v1'),'Sandbox cannot receive/use parent login storage');
+assert(!list(dist).some(f=>f.endsWith('.xlsx')),'RC workbook must remain private');
+console.log('PASS Reading build: lazy iframe, no supplied question data or spreadsheet in frontend, same existing credential keys.');

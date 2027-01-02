@@ -1,3 +1,5 @@
+import __createRCModule from "./modules/reading/rcmodule.js";
+import "./styles/reading.css";
 import __createSVG_ICON_PATHS from "./modules/learning/svg_icon_paths.js";
 import __createStorageService from "./core/storage-service.js";
 import __createPREVIEW_SAMPLE_DATA from "./modules/learning/preview_sample_data.js";
@@ -4204,6 +4206,19 @@ function parseGrammarSegments(raw, english, fallback) {
       document.addEventListener('visibilitychange',()=>{if(document.hidden&&LCNative.context)AudioEngine.stop();});
       window.addEventListener('online',()=>LCNative.flush());
       setInterval(()=>{if(LCNative.context&&!LCNative.authorized()){LCNative.purge();if(['dictation','results','lesson-review'].includes(AppState.currentView)){AppState.currentView='ecosystem';UIEngine.render();}}},15000);
+
+      /* P5: independent Reading V1; same Education session and API, no legacy workflow changed. */
+      const RCModule=__createRCModule({get escapeHtml(){return escapeHtml},get HS9Cloud(){return HS9Cloud},get Router(){return Router}});
+      RCModule.bind();
+      {const previous=ExerciseUI.categoryLibrary;ExerciseUI.categoryLibrary=function(...args){
+        const html=previous.apply(this,args);if(this.activeCat!=='TOEIC'||!['ALL','Reading'].includes(this.activeSkill))return html;
+        const slot=RCModule.slot('catalog');const next=html.replace(/(<section class="ex-toolbar">[\s\S]*?<\/section>)/,(_m,toolbar)=>toolbar+slot);
+        return next===html?slot+html:next;
+      };}
+      {const previous=HS9.html;HS9.html=function(...args){return previous.apply(this,args)+(HS9Cloud.session?RCModule.slot('assignments'):'');};}
+      {const previous=UIEngine.renderStatistics;UIEngine.renderStatistics=function(...args){return previous.apply(this,args)+(HS9Cloud.session?RCModule.slot('analytics'):'');};}
+      {const previous=UIEngine.render;UIEngine.render=function(...args){const out=previous.apply(this,args);RCModule.hydrate();return out;};}
+      {const previous=HS9Cloud.clearSession;HS9Cloud.clearSession=function(...args){RCModule.reset();return previous.apply(this,args);};}
 
       window.addEventListener('storage',e=>{if(e.key!==HS9Cloud.rememberKey||HS9Cloud.session?.role!=='student'||!HS9Cloud.session?.remembered)return;let old=null,next=null;try{old=JSON.parse(e.oldValue||'null');next=JSON.parse(e.newValue||'null');}catch(_){}if(old?.token===HS9Cloud.session.token&&next?.token!==old.token){HS9Cloud.clearSession();HS9Cloud.notice='Đã đăng xuất hoặc đổi tài khoản ở tab khác.';DataService.load(false).catch(()=>{});UIEngine.render();}});
       setTimeout(()=>HS9Cloud.startup(),0);
